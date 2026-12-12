@@ -1,9 +1,9 @@
 {
   "name": "bank sampah",
   "type": "module",
+  "private": true,
   "scripts": {
-    "start": "tsc --noemit && bun run --watch src/index.ts",
-    "sh": "bun run --watch src/index.ts",
+    "sh": "tsc --noemit && bun run --watch src/index.ts",
     "check": "tsc --noEmit",
     "pull": "bunx prisma db pull",
     "generate": "bunx prisma generate",
@@ -23,6 +23,5 @@
     "@types/bun": "latest",
     "prisma": "^7.8.0",
     "vitest": "^4.1.10"
-  },
-  "private": true
+  }
 }

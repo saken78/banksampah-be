@@ -2,8 +2,8 @@ import { Context, Hono, type Env, type Input } from "hono";
 import { rateLimiter } from "hono-rate-limiter";
 import { cors } from "hono/cors";
 import { logger } from "hono/logger";
-// import AuthController from "./auth/auth.controller";
-// import GlobalError from "./lib/error-handling";
+import AuthController from "./auth/auth.controller";
+import GlobalError from "./lib/error-handling";
 import { winstonlogger } from "./lib/winston-logger";
 
 const app = new Hono();
@@ -28,9 +28,8 @@ app.use(
 
 app.use("/*", logger());
 app.use("/api/auth", limiter);
-app.basePath("/api");
-// .route("/auth", AuthController)
-// app.onError(GlobalError);
+app.basePath("/api").route("/auth", AuthController);
+app.onError(GlobalError);
 
 for (let i = 0; i < app.routes.length; i++) {
   const route = app.routes[i];
