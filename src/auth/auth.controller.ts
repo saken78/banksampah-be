@@ -1,8 +1,8 @@
 import { Context, Hono } from "hono";
 import { HttpStatus } from "../lib/http-status";
+import { AuthGuard } from "./auth.middleware";
 import type { LoginRequest, RegisterRequest } from "./auth.model";
 import { AuthService } from "./auth.service";
-import { AuthGuard } from "./auth.middleware";
 
 const AuthController = new Hono();
 

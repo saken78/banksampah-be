@@ -1,4 +1,5 @@
 import { HTTPException } from "hono/http-exception";
+import type { jenis_sampahUpdateInput } from "../../prisma/generated/models";
 import { prisma } from "../db";
 import { HttpStatus } from "../lib/http-status";
 import {
@@ -7,6 +8,7 @@ import {
   type CreateJenisSampahRequest,
   type DeleteJenisSampahRequest,
   type ParamIdRequest,
+  type UpdateJenisSampahRequest,
 } from "./master.model";
 
 export const MasterService = {
@@ -40,6 +42,31 @@ export const MasterService = {
         message: "Jenis sampah tidak ditemukan",
       });
     }
+    return data;
+  },
+  async updateJenisSampah(id: string, request: UpdateJenisSampahRequest) {
+    const payload: jenis_sampahUpdateInput = {};
+
+    if (request.nama_sampah !== undefined)
+      payload.nama_sampah = request.nama_sampah;
+
+    if (request.deskripsi !== undefined) payload.deskripsi = request.deskripsi;
+
+    if (request.satuan !== undefined) payload.satuan = request.satuan;
+
+    if (request.harga_nasabah !== undefined)
+      payload.harga_nasabah = request.harga_nasabah;
+    if (request.harga_bsu !== undefined) payload.harga_bsu = request.harga_bsu;
+
+    if (request.harga_pengepul !== undefined)
+      payload.harga_pengepul = request.harga_pengepul;
+
+    const data = await prisma.jenis_sampah.update({
+      where: {
+        id: id,
+      },
+      data: payload,
+    });
     return data;
   },
   async deleteSampah(request: DeleteJenisSampahRequest) {
