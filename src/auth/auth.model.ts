@@ -1,11 +1,14 @@
 import z from "zod";
-import { petugas_role, petugas_status } from "../../prisma/generated/enums";
+import type {
+  petugas_role,
+  petugas_status,
+} from "../../prisma/generated/enums";
 
 export const RegisterSchema = z.object({
-  username: z.string().min(4),
+  username: z.string().min(4).max(50),
   password: z.string().min(8),
-  nama_lengkap: z.string().min(4),
-  role: z.enum(petugas_role),
+  nama_lengkap: z.string().min(4).max(255),
+  role: z.enum(["admin", "petugas_bsu", "petugas_bsi"]),
 });
 
 export const LoginSchema = z.object({
@@ -19,7 +22,7 @@ export type LoginRequest = z.infer<typeof LoginSchema>;
 export type JWT_PAYLOAD = {
   sub?: string;
   username?: string;
-  role?: string;
+  role?: petugas_role;
   nama_lengkap?: string;
   exp?: number;
   iat?: number;
@@ -28,17 +31,15 @@ export type JWT_PAYLOAD = {
 export type AuthResponse = {
   id: string;
   username: string;
-  password: string;
   nama_lengkap: string;
   role: petugas_role;
   status: petugas_status;
-  id_bsu: string;
+  id_bank_sampah: string | null;
 };
 
 export type UserForToken = {
   id: string;
   username: string;
-  password: string;
   nama_lengkap: string;
   role: petugas_role;
 };

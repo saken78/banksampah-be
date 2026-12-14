@@ -2,17 +2,30 @@ import { Context, Hono } from "hono";
 import { HttpStatus } from "../lib/http-status";
 import type { LoginRequest, RegisterRequest } from "./auth.model";
 import { AuthService } from "./auth.service";
+import { AuthGuard } from "./auth.middleware";
 
 const AuthController = new Hono();
+
+AuthController.post("/login", async (c: Context) => {
+  const body: LoginRequest = await c.req.json();
+  const result = await AuthService.login(c, body);
+  return c.json({ result }, HttpStatus.OK);
+});
+
 AuthController.post("/", async (c: Context) => {
   const body: RegisterRequest = await c.req.json();
   const result = await AuthService.register(body);
   return c.json({ result }, HttpStatus.CREATED);
 });
 
-AuthController.post("/login", async (c: Context) => {
-  const body: LoginRequest = await c.req.json();
-  const result = await AuthService.login(c, body);
+AuthController.use("*", AuthGuard);
+AuthController.get("/me", async (c: Context) => {
+  const result = await AuthService.me(c);
+  return c.json({ result }, HttpStatus.OK);
+});
+
+AuthController.post("/logout", async (c: Context) => {
+  const result = await AuthService.logout(c);
   return c.json({ result }, HttpStatus.OK);
 });
 

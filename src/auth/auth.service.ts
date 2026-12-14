@@ -1,42 +1,47 @@
+import type { Context } from "hono";
 import { HTTPException } from "hono/http-exception";
 import { prisma } from "../db";
+import { HttpStatus } from "../lib/http-status";
+import { renewTokens } from "./auth.helper";
 import {
   LoginSchema,
   RegisterSchema,
   type LoginRequest,
   type RegisterRequest,
 } from "./auth.model";
-import { HttpStatus } from "../lib/http-status";
-import { renewTokens } from "./auth.helper";
-import type { Context } from "hono";
+import { deleteCookie } from "hono/cookie";
 
 export const AuthService = {
   async register(request: RegisterRequest) {
+    const parsed = RegisterSchema.parse(request);
+
     const exist = await prisma.petugas.findUnique({
       where: {
-        username: request.username,
+        username: parsed.username,
+      },
+      select: {
+        id: true,
       },
     });
 
     if (exist) {
-      throw new HTTPException(HttpStatus.FOUND, {
+      throw new HTTPException(HttpStatus.CONFLICT, {
         message: "Username ini sudah ada",
       });
     }
 
-    const parsed = RegisterSchema.parse(request);
     const password_hashed = await Bun.password.hash(parsed.password, {
       algorithm: "argon2id",
       memoryCost: 65536,
       timeCost: 3,
     });
 
-    const data = await prisma.petugas.create({
+    return prisma.petugas.create({
       data: {
-        username: request.username,
+        username: parsed.username,
         password: password_hashed,
-        nama_lengkap: request.nama_lengkap,
-        role: request.role,
+        nama_lengkap: parsed.nama_lengkap,
+        role: parsed.role,
       },
       select: {
         id: true,
@@ -44,12 +49,11 @@ export const AuthService = {
         nama_lengkap: true,
         role: true,
         status: true,
-        id_bsu: true,
+        id_bank_sampah: true,
       },
     });
-
-    return data;
   },
+
   async login(c: Context, request: LoginRequest) {
     const parsed = LoginSchema.parse(request);
     const user = await prisma.petugas.findUnique({
@@ -62,20 +66,21 @@ export const AuthService = {
         password: true,
         role: true,
         nama_lengkap: true,
+        id_bank_sampah: true,
+        status: true,
       },
     });
 
-    if (!user) {
+    if (!user || user.status !== "aktif") {
       throw new HTTPException(HttpStatus.UNAUTHORIZED, {
-        message: "Password atau email salah",
+        message: "Password atau username salah",
       });
     }
 
-    const match = Bun.password.verify(request.password, user.password);
-
+    const match = await Bun.password.verify(parsed.password, user.password);
     if (!match) {
       throw new HTTPException(HttpStatus.UNAUTHORIZED, {
-        message: "Password atau email salah",
+        message: "Password atau username salah",
       });
     }
 
@@ -86,6 +91,67 @@ export const AuthService = {
       username: user.username,
       nama_lengkap: user.nama_lengkap,
       role: user.role,
+      id_bank_sampah: user.id_bank_sampah,
+    };
+  },
+
+  async me(c: Context) {
+    const userId = c.get("user").sub;
+    if (!userId) {
+      throw new HTTPException(HttpStatus.UNAUTHORIZED, {
+        message: "Sesi tidak valid",
+      });
+    }
+
+    const user = await prisma.petugas.findUnique({
+      where: { id: userId },
+      select: {
+        id: true,
+        username: true,
+        nama_lengkap: true,
+        role: true,
+        status: true,
+        id_bank_sampah: true,
+        bank_sampah: {
+          select: {
+            id: true,
+            nama: true,
+            tipe: true,
+          },
+        },
+      },
+    });
+
+    if (!user) {
+      throw new HTTPException(HttpStatus.UNAUTHORIZED, {
+        message: "Akun tidak ditemukan",
+      });
+    }
+
+    return user;
+  },
+
+  async logout(c: Context) {
+    const userId = c.get("user").sub;
+    if (userId) {
+      await prisma.petugas.update({
+        where: {
+          id: userId,
+        },
+        data: {
+          rt_hash: null,
+          expires_at: null,
+        },
+      });
+    }
+    deleteCookie(c, "access_token", {
+      path: "/",
+    });
+    deleteCookie(c, "refresh_token", {
+      path: "/",
+    });
+    return {
+      message: "Logout berhasil",
     };
   },
 };

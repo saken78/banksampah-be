@@ -9,14 +9,13 @@ export async function renewTokens(
   c: Context,
   user: UserForToken,
 ): Promise<void> {
-  const user_role: string = user.role;
   const ac_payload: JWT_PAYLOAD = {
     sub: user.id,
     username: user.username,
-    role: user_role,
+    role: user.role,
     nama_lengkap: user.nama_lengkap,
-    exp: Math.floor(Date.now() / 1000) + 60 * 15,
     iat: Math.floor(Date.now() / 1000),
+    exp: Math.floor(Date.now() / 1000) + 60 * 15,
   };
 
   const access_token = await sign(ac_payload, SECRET, "HS256");
@@ -31,10 +30,10 @@ export async function renewTokens(
   const rt_payload: JWT_PAYLOAD = {
     sub: user.id,
     username: user.username,
-    role: user_role,
+    role: user.role,
     nama_lengkap: user.nama_lengkap,
-    exp: Math.floor(Date.now() / 1000) + 7 * 24 * 60 * 60,
     iat: Math.floor(Date.now() / 1000),
+    exp: Math.floor(Date.now() / 1000) + 7 * 24 * 60 * 60,
   };
 
   const refresh_token = await sign(rt_payload, SECRET, "HS256");
@@ -45,7 +44,16 @@ export async function renewTokens(
   });
 
   const expires_at = new Date(Date.now() + 7 * 24 * 60 * 60 * 1000);
-  await prisma.$executeRaw`UPDATE petugas set rt_hash = ${token_hash}, expires_at = ${expires_at} where id = ${user.id}`;
+  await prisma.petugas.update({
+    where: {
+      id: user.id,
+    },
+    data: {
+      rt_hash: token_hash,
+      expires_at,
+    },
+  });
+
   await setSignedCookie(c, "refresh_token", refresh_token, SECRET, {
     httpOnly: true,
     secure: Bun.env.NODE_ENV === "production",
