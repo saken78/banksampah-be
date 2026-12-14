@@ -5,6 +5,8 @@ import { logger } from "hono/logger";
 import AuthController from "./auth/auth.controller";
 import GlobalError from "./lib/error-handling";
 import { winstonlogger } from "./lib/winston-logger";
+import PenimbanganController from "./penimbangan/penimbangan.controller";
+import { MasterController } from "./master/master.controller";
 
 const app = new Hono();
 
@@ -28,7 +30,11 @@ app.use(
 
 app.use("/*", logger());
 app.use("/api/auth", limiter);
-app.basePath("/api").route("/auth", AuthController);
+app
+  .basePath("/api")
+  .route("/auth", AuthController)
+  .route("/penimbangan", PenimbanganController)
+  .route("/master", MasterController);
 app.onError(GlobalError);
 
 for (let i = 0; i < app.routes.length; i++) {
