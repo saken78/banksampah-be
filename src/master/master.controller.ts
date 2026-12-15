@@ -1,10 +1,15 @@
 import { Context, Hono } from "hono";
 import { AuthGuard } from "../auth/auth.middleware";
 import { HttpStatus } from "../lib/http-status";
+import { PaginationSchema } from "../lib/pagination";
 import {
   ParamIdSchema,
+  type CreateBankSampahRequest,
   type CreateJenisSampahRequest,
+  type CreatePengepulRequest,
+  type DeleteBankSampahRequest,
   type DeleteJenisSampahRequest,
+  type UpdateBankSampahRequest,
   type UpdateJenisSampahRequest,
 } from "./master.model";
 import { MasterService } from "./master.service";
@@ -19,8 +24,9 @@ MasterController.post("/jenis-sampah", async (c: Context) => {
 });
 
 MasterController.get("/jenis-sampah", async (c: Context) => {
-  const data = await MasterService.listJenisSampah();
-  return c.json({ data }, HttpStatus.OK);
+  const query = PaginationSchema.parse(c.req.query());
+  const data = await MasterService.listJenisSampah(query);
+  return c.json({ ...data }, HttpStatus.OK);
 });
 
 MasterController.get("/jenis-sampah/:id", async (c: Context) => {
@@ -39,5 +45,56 @@ MasterController.patch("/jenis-sampah/:id", async (c: Context) => {
 MasterController.post("/jenis-sampah/delete", async (c: Context) => {
   const body: DeleteJenisSampahRequest = await c.req.json();
   const data = await MasterService.deleteSampah(body);
+  return c.json({ data }, HttpStatus.OK);
+});
+
+MasterController.post("/bank-sampah", async (c: Context) => {
+  const body: CreateBankSampahRequest = await c.req.json();
+  const data = await MasterService.createBankSampah(body);
+  return c.json({ data }, HttpStatus.CREATED);
+});
+
+MasterController.get("/bank-sampah", async (c: Context) => {
+  const query = PaginationSchema.parse(c.req.query());
+  const data = await MasterService.listBankSampah(query);
+  return c.json({ ...data }, HttpStatus.OK);
+});
+
+MasterController.get("/bank-sampah/:id", async (c: Context) => {
+  const param = ParamIdSchema.parse(c.req.param());
+  const data = await MasterService.getBankSampah(param.id);
+  return c.json({ data }, HttpStatus.OK);
+});
+
+MasterController.patch("/bank-sampah/:id", async (c: Context) => {
+  const param = ParamIdSchema.parse(c.req.param());
+  const body: UpdateBankSampahRequest = await c.req.json();
+  const data = await MasterService.updateBankSampah(param.id, body);
+  return c.json({ data }, HttpStatus.OK);
+});
+
+MasterController.post("/bank-sampah/delete", async (c: Context) => {
+  const body: DeleteBankSampahRequest = await c.req.json();
+  const data = await MasterService.deleteBankSampah(body);
+  return c.json({ data }, HttpStatus.OK);
+});
+
+MasterController.post("/pengepul", async (c: Context) => {
+  const body: CreatePengepulRequest = await c.req.json();
+  const data = await MasterService.createPengepul(body);
+  console.log(data);
+  return c.json({ data }, HttpStatus.CREATED);
+});
+
+MasterController.get("/pengepul", async (c: Context) => {
+  const query = PaginationSchema.parse(c.req.query());
+  const data = await MasterService.listPengepul(query);
+  return c.json({ ...data }, HttpStatus.OK);
+});
+
+MasterController.patch("/pengepul/:id", async (c: Context) => {
+  const param = ParamIdSchema.parse(c.req.param());
+  const body = await c.req.json();
+  const data = await MasterService.updatePengepul(param.id, body);
   return c.json({ data }, HttpStatus.OK);
 });

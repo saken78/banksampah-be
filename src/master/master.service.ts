@@ -1,14 +1,29 @@
 import { HTTPException } from "hono/http-exception";
-import type { jenis_sampahUpdateInput } from "../../prisma/generated/models";
+import type {
+  bank_sampahUpdateInput,
+  jenis_sampahUpdateInput,
+  pengepulUpdateInput,
+} from "../../prisma/generated/models";
 import { prisma } from "../db";
 import { HttpStatus } from "../lib/http-status";
+import { pageMeta, type PaginationQuery } from "../lib/pagination";
 import {
+  CreateBankSampahSchema,
   CreateJenisSampahSchema,
+  CreatePengepulSchema,
   DeleteJenisSampahSchema,
+  UpdateBankSampahSchema,
+  UpdateJenisSampahSchema,
+  UpdatePengepulSchema,
+  type CreateBankSampahRequest,
   type CreateJenisSampahRequest,
+  type CreatePengepulRequest,
+  type DeleteBankSampahRequest,
   type DeleteJenisSampahRequest,
   type ParamIdRequest,
+  type UpdateBankSampahRequest,
   type UpdateJenisSampahRequest,
+  type UpdatePengepulRequest,
 } from "./master.model";
 
 export const MasterService = {
@@ -26,9 +41,17 @@ export const MasterService = {
     });
     return jenis_sampah;
   },
-  async listJenisSampah() {
-    const data = await prisma.jenis_sampah.findMany();
-    return data;
+  async listJenisSampah(query: PaginationQuery) {
+    const offset = (query.page - 1) * query.limit;
+    const data = await prisma.jenis_sampah.findMany({
+      take: query.limit,
+      skip: offset,
+    });
+    const total = await prisma.jenis_sampah.count();
+    return {
+      data: data,
+      meta: pageMeta(total, query),
+    };
   },
   async getJenisSampah(param: ParamIdRequest) {
     const data = await prisma.jenis_sampah.findUnique({
@@ -45,21 +68,22 @@ export const MasterService = {
     return data;
   },
   async updateJenisSampah(id: string, request: UpdateJenisSampahRequest) {
+    const parsed = UpdateJenisSampahSchema.parse(request);
     const payload: jenis_sampahUpdateInput = {};
 
-    if (request.nama_sampah !== undefined)
-      payload.nama_sampah = request.nama_sampah;
+    if (parsed.nama_sampah !== undefined)
+      payload.nama_sampah = parsed.nama_sampah;
 
-    if (request.deskripsi !== undefined) payload.deskripsi = request.deskripsi;
+    if (parsed.deskripsi !== undefined) payload.deskripsi = parsed.deskripsi;
 
-    if (request.satuan !== undefined) payload.satuan = request.satuan;
+    if (parsed.satuan !== undefined) payload.satuan = parsed.satuan;
 
-    if (request.harga_nasabah !== undefined)
-      payload.harga_nasabah = request.harga_nasabah;
-    if (request.harga_bsu !== undefined) payload.harga_bsu = request.harga_bsu;
+    if (parsed.harga_nasabah !== undefined)
+      payload.harga_nasabah = parsed.harga_nasabah;
+    if (parsed.harga_bsu !== undefined) payload.harga_bsu = parsed.harga_bsu;
 
-    if (request.harga_pengepul !== undefined)
-      payload.harga_pengepul = request.harga_pengepul;
+    if (parsed.harga_pengepul !== undefined)
+      payload.harga_pengepul = parsed.harga_pengepul;
 
     const data = await prisma.jenis_sampah.update({
       where: {
@@ -92,5 +116,119 @@ export const MasterService = {
     return {
       message: "Jenis sampah berhasil dihapus",
     };
+  },
+  async createBankSampah(request: CreateBankSampahRequest) {
+    const parsed = CreateBankSampahSchema.parse(request);
+    const data = await prisma.bank_sampah.create({
+      data: {
+        nama: parsed.nama,
+        tipe: parsed.tipe,
+        alamat: parsed.alamat ?? null,
+        kontak: parsed.kontak ?? null,
+      },
+    });
+    return data;
+  },
+  async listBankSampah(query: PaginationQuery) {
+    const offset = (query.page - 1) * query.limit;
+    const data = await prisma.bank_sampah.findMany({
+      skip: offset,
+      take: query.limit,
+    });
+    const total = await prisma.bank_sampah.count();
+    return {
+      data: data,
+      meta: pageMeta(total, query),
+    };
+  },
+  async getBankSampah(id: string) {
+    const data = await prisma.bank_sampah.findUnique({
+      where: {
+        id: id,
+      },
+    });
+    if (!data) {
+      throw new HTTPException(HttpStatus.NOT_FOUND, {
+        message: "Bank sampah tidak ada",
+      });
+    }
+    return data;
+  },
+  async updateBankSampah(id: string, request: UpdateBankSampahRequest) {
+    const parsed = UpdateBankSampahSchema.parse(request);
+    const payload: bank_sampahUpdateInput = {};
+
+    if (parsed.nama !== undefined) payload.nama = parsed.nama;
+    if (parsed.tipe !== undefined) payload.tipe = parsed.tipe;
+    if (parsed.alamat !== undefined) payload.alamat = parsed.alamat;
+    if (parsed.kontak !== undefined) payload.kontak = parsed.kontak;
+
+    const data = await prisma.bank_sampah.update({
+      where: {
+        id: id,
+      },
+      data: payload,
+    });
+    return data;
+  },
+  async deleteBankSampah(request: DeleteBankSampahRequest) {
+    const exist = await prisma.bank_sampah.findUnique({
+      where: {
+        id: request.id,
+      },
+    });
+    if (!exist) {
+      throw new HTTPException(HttpStatus.NOT_FOUND, {
+        message: "Bank sampah ini sudah terhapus",
+      });
+    }
+    await prisma.bank_sampah.delete({
+      where: {
+        id: request.id,
+      },
+    });
+    return {
+      message: "Bank sampah berhasil dihapus",
+    };
+  },
+  async createPengepul(request: CreatePengepulRequest) {
+    const parsed = CreatePengepulSchema.parse(request);
+    const data = await prisma.pengepul.create({
+      data: {
+        nama: parsed.nama,
+        alamat: parsed.alamat ?? null,
+        kontak: parsed.alamat ?? null,
+      },
+    });
+    return data;
+  },
+  async listPengepul(query: PaginationQuery) {
+    const offset = (query.page - 1) * query.limit;
+    const data = await prisma.pengepul.findMany({
+      skip: offset,
+      take: query.limit,
+    });
+    const total = await prisma.pengepul.count();
+    return {
+      data: data,
+      meta: pageMeta(total, query),
+    };
+  },
+  async updatePengepul(id: string, request: UpdatePengepulRequest) {
+    const parsed = UpdatePengepulSchema.parse(request);
+    const payload: pengepulUpdateInput = {};
+
+    if (parsed.nama !== undefined) payload.nama = parsed.nama;
+    if (parsed.alamat !== undefined) payload.alamat = parsed.alamat;
+    if (parsed.kontak !== undefined) payload.kontak = parsed.kontak;
+
+    const data = await prisma.pengepul.update({
+      where: {
+        id: id,
+      },
+      data: payload,
+    });
+
+    return data;
   },
 };

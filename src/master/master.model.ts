@@ -1,4 +1,5 @@
 import z from "zod";
+import { bank_sampah_tipe } from "../../prisma/generated/enums";
 
 export const CreateJenisSampahSchema = z.object({
   nama_sampah: z.string().min(2),
@@ -26,15 +27,41 @@ export const UpdateJenisSampahSchema = z.object({
   harga_pengepul: z.coerce.number().positive().optional(),
 });
 
-// export type UpdateJenisSampahRequest = {
-//   nama_sampah?: string;
-//   deskripsi?: string | null;
-//   satuan?: string;
-//   harga_nasabah?: number;
-//   harga_bsu?: number;
-//   harga_pengepul?: number;
-// };
+export const CreateBankSampahSchema = z.object({
+  nama: z.string().min(1),
+  tipe: z.enum(bank_sampah_tipe),
+  alamat: z.string().min(4).optional(),
+  kontak: z.string().min(4).optional(),
+});
 
+export const UpdateBankSampahSchema = z.object({
+  nama: z.string().min(1).optional(),
+  tipe: z.enum(bank_sampah_tipe).optional(),
+  alamat: z.string().min(4).optional(),
+  kontak: z.string().min(4).optional(),
+});
+
+export const DeleteBankSampahSchema = z.object({
+  id: z.string(),
+});
+
+export const CreatePengepulSchema = z.object({
+  nama: z.string().min(1),
+  alamat: z.string().min(4).optional(),
+  kontak: z.string().min(4).optional(),
+});
+
+export const UpdatePengepulSchema = z.object({
+  nama: z.string().min(1).optional(),
+  alamat: z.string().min(4).optional(),
+  kontak: z.string().min(4).optional(),
+});
+
+export type UpdatePengepulRequest = z.infer<typeof UpdatePengepulSchema>;
+export type CreatePengepulRequest = z.infer<typeof CreatePengepulSchema>;
+export type DeleteBankSampahRequest = z.infer<typeof DeleteBankSampahSchema>;
+export type UpdateBankSampahRequest = z.infer<typeof UpdateBankSampahSchema>;
+export type CreateBankSampahRequest = z.infer<typeof CreateBankSampahSchema>;
 export type UpdateJenisSampahRequest = z.infer<typeof UpdateJenisSampahSchema>;
 export type ParamIdRequest = z.infer<typeof ParamIdSchema>;
 export type CreateJenisSampahRequest = z.infer<typeof CreateJenisSampahSchema>;
