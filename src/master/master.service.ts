@@ -20,6 +20,7 @@ import {
   type CreatePengepulRequest,
   type DeleteBankSampahRequest,
   type DeleteJenisSampahRequest,
+  type DeletePengepulRequest,
   type ParamIdRequest,
   type UpdateBankSampahRequest,
   type UpdateJenisSampahRequest,
@@ -197,7 +198,7 @@ export const MasterService = {
       data: {
         nama: parsed.nama,
         alamat: parsed.alamat ?? null,
-        kontak: parsed.alamat ?? null,
+        kontak: parsed.kontak ?? null,
       },
     });
     return data;
@@ -230,5 +231,25 @@ export const MasterService = {
     });
 
     return data;
+  },
+  async deletePengepul(request: DeletePengepulRequest) {
+    const exist = await prisma.pengepul.findUnique({
+      where: {
+        id: request.id,
+      },
+    });
+    if (!exist) {
+      throw new HTTPException(HttpStatus.NOT_FOUND, {
+        message: "Pengepul ini sudah terhapus",
+      });
+    }
+    await prisma.pengepul.delete({
+      where: {
+        id: request.id,
+      },
+    });
+    return {
+      message: "Pengepul berhasil dihapus",
+    };
   },
 };

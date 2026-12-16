@@ -9,8 +9,10 @@ import {
   type CreatePengepulRequest,
   type DeleteBankSampahRequest,
   type DeleteJenisSampahRequest,
+  type DeletePengepulRequest,
   type UpdateBankSampahRequest,
   type UpdateJenisSampahRequest,
+  type UpdatePengepulRequest,
 } from "./master.model";
 import { MasterService } from "./master.service";
 
@@ -82,7 +84,6 @@ MasterController.post("/bank-sampah/delete", async (c: Context) => {
 MasterController.post("/pengepul", async (c: Context) => {
   const body: CreatePengepulRequest = await c.req.json();
   const data = await MasterService.createPengepul(body);
-  console.log(data);
   return c.json({ data }, HttpStatus.CREATED);
 });
 
@@ -94,7 +95,13 @@ MasterController.get("/pengepul", async (c: Context) => {
 
 MasterController.patch("/pengepul/:id", async (c: Context) => {
   const param = ParamIdSchema.parse(c.req.param());
-  const body = await c.req.json();
+  const body: UpdatePengepulRequest = await c.req.json();
   const data = await MasterService.updatePengepul(param.id, body);
+  return c.json({ data }, HttpStatus.OK);
+});
+
+MasterController.post("/pengepul/delete", async (c: Context) => {
+  const body: DeletePengepulRequest = await c.req.json();
+  const data = await MasterService.deletePengepul(body);
   return c.json({ data }, HttpStatus.OK);
 });

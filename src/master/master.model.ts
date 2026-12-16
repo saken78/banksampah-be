@@ -57,6 +57,11 @@ export const UpdatePengepulSchema = z.object({
   kontak: z.string().min(4).optional(),
 });
 
+export const DeletePengepulSchema = z.object({
+  id: z.string(),
+});
+
+export type DeletePengepulRequest = z.infer<typeof DeletePengepulSchema>;
 export type UpdatePengepulRequest = z.infer<typeof UpdatePengepulSchema>;
 export type CreatePengepulRequest = z.infer<typeof CreatePengepulSchema>;
 export type DeleteBankSampahRequest = z.infer<typeof DeleteBankSampahSchema>;
