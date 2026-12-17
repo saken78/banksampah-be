@@ -61,6 +61,22 @@ export const DeletePengepulSchema = z.object({
   id: z.string(),
 });
 
+export const CreateWargaSchema = z.object({
+  nama_lengkap: z.string().min(2),
+  alamat: z.string().min(4).optional(),
+  kontak: z.string().optional(),
+  id_bank_sampah: z.string(),
+});
+
+export const UpdateWargaSchema = z.object({
+  nama_lengkap: z.string().min(2).optional(),
+  alamat: z.string().min(4).optional().nullable(),
+  kontak: z.string().optional().nullable(),
+  id_bank_sampah: z.string().optional(),
+});
+
+export type UpdateWargaRequest = z.infer<typeof UpdateWargaSchema>;
+export type CreateWargaRequest = z.infer<typeof CreateWargaSchema>;
 export type DeletePengepulRequest = z.infer<typeof DeletePengepulSchema>;
 export type UpdatePengepulRequest = z.infer<typeof UpdatePengepulSchema>;
 export type CreatePengepulRequest = z.infer<typeof CreatePengepulSchema>;

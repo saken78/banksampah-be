@@ -3,6 +3,7 @@ import type {
   bank_sampahUpdateInput,
   jenis_sampahUpdateInput,
   pengepulUpdateInput,
+  wargaUpdateInput,
 } from "../../prisma/generated/models";
 import { prisma } from "../db";
 import { HttpStatus } from "../lib/http-status";
@@ -11,13 +12,16 @@ import {
   CreateBankSampahSchema,
   CreateJenisSampahSchema,
   CreatePengepulSchema,
+  CreateWargaSchema,
   DeleteJenisSampahSchema,
   UpdateBankSampahSchema,
   UpdateJenisSampahSchema,
   UpdatePengepulSchema,
+  UpdateWargaSchema,
   type CreateBankSampahRequest,
   type CreateJenisSampahRequest,
   type CreatePengepulRequest,
+  type CreateWargaRequest,
   type DeleteBankSampahRequest,
   type DeleteJenisSampahRequest,
   type DeletePengepulRequest,
@@ -25,6 +29,7 @@ import {
   type UpdateBankSampahRequest,
   type UpdateJenisSampahRequest,
   type UpdatePengepulRequest,
+  type UpdateWargaRequest,
 } from "./master.model";
 
 export const MasterService = {
@@ -102,7 +107,7 @@ export const MasterService = {
       },
     });
 
-    if (exist) {
+    if (!exist) {
       throw new HTTPException(HttpStatus.NOT_FOUND, {
         message: "Jenis Sampah ini sudah terhapus",
       });
@@ -251,5 +256,51 @@ export const MasterService = {
     return {
       message: "Pengepul berhasil dihapus",
     };
+  },
+
+  async createWarga(request: CreateWargaRequest) {
+    const parsed = CreateWargaSchema.parse(request);
+    const bank_sampah = await prisma.bank_sampah.findUnique({
+      where: {
+        id: parsed.id_bank_sampah,
+      },
+    });
+    if (!bank_sampah) {
+      throw new HTTPException(HttpStatus.NOT_FOUND, {
+        message: "Bank sampah tidak di temukan",
+      });
+    }
+    const data = await prisma.warga.create({
+      data: {
+        nama_lengkap: parsed.nama_lengkap,
+        alamat: parsed.alamat ?? null,
+        kontak: parsed.kontak ?? null,
+        id_bank_sampah: parsed.id_bank_sampah,
+      },
+    });
+    return data;
+  },
+  async updateWarga(id: string, request: UpdateWargaRequest) {
+    const parsed = UpdateWargaSchema.parse(request);
+    const payload: wargaUpdateInput = {};
+
+    let data;
+    if (parsed.nama_lengkap !== undefined)
+      payload.nama_lengkap = parsed.nama_lengkap;
+    if (parsed.alamat !== undefined) payload.alamat = parsed.alamat;
+    if (parsed.kontak !== undefined) payload.kontak = parsed.kontak;
+    if (parsed.id_bank_sampah !== undefined) {
+      payload.bank_sampah = {
+        connect: {
+          id: parsed.id_bank_sampah,
+        },
+      };
+    }
+    data = await prisma.warga.update({
+      where: {
+        id: id,
+      },
+      data: payload,
+    });
   },
 };
