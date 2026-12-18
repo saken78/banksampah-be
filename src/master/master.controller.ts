@@ -114,7 +114,13 @@ MasterController.post("/warga", async (c: Context) => {
   return c.json({ data }, HttpStatus.CREATED);
 });
 
-MasterController.patch("/warga/:d", async (c: Context) => {
+MasterController.get("/warga", async (c: Context) => {
+  const query = PaginationSchema.parse(c.req.query());
+  const data = await MasterService.listWarga(query);
+  return c.json({ ...data }, HttpStatus.OK);
+});
+
+MasterController.patch("/warga/:id", async (c: Context) => {
   const param = ParamIdSchema.parse(c.req.param());
   const body: UpdateWargaRequest = await c.req.json();
   const data = await MasterService.updateWarga(param.id, body);

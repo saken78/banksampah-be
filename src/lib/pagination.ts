@@ -7,12 +7,12 @@ export const PaginationSchema = z.object({
 
 export type PaginationQuery = z.infer<typeof PaginationSchema>;
 
-export function pageArgs(query: PaginationQuery) {
-  return {
-    skip: (query.page - 1) * query.limit,
-    take: query.limit,
-  };
-}
+// export function pageArgs(query: PaginationQuery) {
+//   return {
+//     skip: (query.page - 1) * query.limit,
+//     take: query.limit,
+//   };
+// }
 
 export function pageMeta(total: number, query: PaginationQuery) {
   return {

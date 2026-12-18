@@ -280,6 +280,28 @@ export const MasterService = {
     });
     return data;
   },
+  async listWarga(query: PaginationQuery) {
+    const offset = (query.page - 1) * query.limit;
+    const data = await prisma.warga.findMany({
+      skip: offset,
+      take: query.limit,
+      include: {
+        bank_sampah: {
+          select: {
+            nama: true,
+            alamat: true,
+            kontak: true,
+            tipe: true,
+          },
+        },
+      },
+    });
+    const total = await prisma.warga.count();
+    return {
+      data: data,
+      meta: pageMeta(total, query),
+    };
+  },
   async updateWarga(id: string, request: UpdateWargaRequest) {
     const parsed = UpdateWargaSchema.parse(request);
     const payload: wargaUpdateInput = {};
@@ -302,5 +324,7 @@ export const MasterService = {
       },
       data: payload,
     });
+
+    return data;
   },
 };

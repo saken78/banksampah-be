@@ -46,7 +46,10 @@ export const PenimbanganService = {
       };
     });
 
-    const total = details.reduce((acc, item) => acc + item.subtotal, 0);
+    const total = details.reduce(
+      (acc: number, item): number => acc + item.subtotal,
+      0,
+    );
 
     const transaksi = await prisma.$transaction(async (tx) => {
       const transaksi = await tx.transaksi.create({
