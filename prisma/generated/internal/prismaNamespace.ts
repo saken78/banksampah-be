@@ -1145,6 +1145,7 @@ export const PetugasScalarFieldEnum = {
   username: 'username',
   password: 'password',
   role: 'role',
+  isAdmin: 'isAdmin',
   status: 'status',
   id_bank_sampah: 'id_bank_sampah',
   created_at: 'created_at',
@@ -1433,6 +1434,13 @@ export type DateTimeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel
  * Reference to a field of type 'petugas_role'
  */
 export type Enumpetugas_roleFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'petugas_role'>
+    
+
+
+/**
+ * Reference to a field of type 'Boolean'
+ */
+export type BooleanFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Boolean'>
     
 
 

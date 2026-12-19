@@ -8,6 +8,7 @@ import { winstonlogger } from "./lib/winston-logger";
 import PenimbanganController from "./penimbangan/penimbangan.controller";
 import { MasterController } from "./master/master.controller";
 import TokenController from "./token/token.controller";
+import { Bootstrap } from "./bootstrap/bootstrap.service";
 
 const app = new Hono();
 
@@ -42,8 +43,10 @@ app.onError(GlobalError);
 for (let i = 0; i < app.routes.length; i++) {
   const route = app.routes[i];
   winstonlogger.info(
-    `[METHOD] ${route?.method.padEnd(6)} | [ROUTE] ${route?.path}`,
+    `[CE_VIOLET] | [METHOD] ${route?.method.padEnd(6)} | [ROUTE] ${route?.path}`,
   );
 }
+
+await Bootstrap();
 
 export default app;

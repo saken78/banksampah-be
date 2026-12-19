@@ -99,6 +99,7 @@ export const PetugasScalarFieldEnum = {
   username: 'username',
   password: 'password',
   role: 'role',
+  isAdmin: 'isAdmin',
   status: 'status',
   id_bank_sampah: 'id_bank_sampah',
   created_at: 'created_at',

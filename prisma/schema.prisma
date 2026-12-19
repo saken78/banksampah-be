@@ -29,6 +29,7 @@ model petugas {
   username              String                  @unique @db.VarChar(50)
   password              String                  @db.VarChar(255)
   role                  petugas_role
+  isAdmin               Boolean?                @default(false)
   status                petugas_status          @default(aktif)
   id_bank_sampah        String?
   bank_sampah           bank_sampah?            @relation(fields: [id_bank_sampah], references: [id], onDelete: Restrict)

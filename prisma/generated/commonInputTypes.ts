@@ -178,6 +178,11 @@ export type Enumpetugas_roleFilter<$PrismaModel = never> = {
   not?: Prisma.NestedEnumpetugas_roleFilter<$PrismaModel> | $Enums.petugas_role
 }
 
+export type BoolNullableFilter<$PrismaModel = never> = {
+  equals?: boolean | Prisma.BooleanFieldRefInput<$PrismaModel> | null
+  not?: Prisma.NestedBoolNullableFilter<$PrismaModel> | boolean | null
+}
+
 export type Enumpetugas_statusFilter<$PrismaModel = never> = {
   equals?: $Enums.petugas_status | Prisma.Enumpetugas_statusFieldRefInput<$PrismaModel>
   in?: $Enums.petugas_status[]
@@ -204,6 +209,14 @@ export type Enumpetugas_roleWithAggregatesFilter<$PrismaModel = never> = {
   _count?: Prisma.NestedIntFilter<$PrismaModel>
   _min?: Prisma.NestedEnumpetugas_roleFilter<$PrismaModel>
   _max?: Prisma.NestedEnumpetugas_roleFilter<$PrismaModel>
+}
+
+export type BoolNullableWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: boolean | Prisma.BooleanFieldRefInput<$PrismaModel> | null
+  not?: Prisma.NestedBoolNullableWithAggregatesFilter<$PrismaModel> | boolean | null
+  _count?: Prisma.NestedIntNullableFilter<$PrismaModel>
+  _min?: Prisma.NestedBoolNullableFilter<$PrismaModel>
+  _max?: Prisma.NestedBoolNullableFilter<$PrismaModel>
 }
 
 export type Enumpetugas_statusWithAggregatesFilter<$PrismaModel = never> = {
@@ -496,6 +509,11 @@ export type NestedEnumpetugas_roleFilter<$PrismaModel = never> = {
   not?: Prisma.NestedEnumpetugas_roleFilter<$PrismaModel> | $Enums.petugas_role
 }
 
+export type NestedBoolNullableFilter<$PrismaModel = never> = {
+  equals?: boolean | Prisma.BooleanFieldRefInput<$PrismaModel> | null
+  not?: Prisma.NestedBoolNullableFilter<$PrismaModel> | boolean | null
+}
+
 export type NestedEnumpetugas_statusFilter<$PrismaModel = never> = {
   equals?: $Enums.petugas_status | Prisma.Enumpetugas_statusFieldRefInput<$PrismaModel>
   in?: $Enums.petugas_status[]
@@ -522,6 +540,14 @@ export type NestedEnumpetugas_roleWithAggregatesFilter<$PrismaModel = never> = {
   _count?: Prisma.NestedIntFilter<$PrismaModel>
   _min?: Prisma.NestedEnumpetugas_roleFilter<$PrismaModel>
   _max?: Prisma.NestedEnumpetugas_roleFilter<$PrismaModel>
+}
+
+export type NestedBoolNullableWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: boolean | Prisma.BooleanFieldRefInput<$PrismaModel> | null
+  not?: Prisma.NestedBoolNullableWithAggregatesFilter<$PrismaModel> | boolean | null
+  _count?: Prisma.NestedIntNullableFilter<$PrismaModel>
+  _min?: Prisma.NestedBoolNullableFilter<$PrismaModel>
+  _max?: Prisma.NestedBoolNullableFilter<$PrismaModel>
 }
 
 export type NestedEnumpetugas_statusWithAggregatesFilter<$PrismaModel = never> = {

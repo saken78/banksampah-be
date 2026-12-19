@@ -10,5 +10,8 @@ declare module "bun" {
     PORT_DEV: string;
     CORS_ORIGIN_DEV: string;
     CORS_ORIGIN_PROD: string;
+    AD_EMAIL: string;
+    AD_PASSWORD: string;
+    AD_NAME: string;
   }
 }
