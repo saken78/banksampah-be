@@ -1,6 +1,6 @@
 import { Context, Hono } from "hono";
 import { HttpStatus } from "../lib/http-status";
-import { AuthGuard } from "./auth.middleware";
+import { AuthGuard, isSuperUser } from "./auth.middleware";
 import type { LoginRequest, RegisterRequest } from "./auth.model";
 import { AuthService } from "./auth.service";
 
@@ -12,7 +12,7 @@ AuthController.post("/login", async (c: Context) => {
   return c.json({ result }, HttpStatus.OK);
 });
 
-AuthController.post("/", async (c: Context) => {
+AuthController.post("/", isSuperUser, async (c: Context) => {
   const body: RegisterRequest = await c.req.json();
   const result = await AuthService.register(body);
   return c.json({ result }, HttpStatus.CREATED);
@@ -26,6 +26,11 @@ AuthController.get("/me", async (c: Context) => {
 
 AuthController.post("/logout", async (c: Context) => {
   const result = await AuthService.logout(c);
+  return c.json({ result }, HttpStatus.OK);
+});
+
+AuthController.delete("/delete", async (c: Context) => {
+  const result = await AuthService.deleteAccount(c);
   return c.json({ result }, HttpStatus.OK);
 });
 

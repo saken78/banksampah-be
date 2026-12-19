@@ -25,6 +25,7 @@ export type JWT_PAYLOAD = {
   username?: string;
   role?: petugas_role;
   nama_lengkap?: string;
+  isSuperUser?: boolean | null | undefined;
   exp?: number;
   iat?: number;
 };
@@ -43,4 +44,5 @@ export type UserForToken = {
   username: string;
   nama_lengkap: string;
   role: petugas_role;
+  isSuperUser?: boolean | null;
 };

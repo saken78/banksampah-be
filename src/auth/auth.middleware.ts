@@ -1,9 +1,7 @@
-import type { Context } from "hono";
 import { getSignedCookie } from "hono/cookie";
 import { createMiddleware } from "hono/factory";
 import { HTTPException } from "hono/http-exception";
 import { verify } from "hono/jwt";
-import type { petugas_role } from "../../prisma/generated/enums";
 import { HttpStatus } from "../lib/http-status";
 import { SECRET } from "../lib/secret";
 import type { JWT_PAYLOAD } from "./auth.model";
@@ -30,32 +28,56 @@ export const AuthGuard = createMiddleware(async (c, next) => {
     sub: payload.sub,
     username: payload.username,
     role: payload.role,
+    isSuperUser: payload.isSuperUser,
     nama_lengkap: payload.nama_lengkap,
   });
   await next();
 });
 
-export function RequireRole(...roles: petugas_role[]) {
-  return createMiddleware(async (c, next) => {
-    const user = c.get("user");
-    if (!user.role || !roles.includes(user.role)) {
-      throw new HTTPException(HttpStatus.FORBIDDEN, {
-        message: "Akses ditolak",
-      });
-    }
-    await next();
-  });
-}
-
-export function currentPetugasId(c: Context): string {
-  const user = c.get("user");
-  if (!user.sub) {
+export const isSuperUser = createMiddleware(async (c, next) => {
+  const token = await getSignedCookie(c, SECRET, "access_token");
+  if (!token) {
     throw new HTTPException(HttpStatus.UNAUTHORIZED, {
-      message: "Sesi tidak valid",
+      message: "Belum login",
     });
   }
-  return user.sub;
-}
+  let payload: JWT_PAYLOAD;
+  try {
+    payload = await verify(token, SECRET, "HS256");
+  } catch {
+    throw new HTTPException(HttpStatus.UNAUTHORIZED, {
+      message: "Sesi tidak valid atau sudah kedaluwarsa",
+    });
+  }
+  if (!(payload.role === "admin") && payload.isSuperUser === false) {
+    throw new HTTPException(HttpStatus.FORBIDDEN, {
+      message: "hanya admin dan superuser yang bisa akses",
+    });
+  }
+  await next();
+});
+
+// export function RequireRole(...roles: petugas_role[]) {
+//   return createMiddleware(async (c, next) => {
+//     const user = c.get("user");
+//     if (!user.role || !roles.includes(user.role)) {
+//       throw new HTTPException(HttpStatus.FORBIDDEN, {
+//         message: "Akses ditolak",
+//       });
+//     }
+//     await next();
+//   });
+// }
+
+// export function currentPetugasId(c: Context): string {
+//   const user = c.get("user");
+//   if (!user.sub) {
+//     throw new HTTPException(HttpStatus.UNAUTHORIZED, {
+//       message: "Sesi tidak valid",
+//     });
+//   }
+//   return user.sub;
+// }
 
 // export function resolveUnitId(c: Context, requested?: string | null): string {
 //   const user = c.get("user");

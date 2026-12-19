@@ -6,13 +6,15 @@ import { renewTokens } from "./auth.helper";
 import {
   LoginSchema,
   RegisterSchema,
+  type AuthResponse,
+  type JWT_PAYLOAD,
   type LoginRequest,
   type RegisterRequest,
 } from "./auth.model";
 import { deleteCookie } from "hono/cookie";
 
 export const AuthService = {
-  async register(request: RegisterRequest) {
+  async register(request: RegisterRequest): Promise<AuthResponse> {
     const parsed = RegisterSchema.parse(request);
 
     const exist = await prisma.petugas.findUnique({
@@ -57,7 +59,7 @@ export const AuthService = {
     return data;
   },
 
-  async login(c: Context, request: LoginRequest) {
+  async login(c: Context, request: LoginRequest): Promise<AuthResponse> {
     const parsed = LoginSchema.parse(request);
     const user = await prisma.petugas.findUnique({
       where: {
@@ -71,6 +73,7 @@ export const AuthService = {
         nama_lengkap: true,
         id_bank_sampah: true,
         status: true,
+        isSuperUser: true,
       },
     });
 
@@ -94,6 +97,7 @@ export const AuthService = {
       username: user.username,
       nama_lengkap: user.nama_lengkap,
       role: user.role,
+      status: user.status,
       id_bank_sampah: user.id_bank_sampah,
     };
   },
@@ -113,6 +117,7 @@ export const AuthService = {
         username: true,
         nama_lengkap: true,
         role: true,
+        isSuperUser: true,
         status: true,
         id_bank_sampah: true,
         bank_sampah: {
@@ -147,6 +152,34 @@ export const AuthService = {
         },
       });
     }
+    deleteCookie(c, "access_token", {
+      path: "/",
+    });
+    deleteCookie(c, "refresh_token", {
+      path: "/",
+    });
+    return {
+      message: "Logout berhasil",
+    };
+  },
+
+  async deleteAccount(c: Context) {
+    const user: JWT_PAYLOAD = c.get("user");
+    if (!user.sub) {
+      throw new HTTPException(HttpStatus.UNAUTHORIZED, {
+        message: "Silahkan login kembali",
+      });
+    }
+    if (user.isSuperUser === true) {
+      throw new HTTPException(HttpStatus.FORBIDDEN, {
+        message: "Akun Super User tidak bisa di hapus",
+      });
+    }
+    await prisma.petugas.delete({
+      where: {
+        id: user.sub,
+      },
+    });
     deleteCookie(c, "access_token", {
       path: "/",
     });
