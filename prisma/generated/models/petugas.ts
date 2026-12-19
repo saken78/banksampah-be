@@ -30,7 +30,7 @@ export type PetugasMinAggregateOutputType = {
   username: string | null
   password: string | null
   role: $Enums.petugas_role | null
-  isAdmin: boolean | null
+  isSuperUser: boolean | null
   status: $Enums.petugas_status | null
   id_bank_sampah: string | null
   created_at: Date | null
@@ -44,7 +44,7 @@ export type PetugasMaxAggregateOutputType = {
   username: string | null
   password: string | null
   role: $Enums.petugas_role | null
-  isAdmin: boolean | null
+  isSuperUser: boolean | null
   status: $Enums.petugas_status | null
   id_bank_sampah: string | null
   created_at: Date | null
@@ -58,7 +58,7 @@ export type PetugasCountAggregateOutputType = {
   username: number
   password: number
   role: number
-  isAdmin: number
+  isSuperUser: number
   status: number
   id_bank_sampah: number
   created_at: number
@@ -74,7 +74,7 @@ export type PetugasMinAggregateInputType = {
   username?: true
   password?: true
   role?: true
-  isAdmin?: true
+  isSuperUser?: true
   status?: true
   id_bank_sampah?: true
   created_at?: true
@@ -88,7 +88,7 @@ export type PetugasMaxAggregateInputType = {
   username?: true
   password?: true
   role?: true
-  isAdmin?: true
+  isSuperUser?: true
   status?: true
   id_bank_sampah?: true
   created_at?: true
@@ -102,7 +102,7 @@ export type PetugasCountAggregateInputType = {
   username?: true
   password?: true
   role?: true
-  isAdmin?: true
+  isSuperUser?: true
   status?: true
   id_bank_sampah?: true
   created_at?: true
@@ -189,7 +189,7 @@ export type PetugasGroupByOutputType = {
   username: string
   password: string
   role: $Enums.petugas_role
-  isAdmin: boolean | null
+  isSuperUser: boolean | null
   status: $Enums.petugas_status
   id_bank_sampah: string | null
   created_at: Date | null
@@ -224,7 +224,7 @@ export type petugasWhereInput = {
   username?: Prisma.StringFilter<"petugas"> | string
   password?: Prisma.StringFilter<"petugas"> | string
   role?: Prisma.Enumpetugas_roleFilter<"petugas"> | $Enums.petugas_role
-  isAdmin?: Prisma.BoolNullableFilter<"petugas"> | boolean | null
+  isSuperUser?: Prisma.BoolNullableFilter<"petugas"> | boolean | null
   status?: Prisma.Enumpetugas_statusFilter<"petugas"> | $Enums.petugas_status
   id_bank_sampah?: Prisma.StringNullableFilter<"petugas"> | string | null
   created_at?: Prisma.DateTimeNullableFilter<"petugas"> | Date | string | null
@@ -243,7 +243,7 @@ export type petugasOrderByWithRelationInput = {
   username?: Prisma.SortOrder
   password?: Prisma.SortOrder
   role?: Prisma.SortOrder
-  isAdmin?: Prisma.SortOrderInput | Prisma.SortOrder
+  isSuperUser?: Prisma.SortOrderInput | Prisma.SortOrder
   status?: Prisma.SortOrder
   id_bank_sampah?: Prisma.SortOrderInput | Prisma.SortOrder
   created_at?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -266,7 +266,7 @@ export type petugasWhereUniqueInput = Prisma.AtLeast<{
   nama_lengkap?: Prisma.StringFilter<"petugas"> | string
   password?: Prisma.StringFilter<"petugas"> | string
   role?: Prisma.Enumpetugas_roleFilter<"petugas"> | $Enums.petugas_role
-  isAdmin?: Prisma.BoolNullableFilter<"petugas"> | boolean | null
+  isSuperUser?: Prisma.BoolNullableFilter<"petugas"> | boolean | null
   status?: Prisma.Enumpetugas_statusFilter<"petugas"> | $Enums.petugas_status
   id_bank_sampah?: Prisma.StringNullableFilter<"petugas"> | string | null
   created_at?: Prisma.DateTimeNullableFilter<"petugas"> | Date | string | null
@@ -285,7 +285,7 @@ export type petugasOrderByWithAggregationInput = {
   username?: Prisma.SortOrder
   password?: Prisma.SortOrder
   role?: Prisma.SortOrder
-  isAdmin?: Prisma.SortOrderInput | Prisma.SortOrder
+  isSuperUser?: Prisma.SortOrderInput | Prisma.SortOrder
   status?: Prisma.SortOrder
   id_bank_sampah?: Prisma.SortOrderInput | Prisma.SortOrder
   created_at?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -305,7 +305,7 @@ export type petugasScalarWhereWithAggregatesInput = {
   username?: Prisma.StringWithAggregatesFilter<"petugas"> | string
   password?: Prisma.StringWithAggregatesFilter<"petugas"> | string
   role?: Prisma.Enumpetugas_roleWithAggregatesFilter<"petugas"> | $Enums.petugas_role
-  isAdmin?: Prisma.BoolNullableWithAggregatesFilter<"petugas"> | boolean | null
+  isSuperUser?: Prisma.BoolNullableWithAggregatesFilter<"petugas"> | boolean | null
   status?: Prisma.Enumpetugas_statusWithAggregatesFilter<"petugas"> | $Enums.petugas_status
   id_bank_sampah?: Prisma.StringNullableWithAggregatesFilter<"petugas"> | string | null
   created_at?: Prisma.DateTimeNullableWithAggregatesFilter<"petugas"> | Date | string | null
@@ -319,7 +319,7 @@ export type petugasCreateInput = {
   username: string
   password: string
   role: $Enums.petugas_role
-  isAdmin?: boolean | null
+  isSuperUser?: boolean | null
   status?: $Enums.petugas_status
   created_at?: Date | string | null
   rt_hash?: string | null
@@ -337,7 +337,7 @@ export type petugasUncheckedCreateInput = {
   username: string
   password: string
   role: $Enums.petugas_role
-  isAdmin?: boolean | null
+  isSuperUser?: boolean | null
   status?: $Enums.petugas_status
   id_bank_sampah?: string | null
   created_at?: Date | string | null
@@ -355,7 +355,7 @@ export type petugasUpdateInput = {
   username?: Prisma.StringFieldUpdateOperationsInput | string
   password?: Prisma.StringFieldUpdateOperationsInput | string
   role?: Prisma.Enumpetugas_roleFieldUpdateOperationsInput | $Enums.petugas_role
-  isAdmin?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
+  isSuperUser?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
   status?: Prisma.Enumpetugas_statusFieldUpdateOperationsInput | $Enums.petugas_status
   created_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   rt_hash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -373,7 +373,7 @@ export type petugasUncheckedUpdateInput = {
   username?: Prisma.StringFieldUpdateOperationsInput | string
   password?: Prisma.StringFieldUpdateOperationsInput | string
   role?: Prisma.Enumpetugas_roleFieldUpdateOperationsInput | $Enums.petugas_role
-  isAdmin?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
+  isSuperUser?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
   status?: Prisma.Enumpetugas_statusFieldUpdateOperationsInput | $Enums.petugas_status
   id_bank_sampah?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   created_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -391,7 +391,7 @@ export type petugasCreateManyInput = {
   username: string
   password: string
   role: $Enums.petugas_role
-  isAdmin?: boolean | null
+  isSuperUser?: boolean | null
   status?: $Enums.petugas_status
   id_bank_sampah?: string | null
   created_at?: Date | string | null
@@ -405,7 +405,7 @@ export type petugasUpdateManyMutationInput = {
   username?: Prisma.StringFieldUpdateOperationsInput | string
   password?: Prisma.StringFieldUpdateOperationsInput | string
   role?: Prisma.Enumpetugas_roleFieldUpdateOperationsInput | $Enums.petugas_role
-  isAdmin?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
+  isSuperUser?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
   status?: Prisma.Enumpetugas_statusFieldUpdateOperationsInput | $Enums.petugas_status
   created_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   rt_hash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -418,7 +418,7 @@ export type petugasUncheckedUpdateManyInput = {
   username?: Prisma.StringFieldUpdateOperationsInput | string
   password?: Prisma.StringFieldUpdateOperationsInput | string
   role?: Prisma.Enumpetugas_roleFieldUpdateOperationsInput | $Enums.petugas_role
-  isAdmin?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
+  isSuperUser?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
   status?: Prisma.Enumpetugas_statusFieldUpdateOperationsInput | $Enums.petugas_status
   id_bank_sampah?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   created_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -448,7 +448,7 @@ export type petugasCountOrderByAggregateInput = {
   username?: Prisma.SortOrder
   password?: Prisma.SortOrder
   role?: Prisma.SortOrder
-  isAdmin?: Prisma.SortOrder
+  isSuperUser?: Prisma.SortOrder
   status?: Prisma.SortOrder
   id_bank_sampah?: Prisma.SortOrder
   created_at?: Prisma.SortOrder
@@ -462,7 +462,7 @@ export type petugasMaxOrderByAggregateInput = {
   username?: Prisma.SortOrder
   password?: Prisma.SortOrder
   role?: Prisma.SortOrder
-  isAdmin?: Prisma.SortOrder
+  isSuperUser?: Prisma.SortOrder
   status?: Prisma.SortOrder
   id_bank_sampah?: Prisma.SortOrder
   created_at?: Prisma.SortOrder
@@ -476,7 +476,7 @@ export type petugasMinOrderByAggregateInput = {
   username?: Prisma.SortOrder
   password?: Prisma.SortOrder
   role?: Prisma.SortOrder
-  isAdmin?: Prisma.SortOrder
+  isSuperUser?: Prisma.SortOrder
   status?: Prisma.SortOrder
   id_bank_sampah?: Prisma.SortOrder
   created_at?: Prisma.SortOrder
@@ -609,7 +609,7 @@ export type petugasCreateWithoutBank_sampahInput = {
   username: string
   password: string
   role: $Enums.petugas_role
-  isAdmin?: boolean | null
+  isSuperUser?: boolean | null
   status?: $Enums.petugas_status
   created_at?: Date | string | null
   rt_hash?: string | null
@@ -626,7 +626,7 @@ export type petugasUncheckedCreateWithoutBank_sampahInput = {
   username: string
   password: string
   role: $Enums.petugas_role
-  isAdmin?: boolean | null
+  isSuperUser?: boolean | null
   status?: $Enums.petugas_status
   created_at?: Date | string | null
   rt_hash?: string | null
@@ -672,7 +672,7 @@ export type petugasScalarWhereInput = {
   username?: Prisma.StringFilter<"petugas"> | string
   password?: Prisma.StringFilter<"petugas"> | string
   role?: Prisma.Enumpetugas_roleFilter<"petugas"> | $Enums.petugas_role
-  isAdmin?: Prisma.BoolNullableFilter<"petugas"> | boolean | null
+  isSuperUser?: Prisma.BoolNullableFilter<"petugas"> | boolean | null
   status?: Prisma.Enumpetugas_statusFilter<"petugas"> | $Enums.petugas_status
   id_bank_sampah?: Prisma.StringNullableFilter<"petugas"> | string | null
   created_at?: Prisma.DateTimeNullableFilter<"petugas"> | Date | string | null
@@ -686,7 +686,7 @@ export type petugasCreateWithoutTransaksiInput = {
   username: string
   password: string
   role: $Enums.petugas_role
-  isAdmin?: boolean | null
+  isSuperUser?: boolean | null
   status?: $Enums.petugas_status
   created_at?: Date | string | null
   rt_hash?: string | null
@@ -703,7 +703,7 @@ export type petugasUncheckedCreateWithoutTransaksiInput = {
   username: string
   password: string
   role: $Enums.petugas_role
-  isAdmin?: boolean | null
+  isSuperUser?: boolean | null
   status?: $Enums.petugas_status
   id_bank_sampah?: string | null
   created_at?: Date | string | null
@@ -736,7 +736,7 @@ export type petugasUpdateWithoutTransaksiInput = {
   username?: Prisma.StringFieldUpdateOperationsInput | string
   password?: Prisma.StringFieldUpdateOperationsInput | string
   role?: Prisma.Enumpetugas_roleFieldUpdateOperationsInput | $Enums.petugas_role
-  isAdmin?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
+  isSuperUser?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
   status?: Prisma.Enumpetugas_statusFieldUpdateOperationsInput | $Enums.petugas_status
   created_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   rt_hash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -753,7 +753,7 @@ export type petugasUncheckedUpdateWithoutTransaksiInput = {
   username?: Prisma.StringFieldUpdateOperationsInput | string
   password?: Prisma.StringFieldUpdateOperationsInput | string
   role?: Prisma.Enumpetugas_roleFieldUpdateOperationsInput | $Enums.petugas_role
-  isAdmin?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
+  isSuperUser?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
   status?: Prisma.Enumpetugas_statusFieldUpdateOperationsInput | $Enums.petugas_status
   id_bank_sampah?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   created_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -770,7 +770,7 @@ export type petugasCreateWithoutPenimbanganInput = {
   username: string
   password: string
   role: $Enums.petugas_role
-  isAdmin?: boolean | null
+  isSuperUser?: boolean | null
   status?: $Enums.petugas_status
   created_at?: Date | string | null
   rt_hash?: string | null
@@ -787,7 +787,7 @@ export type petugasUncheckedCreateWithoutPenimbanganInput = {
   username: string
   password: string
   role: $Enums.petugas_role
-  isAdmin?: boolean | null
+  isSuperUser?: boolean | null
   status?: $Enums.petugas_status
   id_bank_sampah?: string | null
   created_at?: Date | string | null
@@ -820,7 +820,7 @@ export type petugasUpdateWithoutPenimbanganInput = {
   username?: Prisma.StringFieldUpdateOperationsInput | string
   password?: Prisma.StringFieldUpdateOperationsInput | string
   role?: Prisma.Enumpetugas_roleFieldUpdateOperationsInput | $Enums.petugas_role
-  isAdmin?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
+  isSuperUser?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
   status?: Prisma.Enumpetugas_statusFieldUpdateOperationsInput | $Enums.petugas_status
   created_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   rt_hash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -837,7 +837,7 @@ export type petugasUncheckedUpdateWithoutPenimbanganInput = {
   username?: Prisma.StringFieldUpdateOperationsInput | string
   password?: Prisma.StringFieldUpdateOperationsInput | string
   role?: Prisma.Enumpetugas_roleFieldUpdateOperationsInput | $Enums.petugas_role
-  isAdmin?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
+  isSuperUser?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
   status?: Prisma.Enumpetugas_statusFieldUpdateOperationsInput | $Enums.petugas_status
   id_bank_sampah?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   created_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -854,7 +854,7 @@ export type petugasCreateWithoutPenjualan_ke_indukInput = {
   username: string
   password: string
   role: $Enums.petugas_role
-  isAdmin?: boolean | null
+  isSuperUser?: boolean | null
   status?: $Enums.petugas_status
   created_at?: Date | string | null
   rt_hash?: string | null
@@ -871,7 +871,7 @@ export type petugasUncheckedCreateWithoutPenjualan_ke_indukInput = {
   username: string
   password: string
   role: $Enums.petugas_role
-  isAdmin?: boolean | null
+  isSuperUser?: boolean | null
   status?: $Enums.petugas_status
   id_bank_sampah?: string | null
   created_at?: Date | string | null
@@ -904,7 +904,7 @@ export type petugasUpdateWithoutPenjualan_ke_indukInput = {
   username?: Prisma.StringFieldUpdateOperationsInput | string
   password?: Prisma.StringFieldUpdateOperationsInput | string
   role?: Prisma.Enumpetugas_roleFieldUpdateOperationsInput | $Enums.petugas_role
-  isAdmin?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
+  isSuperUser?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
   status?: Prisma.Enumpetugas_statusFieldUpdateOperationsInput | $Enums.petugas_status
   created_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   rt_hash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -921,7 +921,7 @@ export type petugasUncheckedUpdateWithoutPenjualan_ke_indukInput = {
   username?: Prisma.StringFieldUpdateOperationsInput | string
   password?: Prisma.StringFieldUpdateOperationsInput | string
   role?: Prisma.Enumpetugas_roleFieldUpdateOperationsInput | $Enums.petugas_role
-  isAdmin?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
+  isSuperUser?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
   status?: Prisma.Enumpetugas_statusFieldUpdateOperationsInput | $Enums.petugas_status
   id_bank_sampah?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   created_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -938,7 +938,7 @@ export type petugasCreateWithoutPenjualan_ke_pengepulInput = {
   username: string
   password: string
   role: $Enums.petugas_role
-  isAdmin?: boolean | null
+  isSuperUser?: boolean | null
   status?: $Enums.petugas_status
   created_at?: Date | string | null
   rt_hash?: string | null
@@ -955,7 +955,7 @@ export type petugasUncheckedCreateWithoutPenjualan_ke_pengepulInput = {
   username: string
   password: string
   role: $Enums.petugas_role
-  isAdmin?: boolean | null
+  isSuperUser?: boolean | null
   status?: $Enums.petugas_status
   id_bank_sampah?: string | null
   created_at?: Date | string | null
@@ -988,7 +988,7 @@ export type petugasUpdateWithoutPenjualan_ke_pengepulInput = {
   username?: Prisma.StringFieldUpdateOperationsInput | string
   password?: Prisma.StringFieldUpdateOperationsInput | string
   role?: Prisma.Enumpetugas_roleFieldUpdateOperationsInput | $Enums.petugas_role
-  isAdmin?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
+  isSuperUser?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
   status?: Prisma.Enumpetugas_statusFieldUpdateOperationsInput | $Enums.petugas_status
   created_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   rt_hash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1005,7 +1005,7 @@ export type petugasUncheckedUpdateWithoutPenjualan_ke_pengepulInput = {
   username?: Prisma.StringFieldUpdateOperationsInput | string
   password?: Prisma.StringFieldUpdateOperationsInput | string
   role?: Prisma.Enumpetugas_roleFieldUpdateOperationsInput | $Enums.petugas_role
-  isAdmin?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
+  isSuperUser?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
   status?: Prisma.Enumpetugas_statusFieldUpdateOperationsInput | $Enums.petugas_status
   id_bank_sampah?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   created_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -1022,7 +1022,7 @@ export type petugasCreateManyBank_sampahInput = {
   username: string
   password: string
   role: $Enums.petugas_role
-  isAdmin?: boolean | null
+  isSuperUser?: boolean | null
   status?: $Enums.petugas_status
   created_at?: Date | string | null
   rt_hash?: string | null
@@ -1035,7 +1035,7 @@ export type petugasUpdateWithoutBank_sampahInput = {
   username?: Prisma.StringFieldUpdateOperationsInput | string
   password?: Prisma.StringFieldUpdateOperationsInput | string
   role?: Prisma.Enumpetugas_roleFieldUpdateOperationsInput | $Enums.petugas_role
-  isAdmin?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
+  isSuperUser?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
   status?: Prisma.Enumpetugas_statusFieldUpdateOperationsInput | $Enums.petugas_status
   created_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   rt_hash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1052,7 +1052,7 @@ export type petugasUncheckedUpdateWithoutBank_sampahInput = {
   username?: Prisma.StringFieldUpdateOperationsInput | string
   password?: Prisma.StringFieldUpdateOperationsInput | string
   role?: Prisma.Enumpetugas_roleFieldUpdateOperationsInput | $Enums.petugas_role
-  isAdmin?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
+  isSuperUser?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
   status?: Prisma.Enumpetugas_statusFieldUpdateOperationsInput | $Enums.petugas_status
   created_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   rt_hash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1069,7 +1069,7 @@ export type petugasUncheckedUpdateManyWithoutBank_sampahInput = {
   username?: Prisma.StringFieldUpdateOperationsInput | string
   password?: Prisma.StringFieldUpdateOperationsInput | string
   role?: Prisma.Enumpetugas_roleFieldUpdateOperationsInput | $Enums.petugas_role
-  isAdmin?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
+  isSuperUser?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
   status?: Prisma.Enumpetugas_statusFieldUpdateOperationsInput | $Enums.petugas_status
   created_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   rt_hash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1140,7 +1140,7 @@ export type petugasSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs 
   username?: boolean
   password?: boolean
   role?: boolean
-  isAdmin?: boolean
+  isSuperUser?: boolean
   status?: boolean
   id_bank_sampah?: boolean
   created_at?: boolean
@@ -1162,7 +1162,7 @@ export type petugasSelectScalar = {
   username?: boolean
   password?: boolean
   role?: boolean
-  isAdmin?: boolean
+  isSuperUser?: boolean
   status?: boolean
   id_bank_sampah?: boolean
   created_at?: boolean
@@ -1170,7 +1170,7 @@ export type petugasSelectScalar = {
   expires_at?: boolean
 }
 
-export type petugasOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "nama_lengkap" | "username" | "password" | "role" | "isAdmin" | "status" | "id_bank_sampah" | "created_at" | "rt_hash" | "expires_at", ExtArgs["result"]["petugas"]>
+export type petugasOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "nama_lengkap" | "username" | "password" | "role" | "isSuperUser" | "status" | "id_bank_sampah" | "created_at" | "rt_hash" | "expires_at", ExtArgs["result"]["petugas"]>
 export type petugasInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   bank_sampah?: boolean | Prisma.petugas$bank_sampahArgs<ExtArgs>
   penimbangan?: boolean | Prisma.petugas$penimbanganArgs<ExtArgs>
@@ -1195,7 +1195,7 @@ export type $petugasPayload<ExtArgs extends runtime.Types.Extensions.InternalArg
     username: string
     password: string
     role: $Enums.petugas_role
-    isAdmin: boolean | null
+    isSuperUser: boolean | null
     status: $Enums.petugas_status
     id_bank_sampah: string | null
     created_at: Date | null
@@ -1580,7 +1580,7 @@ export interface petugasFieldRefs {
   readonly username: Prisma.FieldRef<"petugas", 'String'>
   readonly password: Prisma.FieldRef<"petugas", 'String'>
   readonly role: Prisma.FieldRef<"petugas", 'petugas_role'>
-  readonly isAdmin: Prisma.FieldRef<"petugas", 'Boolean'>
+  readonly isSuperUser: Prisma.FieldRef<"petugas", 'Boolean'>
   readonly status: Prisma.FieldRef<"petugas", 'petugas_status'>
   readonly id_bank_sampah: Prisma.FieldRef<"petugas", 'String'>
   readonly created_at: Prisma.FieldRef<"petugas", 'DateTime'>

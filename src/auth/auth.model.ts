@@ -9,6 +9,7 @@ export const RegisterSchema = z.object({
   password: z.string().min(8),
   nama_lengkap: z.string().min(4).max(255),
   role: z.enum(["admin", "petugas_bsu", "petugas_bsi"]),
+  isSuperUser: z.boolean().optional(),
 });
 
 export const LoginSchema = z.object({

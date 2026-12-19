@@ -36,12 +36,13 @@ export const AuthService = {
       timeCost: 3,
     });
 
-    return prisma.petugas.create({
+    const data = prisma.petugas.create({
       data: {
         username: parsed.username,
         password: password_hashed,
         nama_lengkap: parsed.nama_lengkap,
         role: parsed.role,
+        isSuperUser: parsed.isSuperUser ?? false,
       },
       select: {
         id: true,
@@ -52,6 +53,8 @@ export const AuthService = {
         id_bank_sampah: true,
       },
     });
+
+    return data;
   },
 
   async login(c: Context, request: LoginRequest) {
