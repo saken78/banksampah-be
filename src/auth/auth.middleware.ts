@@ -34,7 +34,7 @@ export const AuthGuard = createMiddleware(async (c, next) => {
   await next();
 });
 
-export const isSuperUser = createMiddleware(async (c, next) => {
+export const RequireSuperUser = createMiddleware(async (c, next) => {
   const token = await getSignedCookie(c, SECRET, "access_token");
   if (!token) {
     throw new HTTPException(HttpStatus.UNAUTHORIZED, {
@@ -49,7 +49,7 @@ export const isSuperUser = createMiddleware(async (c, next) => {
       message: "Sesi tidak valid atau sudah kedaluwarsa",
     });
   }
-  if (!(payload.role === "admin") && payload.isSuperUser === false) {
+  if (payload.role !== "admin" && payload.isSuperUser !== true) {
     throw new HTTPException(HttpStatus.FORBIDDEN, {
       message: "hanya admin dan superuser yang bisa akses",
     });

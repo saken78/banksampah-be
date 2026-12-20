@@ -187,7 +187,7 @@ export const AuthService = {
       path: "/",
     });
     return {
-      message: "Logout berhasil",
+      message: "Akun berhasil dihapus",
     };
   },
 };
