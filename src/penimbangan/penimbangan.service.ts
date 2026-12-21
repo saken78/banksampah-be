@@ -5,22 +5,54 @@ import {
   CatatPenimbanganSchema,
   type CatatPenimbanganRequest,
 } from "./penimbangan.model";
+import type { Context } from "hono";
+import type { JWT_PAYLOAD } from "../auth/auth.model";
 
 export const PenimbanganService = {
-  async catat(request: CatatPenimbanganRequest) {
+  async catat(request: CatatPenimbanganRequest, c: Context) {
     const parsed = CatatPenimbanganSchema.parse(request);
-    // find jenis_sampah from db
-    const jenis_sampah = await prisma.jenis_sampah.findMany({
-      where: {
-        id: {
-          in: parsed.items.map((item) => item.id_jenis_sampah),
+
+    // check warga & bank_sampah
+    const [warga, bankSampah] = await Promise.all([
+      prisma.warga.findUnique({
+        where: {
+          id: parsed.id_warga,
         },
+      }),
+      prisma.bank_sampah.findUnique({
+        where: {
+          id: parsed.id_bank_sampah,
+        },
+      }),
+    ]);
+    if (!warga) {
+      throw new HTTPException(HttpStatus.NOT_FOUND, {
+        message: "Warga tidak ditemukan",
+      });
+    }
+    if (!bankSampah) {
+      throw new HTTPException(HttpStatus.NOT_FOUND, {
+        message: "Bank sampah tidak ditemukan",
+      });
+    }
+
+    const jenisIds = parsed.items.map((item) => {
+      return item.id_jenis_sampah;
+    });
+
+    const uniqueJenisId = Array.from(new Set(jenisIds));
+
+    // find jenis_sampah from db
+    const jenis_sampah = await prisma.harga_sampah_bsu.findMany({
+      where: {
+        id_jenis_sampah: {
+          in: uniqueJenisId,
+        },
+        id_bank_sampah: parsed.id_bank_sampah,
       },
       select: {
         id: true,
-        nama_sampah: true,
         harga_nasabah: true,
-        satuan: true,
       },
     });
 
@@ -52,11 +84,17 @@ export const PenimbanganService = {
     );
 
     const transaksi = await prisma.$transaction(async (tx) => {
+      const petugas: JWT_PAYLOAD | undefined = c.get("user");
+      if (!petugas?.sub) {
+        throw new HTTPException(HttpStatus.UNAUTHORIZED, {
+          message: "Id Petugas undefined",
+        });
+      }
       const transaksi = await tx.transaksi.create({
         data: {
           id_warga: parsed.id_warga,
           id_bank_sampah: parsed.id_bank_sampah,
-          id_petugas: parsed.id_petugas,
+          id_petugas: petugas.sub,
           jenis_transaksi: "setor_sampah",
           nilai: total,
         },
@@ -66,7 +104,7 @@ export const PenimbanganService = {
         data: {
           id_warga: parsed.id_warga,
           id_bank_sampah: parsed.id_bank_sampah,
-          id_petugas: parsed.id_petugas,
+          id_petugas: petugas.sub,
           total_harga: total,
           transaksiId: transaksi.id,
         },
@@ -82,10 +120,22 @@ export const PenimbanganService = {
         })),
       });
 
+      const bank_sampah = await tx.bank_sampah.update({
+        where: {
+          id: parsed.id_bank_sampah,
+        },
+        data: {
+          saldo_kas: {
+            increment: total,
+          },
+        },
+      });
+
       return {
         penimbangan,
         detail,
         transaksi,
+        bank_sampah,
       };
     });
     return transaksi;

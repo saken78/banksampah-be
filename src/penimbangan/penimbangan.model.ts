@@ -2,7 +2,6 @@ import z from "zod";
 
 export const CatatPenimbanganSchema = z.object({
   id_warga: z.uuid(),
-  id_petugas: z.uuid(),
   id_bank_sampah: z.uuid(),
   items: z
     .array(

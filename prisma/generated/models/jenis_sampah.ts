@@ -27,15 +27,11 @@ export type AggregateJenis_sampah = {
 }
 
 export type Jenis_sampahAvgAggregateOutputType = {
-  harga_nasabah: runtime.Decimal | null
-  harga_bsu: runtime.Decimal | null
-  harga_pengepul: runtime.Decimal | null
+  harga_bsi: runtime.Decimal | null
 }
 
 export type Jenis_sampahSumAggregateOutputType = {
-  harga_nasabah: runtime.Decimal | null
-  harga_bsu: runtime.Decimal | null
-  harga_pengepul: runtime.Decimal | null
+  harga_bsi: runtime.Decimal | null
 }
 
 export type Jenis_sampahMinAggregateOutputType = {
@@ -44,9 +40,7 @@ export type Jenis_sampahMinAggregateOutputType = {
   deskripsi: string | null
   satuan: string | null
   status: $Enums.jenis_sampah_status | null
-  harga_nasabah: runtime.Decimal | null
-  harga_bsu: runtime.Decimal | null
-  harga_pengepul: runtime.Decimal | null
+  harga_bsi: runtime.Decimal | null
   created_at: Date | null
 }
 
@@ -56,9 +50,7 @@ export type Jenis_sampahMaxAggregateOutputType = {
   deskripsi: string | null
   satuan: string | null
   status: $Enums.jenis_sampah_status | null
-  harga_nasabah: runtime.Decimal | null
-  harga_bsu: runtime.Decimal | null
-  harga_pengepul: runtime.Decimal | null
+  harga_bsi: runtime.Decimal | null
   created_at: Date | null
 }
 
@@ -68,24 +60,18 @@ export type Jenis_sampahCountAggregateOutputType = {
   deskripsi: number
   satuan: number
   status: number
-  harga_nasabah: number
-  harga_bsu: number
-  harga_pengepul: number
+  harga_bsi: number
   created_at: number
   _all: number
 }
 
 
 export type Jenis_sampahAvgAggregateInputType = {
-  harga_nasabah?: true
-  harga_bsu?: true
-  harga_pengepul?: true
+  harga_bsi?: true
 }
 
 export type Jenis_sampahSumAggregateInputType = {
-  harga_nasabah?: true
-  harga_bsu?: true
-  harga_pengepul?: true
+  harga_bsi?: true
 }
 
 export type Jenis_sampahMinAggregateInputType = {
@@ -94,9 +80,7 @@ export type Jenis_sampahMinAggregateInputType = {
   deskripsi?: true
   satuan?: true
   status?: true
-  harga_nasabah?: true
-  harga_bsu?: true
-  harga_pengepul?: true
+  harga_bsi?: true
   created_at?: true
 }
 
@@ -106,9 +90,7 @@ export type Jenis_sampahMaxAggregateInputType = {
   deskripsi?: true
   satuan?: true
   status?: true
-  harga_nasabah?: true
-  harga_bsu?: true
-  harga_pengepul?: true
+  harga_bsi?: true
   created_at?: true
 }
 
@@ -118,9 +100,7 @@ export type Jenis_sampahCountAggregateInputType = {
   deskripsi?: true
   satuan?: true
   status?: true
-  harga_nasabah?: true
-  harga_bsu?: true
-  harga_pengepul?: true
+  harga_bsi?: true
   created_at?: true
   _all?: true
 }
@@ -217,9 +197,7 @@ export type Jenis_sampahGroupByOutputType = {
   deskripsi: string | null
   satuan: string
   status: $Enums.jenis_sampah_status
-  harga_nasabah: runtime.Decimal
-  harga_bsu: runtime.Decimal
-  harga_pengepul: runtime.Decimal
+  harga_bsi: runtime.Decimal
   created_at: Date
   _count: Jenis_sampahCountAggregateOutputType | null
   _avg: Jenis_sampahAvgAggregateOutputType | null
@@ -252,11 +230,13 @@ export type jenis_sampahWhereInput = {
   deskripsi?: Prisma.StringNullableFilter<"jenis_sampah"> | string | null
   satuan?: Prisma.StringFilter<"jenis_sampah"> | string
   status?: Prisma.Enumjenis_sampah_statusFilter<"jenis_sampah"> | $Enums.jenis_sampah_status
-  harga_nasabah?: Prisma.DecimalFilter<"jenis_sampah"> | runtime.Decimal | runtime.DecimalJsLike | number | string
-  harga_bsu?: Prisma.DecimalFilter<"jenis_sampah"> | runtime.Decimal | runtime.DecimalJsLike | number | string
-  harga_pengepul?: Prisma.DecimalFilter<"jenis_sampah"> | runtime.Decimal | runtime.DecimalJsLike | number | string
+  harga_bsi?: Prisma.DecimalFilter<"jenis_sampah"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   created_at?: Prisma.DateTimeFilter<"jenis_sampah"> | Date | string
   detail_timbangan?: Prisma.Detail_timbanganListRelationFilter
+  harga_sampah_bsu?: Prisma.Harga_sampah_bsuListRelationFilter
+  harga_sampah_pengepul?: Prisma.Harga_sampah_pengepulListRelationFilter
+  detail_penjualan_induk?: Prisma.Detail_penjualan_indukListRelationFilter
+  detail_penjualan_pengepul?: Prisma.Detail_penjualan_pengepulListRelationFilter
 }
 
 export type jenis_sampahOrderByWithRelationInput = {
@@ -265,11 +245,13 @@ export type jenis_sampahOrderByWithRelationInput = {
   deskripsi?: Prisma.SortOrderInput | Prisma.SortOrder
   satuan?: Prisma.SortOrder
   status?: Prisma.SortOrder
-  harga_nasabah?: Prisma.SortOrder
-  harga_bsu?: Prisma.SortOrder
-  harga_pengepul?: Prisma.SortOrder
+  harga_bsi?: Prisma.SortOrder
   created_at?: Prisma.SortOrder
   detail_timbangan?: Prisma.detail_timbanganOrderByRelationAggregateInput
+  harga_sampah_bsu?: Prisma.harga_sampah_bsuOrderByRelationAggregateInput
+  harga_sampah_pengepul?: Prisma.harga_sampah_pengepulOrderByRelationAggregateInput
+  detail_penjualan_induk?: Prisma.detail_penjualan_indukOrderByRelationAggregateInput
+  detail_penjualan_pengepul?: Prisma.detail_penjualan_pengepulOrderByRelationAggregateInput
   _relevance?: Prisma.jenis_sampahOrderByRelevanceInput
 }
 
@@ -282,11 +264,13 @@ export type jenis_sampahWhereUniqueInput = Prisma.AtLeast<{
   deskripsi?: Prisma.StringNullableFilter<"jenis_sampah"> | string | null
   satuan?: Prisma.StringFilter<"jenis_sampah"> | string
   status?: Prisma.Enumjenis_sampah_statusFilter<"jenis_sampah"> | $Enums.jenis_sampah_status
-  harga_nasabah?: Prisma.DecimalFilter<"jenis_sampah"> | runtime.Decimal | runtime.DecimalJsLike | number | string
-  harga_bsu?: Prisma.DecimalFilter<"jenis_sampah"> | runtime.Decimal | runtime.DecimalJsLike | number | string
-  harga_pengepul?: Prisma.DecimalFilter<"jenis_sampah"> | runtime.Decimal | runtime.DecimalJsLike | number | string
+  harga_bsi?: Prisma.DecimalFilter<"jenis_sampah"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   created_at?: Prisma.DateTimeFilter<"jenis_sampah"> | Date | string
   detail_timbangan?: Prisma.Detail_timbanganListRelationFilter
+  harga_sampah_bsu?: Prisma.Harga_sampah_bsuListRelationFilter
+  harga_sampah_pengepul?: Prisma.Harga_sampah_pengepulListRelationFilter
+  detail_penjualan_induk?: Prisma.Detail_penjualan_indukListRelationFilter
+  detail_penjualan_pengepul?: Prisma.Detail_penjualan_pengepulListRelationFilter
 }, "id">
 
 export type jenis_sampahOrderByWithAggregationInput = {
@@ -295,9 +279,7 @@ export type jenis_sampahOrderByWithAggregationInput = {
   deskripsi?: Prisma.SortOrderInput | Prisma.SortOrder
   satuan?: Prisma.SortOrder
   status?: Prisma.SortOrder
-  harga_nasabah?: Prisma.SortOrder
-  harga_bsu?: Prisma.SortOrder
-  harga_pengepul?: Prisma.SortOrder
+  harga_bsi?: Prisma.SortOrder
   created_at?: Prisma.SortOrder
   _count?: Prisma.jenis_sampahCountOrderByAggregateInput
   _avg?: Prisma.jenis_sampahAvgOrderByAggregateInput
@@ -315,9 +297,7 @@ export type jenis_sampahScalarWhereWithAggregatesInput = {
   deskripsi?: Prisma.StringNullableWithAggregatesFilter<"jenis_sampah"> | string | null
   satuan?: Prisma.StringWithAggregatesFilter<"jenis_sampah"> | string
   status?: Prisma.Enumjenis_sampah_statusWithAggregatesFilter<"jenis_sampah"> | $Enums.jenis_sampah_status
-  harga_nasabah?: Prisma.DecimalWithAggregatesFilter<"jenis_sampah"> | runtime.Decimal | runtime.DecimalJsLike | number | string
-  harga_bsu?: Prisma.DecimalWithAggregatesFilter<"jenis_sampah"> | runtime.Decimal | runtime.DecimalJsLike | number | string
-  harga_pengepul?: Prisma.DecimalWithAggregatesFilter<"jenis_sampah"> | runtime.Decimal | runtime.DecimalJsLike | number | string
+  harga_bsi?: Prisma.DecimalWithAggregatesFilter<"jenis_sampah"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   created_at?: Prisma.DateTimeWithAggregatesFilter<"jenis_sampah"> | Date | string
 }
 
@@ -327,11 +307,13 @@ export type jenis_sampahCreateInput = {
   deskripsi?: string | null
   satuan?: string
   status?: $Enums.jenis_sampah_status
-  harga_nasabah?: runtime.Decimal | runtime.DecimalJsLike | number | string
-  harga_bsu?: runtime.Decimal | runtime.DecimalJsLike | number | string
-  harga_pengepul?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  harga_bsi?: runtime.Decimal | runtime.DecimalJsLike | number | string
   created_at?: Date | string
   detail_timbangan?: Prisma.detail_timbanganCreateNestedManyWithoutJenis_sampahInput
+  harga_sampah_bsu?: Prisma.harga_sampah_bsuCreateNestedManyWithoutJenis_sampahInput
+  harga_sampah_pengepul?: Prisma.harga_sampah_pengepulCreateNestedManyWithoutJenis_sampahInput
+  detail_penjualan_induk?: Prisma.detail_penjualan_indukCreateNestedManyWithoutJenis_sampahInput
+  detail_penjualan_pengepul?: Prisma.detail_penjualan_pengepulCreateNestedManyWithoutJenis_sampahInput
 }
 
 export type jenis_sampahUncheckedCreateInput = {
@@ -340,11 +322,13 @@ export type jenis_sampahUncheckedCreateInput = {
   deskripsi?: string | null
   satuan?: string
   status?: $Enums.jenis_sampah_status
-  harga_nasabah?: runtime.Decimal | runtime.DecimalJsLike | number | string
-  harga_bsu?: runtime.Decimal | runtime.DecimalJsLike | number | string
-  harga_pengepul?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  harga_bsi?: runtime.Decimal | runtime.DecimalJsLike | number | string
   created_at?: Date | string
   detail_timbangan?: Prisma.detail_timbanganUncheckedCreateNestedManyWithoutJenis_sampahInput
+  harga_sampah_bsu?: Prisma.harga_sampah_bsuUncheckedCreateNestedManyWithoutJenis_sampahInput
+  harga_sampah_pengepul?: Prisma.harga_sampah_pengepulUncheckedCreateNestedManyWithoutJenis_sampahInput
+  detail_penjualan_induk?: Prisma.detail_penjualan_indukUncheckedCreateNestedManyWithoutJenis_sampahInput
+  detail_penjualan_pengepul?: Prisma.detail_penjualan_pengepulUncheckedCreateNestedManyWithoutJenis_sampahInput
 }
 
 export type jenis_sampahUpdateInput = {
@@ -353,11 +337,13 @@ export type jenis_sampahUpdateInput = {
   deskripsi?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   satuan?: Prisma.StringFieldUpdateOperationsInput | string
   status?: Prisma.Enumjenis_sampah_statusFieldUpdateOperationsInput | $Enums.jenis_sampah_status
-  harga_nasabah?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
-  harga_bsu?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
-  harga_pengepul?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  harga_bsi?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   detail_timbangan?: Prisma.detail_timbanganUpdateManyWithoutJenis_sampahNestedInput
+  harga_sampah_bsu?: Prisma.harga_sampah_bsuUpdateManyWithoutJenis_sampahNestedInput
+  harga_sampah_pengepul?: Prisma.harga_sampah_pengepulUpdateManyWithoutJenis_sampahNestedInput
+  detail_penjualan_induk?: Prisma.detail_penjualan_indukUpdateManyWithoutJenis_sampahNestedInput
+  detail_penjualan_pengepul?: Prisma.detail_penjualan_pengepulUpdateManyWithoutJenis_sampahNestedInput
 }
 
 export type jenis_sampahUncheckedUpdateInput = {
@@ -366,11 +352,13 @@ export type jenis_sampahUncheckedUpdateInput = {
   deskripsi?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   satuan?: Prisma.StringFieldUpdateOperationsInput | string
   status?: Prisma.Enumjenis_sampah_statusFieldUpdateOperationsInput | $Enums.jenis_sampah_status
-  harga_nasabah?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
-  harga_bsu?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
-  harga_pengepul?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  harga_bsi?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   detail_timbangan?: Prisma.detail_timbanganUncheckedUpdateManyWithoutJenis_sampahNestedInput
+  harga_sampah_bsu?: Prisma.harga_sampah_bsuUncheckedUpdateManyWithoutJenis_sampahNestedInput
+  harga_sampah_pengepul?: Prisma.harga_sampah_pengepulUncheckedUpdateManyWithoutJenis_sampahNestedInput
+  detail_penjualan_induk?: Prisma.detail_penjualan_indukUncheckedUpdateManyWithoutJenis_sampahNestedInput
+  detail_penjualan_pengepul?: Prisma.detail_penjualan_pengepulUncheckedUpdateManyWithoutJenis_sampahNestedInput
 }
 
 export type jenis_sampahCreateManyInput = {
@@ -379,9 +367,7 @@ export type jenis_sampahCreateManyInput = {
   deskripsi?: string | null
   satuan?: string
   status?: $Enums.jenis_sampah_status
-  harga_nasabah?: runtime.Decimal | runtime.DecimalJsLike | number | string
-  harga_bsu?: runtime.Decimal | runtime.DecimalJsLike | number | string
-  harga_pengepul?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  harga_bsi?: runtime.Decimal | runtime.DecimalJsLike | number | string
   created_at?: Date | string
 }
 
@@ -391,9 +377,7 @@ export type jenis_sampahUpdateManyMutationInput = {
   deskripsi?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   satuan?: Prisma.StringFieldUpdateOperationsInput | string
   status?: Prisma.Enumjenis_sampah_statusFieldUpdateOperationsInput | $Enums.jenis_sampah_status
-  harga_nasabah?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
-  harga_bsu?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
-  harga_pengepul?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  harga_bsi?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
@@ -403,9 +387,7 @@ export type jenis_sampahUncheckedUpdateManyInput = {
   deskripsi?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   satuan?: Prisma.StringFieldUpdateOperationsInput | string
   status?: Prisma.Enumjenis_sampah_statusFieldUpdateOperationsInput | $Enums.jenis_sampah_status
-  harga_nasabah?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
-  harga_bsu?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
-  harga_pengepul?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  harga_bsi?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
@@ -421,16 +403,12 @@ export type jenis_sampahCountOrderByAggregateInput = {
   deskripsi?: Prisma.SortOrder
   satuan?: Prisma.SortOrder
   status?: Prisma.SortOrder
-  harga_nasabah?: Prisma.SortOrder
-  harga_bsu?: Prisma.SortOrder
-  harga_pengepul?: Prisma.SortOrder
+  harga_bsi?: Prisma.SortOrder
   created_at?: Prisma.SortOrder
 }
 
 export type jenis_sampahAvgOrderByAggregateInput = {
-  harga_nasabah?: Prisma.SortOrder
-  harga_bsu?: Prisma.SortOrder
-  harga_pengepul?: Prisma.SortOrder
+  harga_bsi?: Prisma.SortOrder
 }
 
 export type jenis_sampahMaxOrderByAggregateInput = {
@@ -439,9 +417,7 @@ export type jenis_sampahMaxOrderByAggregateInput = {
   deskripsi?: Prisma.SortOrder
   satuan?: Prisma.SortOrder
   status?: Prisma.SortOrder
-  harga_nasabah?: Prisma.SortOrder
-  harga_bsu?: Prisma.SortOrder
-  harga_pengepul?: Prisma.SortOrder
+  harga_bsi?: Prisma.SortOrder
   created_at?: Prisma.SortOrder
 }
 
@@ -451,16 +427,12 @@ export type jenis_sampahMinOrderByAggregateInput = {
   deskripsi?: Prisma.SortOrder
   satuan?: Prisma.SortOrder
   status?: Prisma.SortOrder
-  harga_nasabah?: Prisma.SortOrder
-  harga_bsu?: Prisma.SortOrder
-  harga_pengepul?: Prisma.SortOrder
+  harga_bsi?: Prisma.SortOrder
   created_at?: Prisma.SortOrder
 }
 
 export type jenis_sampahSumOrderByAggregateInput = {
-  harga_nasabah?: Prisma.SortOrder
-  harga_bsu?: Prisma.SortOrder
-  harga_pengepul?: Prisma.SortOrder
+  harga_bsi?: Prisma.SortOrder
 }
 
 export type Jenis_sampahScalarRelationFilter = {
@@ -470,6 +442,34 @@ export type Jenis_sampahScalarRelationFilter = {
 
 export type Enumjenis_sampah_statusFieldUpdateOperationsInput = {
   set?: $Enums.jenis_sampah_status
+}
+
+export type jenis_sampahCreateNestedOneWithoutHarga_sampah_bsuInput = {
+  create?: Prisma.XOR<Prisma.jenis_sampahCreateWithoutHarga_sampah_bsuInput, Prisma.jenis_sampahUncheckedCreateWithoutHarga_sampah_bsuInput>
+  connectOrCreate?: Prisma.jenis_sampahCreateOrConnectWithoutHarga_sampah_bsuInput
+  connect?: Prisma.jenis_sampahWhereUniqueInput
+}
+
+export type jenis_sampahUpdateOneRequiredWithoutHarga_sampah_bsuNestedInput = {
+  create?: Prisma.XOR<Prisma.jenis_sampahCreateWithoutHarga_sampah_bsuInput, Prisma.jenis_sampahUncheckedCreateWithoutHarga_sampah_bsuInput>
+  connectOrCreate?: Prisma.jenis_sampahCreateOrConnectWithoutHarga_sampah_bsuInput
+  upsert?: Prisma.jenis_sampahUpsertWithoutHarga_sampah_bsuInput
+  connect?: Prisma.jenis_sampahWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.jenis_sampahUpdateToOneWithWhereWithoutHarga_sampah_bsuInput, Prisma.jenis_sampahUpdateWithoutHarga_sampah_bsuInput>, Prisma.jenis_sampahUncheckedUpdateWithoutHarga_sampah_bsuInput>
+}
+
+export type jenis_sampahCreateNestedOneWithoutHarga_sampah_pengepulInput = {
+  create?: Prisma.XOR<Prisma.jenis_sampahCreateWithoutHarga_sampah_pengepulInput, Prisma.jenis_sampahUncheckedCreateWithoutHarga_sampah_pengepulInput>
+  connectOrCreate?: Prisma.jenis_sampahCreateOrConnectWithoutHarga_sampah_pengepulInput
+  connect?: Prisma.jenis_sampahWhereUniqueInput
+}
+
+export type jenis_sampahUpdateOneRequiredWithoutHarga_sampah_pengepulNestedInput = {
+  create?: Prisma.XOR<Prisma.jenis_sampahCreateWithoutHarga_sampah_pengepulInput, Prisma.jenis_sampahUncheckedCreateWithoutHarga_sampah_pengepulInput>
+  connectOrCreate?: Prisma.jenis_sampahCreateOrConnectWithoutHarga_sampah_pengepulInput
+  upsert?: Prisma.jenis_sampahUpsertWithoutHarga_sampah_pengepulInput
+  connect?: Prisma.jenis_sampahWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.jenis_sampahUpdateToOneWithWhereWithoutHarga_sampah_pengepulInput, Prisma.jenis_sampahUpdateWithoutHarga_sampah_pengepulInput>, Prisma.jenis_sampahUncheckedUpdateWithoutHarga_sampah_pengepulInput>
 }
 
 export type jenis_sampahCreateNestedOneWithoutDetail_timbanganInput = {
@@ -486,16 +486,190 @@ export type jenis_sampahUpdateOneRequiredWithoutDetail_timbanganNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.jenis_sampahUpdateToOneWithWhereWithoutDetail_timbanganInput, Prisma.jenis_sampahUpdateWithoutDetail_timbanganInput>, Prisma.jenis_sampahUncheckedUpdateWithoutDetail_timbanganInput>
 }
 
+export type jenis_sampahCreateNestedOneWithoutDetail_penjualan_indukInput = {
+  create?: Prisma.XOR<Prisma.jenis_sampahCreateWithoutDetail_penjualan_indukInput, Prisma.jenis_sampahUncheckedCreateWithoutDetail_penjualan_indukInput>
+  connectOrCreate?: Prisma.jenis_sampahCreateOrConnectWithoutDetail_penjualan_indukInput
+  connect?: Prisma.jenis_sampahWhereUniqueInput
+}
+
+export type jenis_sampahUpdateOneRequiredWithoutDetail_penjualan_indukNestedInput = {
+  create?: Prisma.XOR<Prisma.jenis_sampahCreateWithoutDetail_penjualan_indukInput, Prisma.jenis_sampahUncheckedCreateWithoutDetail_penjualan_indukInput>
+  connectOrCreate?: Prisma.jenis_sampahCreateOrConnectWithoutDetail_penjualan_indukInput
+  upsert?: Prisma.jenis_sampahUpsertWithoutDetail_penjualan_indukInput
+  connect?: Prisma.jenis_sampahWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.jenis_sampahUpdateToOneWithWhereWithoutDetail_penjualan_indukInput, Prisma.jenis_sampahUpdateWithoutDetail_penjualan_indukInput>, Prisma.jenis_sampahUncheckedUpdateWithoutDetail_penjualan_indukInput>
+}
+
+export type jenis_sampahCreateNestedOneWithoutDetail_penjualan_pengepulInput = {
+  create?: Prisma.XOR<Prisma.jenis_sampahCreateWithoutDetail_penjualan_pengepulInput, Prisma.jenis_sampahUncheckedCreateWithoutDetail_penjualan_pengepulInput>
+  connectOrCreate?: Prisma.jenis_sampahCreateOrConnectWithoutDetail_penjualan_pengepulInput
+  connect?: Prisma.jenis_sampahWhereUniqueInput
+}
+
+export type jenis_sampahUpdateOneRequiredWithoutDetail_penjualan_pengepulNestedInput = {
+  create?: Prisma.XOR<Prisma.jenis_sampahCreateWithoutDetail_penjualan_pengepulInput, Prisma.jenis_sampahUncheckedCreateWithoutDetail_penjualan_pengepulInput>
+  connectOrCreate?: Prisma.jenis_sampahCreateOrConnectWithoutDetail_penjualan_pengepulInput
+  upsert?: Prisma.jenis_sampahUpsertWithoutDetail_penjualan_pengepulInput
+  connect?: Prisma.jenis_sampahWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.jenis_sampahUpdateToOneWithWhereWithoutDetail_penjualan_pengepulInput, Prisma.jenis_sampahUpdateWithoutDetail_penjualan_pengepulInput>, Prisma.jenis_sampahUncheckedUpdateWithoutDetail_penjualan_pengepulInput>
+}
+
+export type jenis_sampahCreateWithoutHarga_sampah_bsuInput = {
+  id?: string
+  nama_sampah: string
+  deskripsi?: string | null
+  satuan?: string
+  status?: $Enums.jenis_sampah_status
+  harga_bsi?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  created_at?: Date | string
+  detail_timbangan?: Prisma.detail_timbanganCreateNestedManyWithoutJenis_sampahInput
+  harga_sampah_pengepul?: Prisma.harga_sampah_pengepulCreateNestedManyWithoutJenis_sampahInput
+  detail_penjualan_induk?: Prisma.detail_penjualan_indukCreateNestedManyWithoutJenis_sampahInput
+  detail_penjualan_pengepul?: Prisma.detail_penjualan_pengepulCreateNestedManyWithoutJenis_sampahInput
+}
+
+export type jenis_sampahUncheckedCreateWithoutHarga_sampah_bsuInput = {
+  id?: string
+  nama_sampah: string
+  deskripsi?: string | null
+  satuan?: string
+  status?: $Enums.jenis_sampah_status
+  harga_bsi?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  created_at?: Date | string
+  detail_timbangan?: Prisma.detail_timbanganUncheckedCreateNestedManyWithoutJenis_sampahInput
+  harga_sampah_pengepul?: Prisma.harga_sampah_pengepulUncheckedCreateNestedManyWithoutJenis_sampahInput
+  detail_penjualan_induk?: Prisma.detail_penjualan_indukUncheckedCreateNestedManyWithoutJenis_sampahInput
+  detail_penjualan_pengepul?: Prisma.detail_penjualan_pengepulUncheckedCreateNestedManyWithoutJenis_sampahInput
+}
+
+export type jenis_sampahCreateOrConnectWithoutHarga_sampah_bsuInput = {
+  where: Prisma.jenis_sampahWhereUniqueInput
+  create: Prisma.XOR<Prisma.jenis_sampahCreateWithoutHarga_sampah_bsuInput, Prisma.jenis_sampahUncheckedCreateWithoutHarga_sampah_bsuInput>
+}
+
+export type jenis_sampahUpsertWithoutHarga_sampah_bsuInput = {
+  update: Prisma.XOR<Prisma.jenis_sampahUpdateWithoutHarga_sampah_bsuInput, Prisma.jenis_sampahUncheckedUpdateWithoutHarga_sampah_bsuInput>
+  create: Prisma.XOR<Prisma.jenis_sampahCreateWithoutHarga_sampah_bsuInput, Prisma.jenis_sampahUncheckedCreateWithoutHarga_sampah_bsuInput>
+  where?: Prisma.jenis_sampahWhereInput
+}
+
+export type jenis_sampahUpdateToOneWithWhereWithoutHarga_sampah_bsuInput = {
+  where?: Prisma.jenis_sampahWhereInput
+  data: Prisma.XOR<Prisma.jenis_sampahUpdateWithoutHarga_sampah_bsuInput, Prisma.jenis_sampahUncheckedUpdateWithoutHarga_sampah_bsuInput>
+}
+
+export type jenis_sampahUpdateWithoutHarga_sampah_bsuInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  nama_sampah?: Prisma.StringFieldUpdateOperationsInput | string
+  deskripsi?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  satuan?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.Enumjenis_sampah_statusFieldUpdateOperationsInput | $Enums.jenis_sampah_status
+  harga_bsi?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  detail_timbangan?: Prisma.detail_timbanganUpdateManyWithoutJenis_sampahNestedInput
+  harga_sampah_pengepul?: Prisma.harga_sampah_pengepulUpdateManyWithoutJenis_sampahNestedInput
+  detail_penjualan_induk?: Prisma.detail_penjualan_indukUpdateManyWithoutJenis_sampahNestedInput
+  detail_penjualan_pengepul?: Prisma.detail_penjualan_pengepulUpdateManyWithoutJenis_sampahNestedInput
+}
+
+export type jenis_sampahUncheckedUpdateWithoutHarga_sampah_bsuInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  nama_sampah?: Prisma.StringFieldUpdateOperationsInput | string
+  deskripsi?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  satuan?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.Enumjenis_sampah_statusFieldUpdateOperationsInput | $Enums.jenis_sampah_status
+  harga_bsi?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  detail_timbangan?: Prisma.detail_timbanganUncheckedUpdateManyWithoutJenis_sampahNestedInput
+  harga_sampah_pengepul?: Prisma.harga_sampah_pengepulUncheckedUpdateManyWithoutJenis_sampahNestedInput
+  detail_penjualan_induk?: Prisma.detail_penjualan_indukUncheckedUpdateManyWithoutJenis_sampahNestedInput
+  detail_penjualan_pengepul?: Prisma.detail_penjualan_pengepulUncheckedUpdateManyWithoutJenis_sampahNestedInput
+}
+
+export type jenis_sampahCreateWithoutHarga_sampah_pengepulInput = {
+  id?: string
+  nama_sampah: string
+  deskripsi?: string | null
+  satuan?: string
+  status?: $Enums.jenis_sampah_status
+  harga_bsi?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  created_at?: Date | string
+  detail_timbangan?: Prisma.detail_timbanganCreateNestedManyWithoutJenis_sampahInput
+  harga_sampah_bsu?: Prisma.harga_sampah_bsuCreateNestedManyWithoutJenis_sampahInput
+  detail_penjualan_induk?: Prisma.detail_penjualan_indukCreateNestedManyWithoutJenis_sampahInput
+  detail_penjualan_pengepul?: Prisma.detail_penjualan_pengepulCreateNestedManyWithoutJenis_sampahInput
+}
+
+export type jenis_sampahUncheckedCreateWithoutHarga_sampah_pengepulInput = {
+  id?: string
+  nama_sampah: string
+  deskripsi?: string | null
+  satuan?: string
+  status?: $Enums.jenis_sampah_status
+  harga_bsi?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  created_at?: Date | string
+  detail_timbangan?: Prisma.detail_timbanganUncheckedCreateNestedManyWithoutJenis_sampahInput
+  harga_sampah_bsu?: Prisma.harga_sampah_bsuUncheckedCreateNestedManyWithoutJenis_sampahInput
+  detail_penjualan_induk?: Prisma.detail_penjualan_indukUncheckedCreateNestedManyWithoutJenis_sampahInput
+  detail_penjualan_pengepul?: Prisma.detail_penjualan_pengepulUncheckedCreateNestedManyWithoutJenis_sampahInput
+}
+
+export type jenis_sampahCreateOrConnectWithoutHarga_sampah_pengepulInput = {
+  where: Prisma.jenis_sampahWhereUniqueInput
+  create: Prisma.XOR<Prisma.jenis_sampahCreateWithoutHarga_sampah_pengepulInput, Prisma.jenis_sampahUncheckedCreateWithoutHarga_sampah_pengepulInput>
+}
+
+export type jenis_sampahUpsertWithoutHarga_sampah_pengepulInput = {
+  update: Prisma.XOR<Prisma.jenis_sampahUpdateWithoutHarga_sampah_pengepulInput, Prisma.jenis_sampahUncheckedUpdateWithoutHarga_sampah_pengepulInput>
+  create: Prisma.XOR<Prisma.jenis_sampahCreateWithoutHarga_sampah_pengepulInput, Prisma.jenis_sampahUncheckedCreateWithoutHarga_sampah_pengepulInput>
+  where?: Prisma.jenis_sampahWhereInput
+}
+
+export type jenis_sampahUpdateToOneWithWhereWithoutHarga_sampah_pengepulInput = {
+  where?: Prisma.jenis_sampahWhereInput
+  data: Prisma.XOR<Prisma.jenis_sampahUpdateWithoutHarga_sampah_pengepulInput, Prisma.jenis_sampahUncheckedUpdateWithoutHarga_sampah_pengepulInput>
+}
+
+export type jenis_sampahUpdateWithoutHarga_sampah_pengepulInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  nama_sampah?: Prisma.StringFieldUpdateOperationsInput | string
+  deskripsi?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  satuan?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.Enumjenis_sampah_statusFieldUpdateOperationsInput | $Enums.jenis_sampah_status
+  harga_bsi?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  detail_timbangan?: Prisma.detail_timbanganUpdateManyWithoutJenis_sampahNestedInput
+  harga_sampah_bsu?: Prisma.harga_sampah_bsuUpdateManyWithoutJenis_sampahNestedInput
+  detail_penjualan_induk?: Prisma.detail_penjualan_indukUpdateManyWithoutJenis_sampahNestedInput
+  detail_penjualan_pengepul?: Prisma.detail_penjualan_pengepulUpdateManyWithoutJenis_sampahNestedInput
+}
+
+export type jenis_sampahUncheckedUpdateWithoutHarga_sampah_pengepulInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  nama_sampah?: Prisma.StringFieldUpdateOperationsInput | string
+  deskripsi?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  satuan?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.Enumjenis_sampah_statusFieldUpdateOperationsInput | $Enums.jenis_sampah_status
+  harga_bsi?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  detail_timbangan?: Prisma.detail_timbanganUncheckedUpdateManyWithoutJenis_sampahNestedInput
+  harga_sampah_bsu?: Prisma.harga_sampah_bsuUncheckedUpdateManyWithoutJenis_sampahNestedInput
+  detail_penjualan_induk?: Prisma.detail_penjualan_indukUncheckedUpdateManyWithoutJenis_sampahNestedInput
+  detail_penjualan_pengepul?: Prisma.detail_penjualan_pengepulUncheckedUpdateManyWithoutJenis_sampahNestedInput
+}
+
 export type jenis_sampahCreateWithoutDetail_timbanganInput = {
   id?: string
   nama_sampah: string
   deskripsi?: string | null
   satuan?: string
   status?: $Enums.jenis_sampah_status
-  harga_nasabah?: runtime.Decimal | runtime.DecimalJsLike | number | string
-  harga_bsu?: runtime.Decimal | runtime.DecimalJsLike | number | string
-  harga_pengepul?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  harga_bsi?: runtime.Decimal | runtime.DecimalJsLike | number | string
   created_at?: Date | string
+  harga_sampah_bsu?: Prisma.harga_sampah_bsuCreateNestedManyWithoutJenis_sampahInput
+  harga_sampah_pengepul?: Prisma.harga_sampah_pengepulCreateNestedManyWithoutJenis_sampahInput
+  detail_penjualan_induk?: Prisma.detail_penjualan_indukCreateNestedManyWithoutJenis_sampahInput
+  detail_penjualan_pengepul?: Prisma.detail_penjualan_pengepulCreateNestedManyWithoutJenis_sampahInput
 }
 
 export type jenis_sampahUncheckedCreateWithoutDetail_timbanganInput = {
@@ -504,10 +678,12 @@ export type jenis_sampahUncheckedCreateWithoutDetail_timbanganInput = {
   deskripsi?: string | null
   satuan?: string
   status?: $Enums.jenis_sampah_status
-  harga_nasabah?: runtime.Decimal | runtime.DecimalJsLike | number | string
-  harga_bsu?: runtime.Decimal | runtime.DecimalJsLike | number | string
-  harga_pengepul?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  harga_bsi?: runtime.Decimal | runtime.DecimalJsLike | number | string
   created_at?: Date | string
+  harga_sampah_bsu?: Prisma.harga_sampah_bsuUncheckedCreateNestedManyWithoutJenis_sampahInput
+  harga_sampah_pengepul?: Prisma.harga_sampah_pengepulUncheckedCreateNestedManyWithoutJenis_sampahInput
+  detail_penjualan_induk?: Prisma.detail_penjualan_indukUncheckedCreateNestedManyWithoutJenis_sampahInput
+  detail_penjualan_pengepul?: Prisma.detail_penjualan_pengepulUncheckedCreateNestedManyWithoutJenis_sampahInput
 }
 
 export type jenis_sampahCreateOrConnectWithoutDetail_timbanganInput = {
@@ -532,10 +708,12 @@ export type jenis_sampahUpdateWithoutDetail_timbanganInput = {
   deskripsi?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   satuan?: Prisma.StringFieldUpdateOperationsInput | string
   status?: Prisma.Enumjenis_sampah_statusFieldUpdateOperationsInput | $Enums.jenis_sampah_status
-  harga_nasabah?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
-  harga_bsu?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
-  harga_pengepul?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  harga_bsi?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  harga_sampah_bsu?: Prisma.harga_sampah_bsuUpdateManyWithoutJenis_sampahNestedInput
+  harga_sampah_pengepul?: Prisma.harga_sampah_pengepulUpdateManyWithoutJenis_sampahNestedInput
+  detail_penjualan_induk?: Prisma.detail_penjualan_indukUpdateManyWithoutJenis_sampahNestedInput
+  detail_penjualan_pengepul?: Prisma.detail_penjualan_pengepulUpdateManyWithoutJenis_sampahNestedInput
 }
 
 export type jenis_sampahUncheckedUpdateWithoutDetail_timbanganInput = {
@@ -544,10 +722,156 @@ export type jenis_sampahUncheckedUpdateWithoutDetail_timbanganInput = {
   deskripsi?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   satuan?: Prisma.StringFieldUpdateOperationsInput | string
   status?: Prisma.Enumjenis_sampah_statusFieldUpdateOperationsInput | $Enums.jenis_sampah_status
-  harga_nasabah?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
-  harga_bsu?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
-  harga_pengepul?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  harga_bsi?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  harga_sampah_bsu?: Prisma.harga_sampah_bsuUncheckedUpdateManyWithoutJenis_sampahNestedInput
+  harga_sampah_pengepul?: Prisma.harga_sampah_pengepulUncheckedUpdateManyWithoutJenis_sampahNestedInput
+  detail_penjualan_induk?: Prisma.detail_penjualan_indukUncheckedUpdateManyWithoutJenis_sampahNestedInput
+  detail_penjualan_pengepul?: Prisma.detail_penjualan_pengepulUncheckedUpdateManyWithoutJenis_sampahNestedInput
+}
+
+export type jenis_sampahCreateWithoutDetail_penjualan_indukInput = {
+  id?: string
+  nama_sampah: string
+  deskripsi?: string | null
+  satuan?: string
+  status?: $Enums.jenis_sampah_status
+  harga_bsi?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  created_at?: Date | string
+  detail_timbangan?: Prisma.detail_timbanganCreateNestedManyWithoutJenis_sampahInput
+  harga_sampah_bsu?: Prisma.harga_sampah_bsuCreateNestedManyWithoutJenis_sampahInput
+  harga_sampah_pengepul?: Prisma.harga_sampah_pengepulCreateNestedManyWithoutJenis_sampahInput
+  detail_penjualan_pengepul?: Prisma.detail_penjualan_pengepulCreateNestedManyWithoutJenis_sampahInput
+}
+
+export type jenis_sampahUncheckedCreateWithoutDetail_penjualan_indukInput = {
+  id?: string
+  nama_sampah: string
+  deskripsi?: string | null
+  satuan?: string
+  status?: $Enums.jenis_sampah_status
+  harga_bsi?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  created_at?: Date | string
+  detail_timbangan?: Prisma.detail_timbanganUncheckedCreateNestedManyWithoutJenis_sampahInput
+  harga_sampah_bsu?: Prisma.harga_sampah_bsuUncheckedCreateNestedManyWithoutJenis_sampahInput
+  harga_sampah_pengepul?: Prisma.harga_sampah_pengepulUncheckedCreateNestedManyWithoutJenis_sampahInput
+  detail_penjualan_pengepul?: Prisma.detail_penjualan_pengepulUncheckedCreateNestedManyWithoutJenis_sampahInput
+}
+
+export type jenis_sampahCreateOrConnectWithoutDetail_penjualan_indukInput = {
+  where: Prisma.jenis_sampahWhereUniqueInput
+  create: Prisma.XOR<Prisma.jenis_sampahCreateWithoutDetail_penjualan_indukInput, Prisma.jenis_sampahUncheckedCreateWithoutDetail_penjualan_indukInput>
+}
+
+export type jenis_sampahUpsertWithoutDetail_penjualan_indukInput = {
+  update: Prisma.XOR<Prisma.jenis_sampahUpdateWithoutDetail_penjualan_indukInput, Prisma.jenis_sampahUncheckedUpdateWithoutDetail_penjualan_indukInput>
+  create: Prisma.XOR<Prisma.jenis_sampahCreateWithoutDetail_penjualan_indukInput, Prisma.jenis_sampahUncheckedCreateWithoutDetail_penjualan_indukInput>
+  where?: Prisma.jenis_sampahWhereInput
+}
+
+export type jenis_sampahUpdateToOneWithWhereWithoutDetail_penjualan_indukInput = {
+  where?: Prisma.jenis_sampahWhereInput
+  data: Prisma.XOR<Prisma.jenis_sampahUpdateWithoutDetail_penjualan_indukInput, Prisma.jenis_sampahUncheckedUpdateWithoutDetail_penjualan_indukInput>
+}
+
+export type jenis_sampahUpdateWithoutDetail_penjualan_indukInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  nama_sampah?: Prisma.StringFieldUpdateOperationsInput | string
+  deskripsi?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  satuan?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.Enumjenis_sampah_statusFieldUpdateOperationsInput | $Enums.jenis_sampah_status
+  harga_bsi?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  detail_timbangan?: Prisma.detail_timbanganUpdateManyWithoutJenis_sampahNestedInput
+  harga_sampah_bsu?: Prisma.harga_sampah_bsuUpdateManyWithoutJenis_sampahNestedInput
+  harga_sampah_pengepul?: Prisma.harga_sampah_pengepulUpdateManyWithoutJenis_sampahNestedInput
+  detail_penjualan_pengepul?: Prisma.detail_penjualan_pengepulUpdateManyWithoutJenis_sampahNestedInput
+}
+
+export type jenis_sampahUncheckedUpdateWithoutDetail_penjualan_indukInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  nama_sampah?: Prisma.StringFieldUpdateOperationsInput | string
+  deskripsi?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  satuan?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.Enumjenis_sampah_statusFieldUpdateOperationsInput | $Enums.jenis_sampah_status
+  harga_bsi?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  detail_timbangan?: Prisma.detail_timbanganUncheckedUpdateManyWithoutJenis_sampahNestedInput
+  harga_sampah_bsu?: Prisma.harga_sampah_bsuUncheckedUpdateManyWithoutJenis_sampahNestedInput
+  harga_sampah_pengepul?: Prisma.harga_sampah_pengepulUncheckedUpdateManyWithoutJenis_sampahNestedInput
+  detail_penjualan_pengepul?: Prisma.detail_penjualan_pengepulUncheckedUpdateManyWithoutJenis_sampahNestedInput
+}
+
+export type jenis_sampahCreateWithoutDetail_penjualan_pengepulInput = {
+  id?: string
+  nama_sampah: string
+  deskripsi?: string | null
+  satuan?: string
+  status?: $Enums.jenis_sampah_status
+  harga_bsi?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  created_at?: Date | string
+  detail_timbangan?: Prisma.detail_timbanganCreateNestedManyWithoutJenis_sampahInput
+  harga_sampah_bsu?: Prisma.harga_sampah_bsuCreateNestedManyWithoutJenis_sampahInput
+  harga_sampah_pengepul?: Prisma.harga_sampah_pengepulCreateNestedManyWithoutJenis_sampahInput
+  detail_penjualan_induk?: Prisma.detail_penjualan_indukCreateNestedManyWithoutJenis_sampahInput
+}
+
+export type jenis_sampahUncheckedCreateWithoutDetail_penjualan_pengepulInput = {
+  id?: string
+  nama_sampah: string
+  deskripsi?: string | null
+  satuan?: string
+  status?: $Enums.jenis_sampah_status
+  harga_bsi?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  created_at?: Date | string
+  detail_timbangan?: Prisma.detail_timbanganUncheckedCreateNestedManyWithoutJenis_sampahInput
+  harga_sampah_bsu?: Prisma.harga_sampah_bsuUncheckedCreateNestedManyWithoutJenis_sampahInput
+  harga_sampah_pengepul?: Prisma.harga_sampah_pengepulUncheckedCreateNestedManyWithoutJenis_sampahInput
+  detail_penjualan_induk?: Prisma.detail_penjualan_indukUncheckedCreateNestedManyWithoutJenis_sampahInput
+}
+
+export type jenis_sampahCreateOrConnectWithoutDetail_penjualan_pengepulInput = {
+  where: Prisma.jenis_sampahWhereUniqueInput
+  create: Prisma.XOR<Prisma.jenis_sampahCreateWithoutDetail_penjualan_pengepulInput, Prisma.jenis_sampahUncheckedCreateWithoutDetail_penjualan_pengepulInput>
+}
+
+export type jenis_sampahUpsertWithoutDetail_penjualan_pengepulInput = {
+  update: Prisma.XOR<Prisma.jenis_sampahUpdateWithoutDetail_penjualan_pengepulInput, Prisma.jenis_sampahUncheckedUpdateWithoutDetail_penjualan_pengepulInput>
+  create: Prisma.XOR<Prisma.jenis_sampahCreateWithoutDetail_penjualan_pengepulInput, Prisma.jenis_sampahUncheckedCreateWithoutDetail_penjualan_pengepulInput>
+  where?: Prisma.jenis_sampahWhereInput
+}
+
+export type jenis_sampahUpdateToOneWithWhereWithoutDetail_penjualan_pengepulInput = {
+  where?: Prisma.jenis_sampahWhereInput
+  data: Prisma.XOR<Prisma.jenis_sampahUpdateWithoutDetail_penjualan_pengepulInput, Prisma.jenis_sampahUncheckedUpdateWithoutDetail_penjualan_pengepulInput>
+}
+
+export type jenis_sampahUpdateWithoutDetail_penjualan_pengepulInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  nama_sampah?: Prisma.StringFieldUpdateOperationsInput | string
+  deskripsi?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  satuan?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.Enumjenis_sampah_statusFieldUpdateOperationsInput | $Enums.jenis_sampah_status
+  harga_bsi?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  detail_timbangan?: Prisma.detail_timbanganUpdateManyWithoutJenis_sampahNestedInput
+  harga_sampah_bsu?: Prisma.harga_sampah_bsuUpdateManyWithoutJenis_sampahNestedInput
+  harga_sampah_pengepul?: Prisma.harga_sampah_pengepulUpdateManyWithoutJenis_sampahNestedInput
+  detail_penjualan_induk?: Prisma.detail_penjualan_indukUpdateManyWithoutJenis_sampahNestedInput
+}
+
+export type jenis_sampahUncheckedUpdateWithoutDetail_penjualan_pengepulInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  nama_sampah?: Prisma.StringFieldUpdateOperationsInput | string
+  deskripsi?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  satuan?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.Enumjenis_sampah_statusFieldUpdateOperationsInput | $Enums.jenis_sampah_status
+  harga_bsi?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  detail_timbangan?: Prisma.detail_timbanganUncheckedUpdateManyWithoutJenis_sampahNestedInput
+  harga_sampah_bsu?: Prisma.harga_sampah_bsuUncheckedUpdateManyWithoutJenis_sampahNestedInput
+  harga_sampah_pengepul?: Prisma.harga_sampah_pengepulUncheckedUpdateManyWithoutJenis_sampahNestedInput
+  detail_penjualan_induk?: Prisma.detail_penjualan_indukUncheckedUpdateManyWithoutJenis_sampahNestedInput
 }
 
 
@@ -557,10 +881,18 @@ export type jenis_sampahUncheckedUpdateWithoutDetail_timbanganInput = {
 
 export type Jenis_sampahCountOutputType = {
   detail_timbangan: number
+  harga_sampah_bsu: number
+  harga_sampah_pengepul: number
+  detail_penjualan_induk: number
+  detail_penjualan_pengepul: number
 }
 
 export type Jenis_sampahCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   detail_timbangan?: boolean | Jenis_sampahCountOutputTypeCountDetail_timbanganArgs
+  harga_sampah_bsu?: boolean | Jenis_sampahCountOutputTypeCountHarga_sampah_bsuArgs
+  harga_sampah_pengepul?: boolean | Jenis_sampahCountOutputTypeCountHarga_sampah_pengepulArgs
+  detail_penjualan_induk?: boolean | Jenis_sampahCountOutputTypeCountDetail_penjualan_indukArgs
+  detail_penjualan_pengepul?: boolean | Jenis_sampahCountOutputTypeCountDetail_penjualan_pengepulArgs
 }
 
 /**
@@ -580,6 +912,34 @@ export type Jenis_sampahCountOutputTypeCountDetail_timbanganArgs<ExtArgs extends
   where?: Prisma.detail_timbanganWhereInput
 }
 
+/**
+ * Jenis_sampahCountOutputType without action
+ */
+export type Jenis_sampahCountOutputTypeCountHarga_sampah_bsuArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.harga_sampah_bsuWhereInput
+}
+
+/**
+ * Jenis_sampahCountOutputType without action
+ */
+export type Jenis_sampahCountOutputTypeCountHarga_sampah_pengepulArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.harga_sampah_pengepulWhereInput
+}
+
+/**
+ * Jenis_sampahCountOutputType without action
+ */
+export type Jenis_sampahCountOutputTypeCountDetail_penjualan_indukArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.detail_penjualan_indukWhereInput
+}
+
+/**
+ * Jenis_sampahCountOutputType without action
+ */
+export type Jenis_sampahCountOutputTypeCountDetail_penjualan_pengepulArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.detail_penjualan_pengepulWhereInput
+}
+
 
 export type jenis_sampahSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
@@ -587,11 +947,13 @@ export type jenis_sampahSelect<ExtArgs extends runtime.Types.Extensions.Internal
   deskripsi?: boolean
   satuan?: boolean
   status?: boolean
-  harga_nasabah?: boolean
-  harga_bsu?: boolean
-  harga_pengepul?: boolean
+  harga_bsi?: boolean
   created_at?: boolean
   detail_timbangan?: boolean | Prisma.jenis_sampah$detail_timbanganArgs<ExtArgs>
+  harga_sampah_bsu?: boolean | Prisma.jenis_sampah$harga_sampah_bsuArgs<ExtArgs>
+  harga_sampah_pengepul?: boolean | Prisma.jenis_sampah$harga_sampah_pengepulArgs<ExtArgs>
+  detail_penjualan_induk?: boolean | Prisma.jenis_sampah$detail_penjualan_indukArgs<ExtArgs>
+  detail_penjualan_pengepul?: boolean | Prisma.jenis_sampah$detail_penjualan_pengepulArgs<ExtArgs>
   _count?: boolean | Prisma.Jenis_sampahCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["jenis_sampah"]>
 
@@ -603,15 +965,17 @@ export type jenis_sampahSelectScalar = {
   deskripsi?: boolean
   satuan?: boolean
   status?: boolean
-  harga_nasabah?: boolean
-  harga_bsu?: boolean
-  harga_pengepul?: boolean
+  harga_bsi?: boolean
   created_at?: boolean
 }
 
-export type jenis_sampahOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "nama_sampah" | "deskripsi" | "satuan" | "status" | "harga_nasabah" | "harga_bsu" | "harga_pengepul" | "created_at", ExtArgs["result"]["jenis_sampah"]>
+export type jenis_sampahOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "nama_sampah" | "deskripsi" | "satuan" | "status" | "harga_bsi" | "created_at", ExtArgs["result"]["jenis_sampah"]>
 export type jenis_sampahInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   detail_timbangan?: boolean | Prisma.jenis_sampah$detail_timbanganArgs<ExtArgs>
+  harga_sampah_bsu?: boolean | Prisma.jenis_sampah$harga_sampah_bsuArgs<ExtArgs>
+  harga_sampah_pengepul?: boolean | Prisma.jenis_sampah$harga_sampah_pengepulArgs<ExtArgs>
+  detail_penjualan_induk?: boolean | Prisma.jenis_sampah$detail_penjualan_indukArgs<ExtArgs>
+  detail_penjualan_pengepul?: boolean | Prisma.jenis_sampah$detail_penjualan_pengepulArgs<ExtArgs>
   _count?: boolean | Prisma.Jenis_sampahCountOutputTypeDefaultArgs<ExtArgs>
 }
 
@@ -619,6 +983,10 @@ export type $jenis_sampahPayload<ExtArgs extends runtime.Types.Extensions.Intern
   name: "jenis_sampah"
   objects: {
     detail_timbangan: Prisma.$detail_timbanganPayload<ExtArgs>[]
+    harga_sampah_bsu: Prisma.$harga_sampah_bsuPayload<ExtArgs>[]
+    harga_sampah_pengepul: Prisma.$harga_sampah_pengepulPayload<ExtArgs>[]
+    detail_penjualan_induk: Prisma.$detail_penjualan_indukPayload<ExtArgs>[]
+    detail_penjualan_pengepul: Prisma.$detail_penjualan_pengepulPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -626,9 +994,7 @@ export type $jenis_sampahPayload<ExtArgs extends runtime.Types.Extensions.Intern
     deskripsi: string | null
     satuan: string
     status: $Enums.jenis_sampah_status
-    harga_nasabah: runtime.Decimal
-    harga_bsu: runtime.Decimal
-    harga_pengepul: runtime.Decimal
+    harga_bsi: runtime.Decimal
     created_at: Date
   }, ExtArgs["result"]["jenis_sampah"]>
   composites: {}
@@ -971,6 +1337,10 @@ readonly fields: jenis_sampahFieldRefs;
 export interface Prisma__jenis_sampahClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
   detail_timbangan<T extends Prisma.jenis_sampah$detail_timbanganArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.jenis_sampah$detail_timbanganArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$detail_timbanganPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  harga_sampah_bsu<T extends Prisma.jenis_sampah$harga_sampah_bsuArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.jenis_sampah$harga_sampah_bsuArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$harga_sampah_bsuPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  harga_sampah_pengepul<T extends Prisma.jenis_sampah$harga_sampah_pengepulArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.jenis_sampah$harga_sampah_pengepulArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$harga_sampah_pengepulPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  detail_penjualan_induk<T extends Prisma.jenis_sampah$detail_penjualan_indukArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.jenis_sampah$detail_penjualan_indukArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$detail_penjualan_indukPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  detail_penjualan_pengepul<T extends Prisma.jenis_sampah$detail_penjualan_pengepulArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.jenis_sampah$detail_penjualan_pengepulArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$detail_penjualan_pengepulPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -1005,9 +1375,7 @@ export interface jenis_sampahFieldRefs {
   readonly deskripsi: Prisma.FieldRef<"jenis_sampah", 'String'>
   readonly satuan: Prisma.FieldRef<"jenis_sampah", 'String'>
   readonly status: Prisma.FieldRef<"jenis_sampah", 'jenis_sampah_status'>
-  readonly harga_nasabah: Prisma.FieldRef<"jenis_sampah", 'Decimal'>
-  readonly harga_bsu: Prisma.FieldRef<"jenis_sampah", 'Decimal'>
-  readonly harga_pengepul: Prisma.FieldRef<"jenis_sampah", 'Decimal'>
+  readonly harga_bsi: Prisma.FieldRef<"jenis_sampah", 'Decimal'>
   readonly created_at: Prisma.FieldRef<"jenis_sampah", 'DateTime'>
 }
     
@@ -1378,6 +1746,102 @@ export type jenis_sampah$detail_timbanganArgs<ExtArgs extends runtime.Types.Exte
   take?: number
   skip?: number
   distinct?: Prisma.Detail_timbanganScalarFieldEnum | Prisma.Detail_timbanganScalarFieldEnum[]
+}
+
+/**
+ * jenis_sampah.harga_sampah_bsu
+ */
+export type jenis_sampah$harga_sampah_bsuArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the harga_sampah_bsu
+   */
+  select?: Prisma.harga_sampah_bsuSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the harga_sampah_bsu
+   */
+  omit?: Prisma.harga_sampah_bsuOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.harga_sampah_bsuInclude<ExtArgs> | null
+  where?: Prisma.harga_sampah_bsuWhereInput
+  orderBy?: Prisma.harga_sampah_bsuOrderByWithRelationInput | Prisma.harga_sampah_bsuOrderByWithRelationInput[]
+  cursor?: Prisma.harga_sampah_bsuWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.Harga_sampah_bsuScalarFieldEnum | Prisma.Harga_sampah_bsuScalarFieldEnum[]
+}
+
+/**
+ * jenis_sampah.harga_sampah_pengepul
+ */
+export type jenis_sampah$harga_sampah_pengepulArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the harga_sampah_pengepul
+   */
+  select?: Prisma.harga_sampah_pengepulSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the harga_sampah_pengepul
+   */
+  omit?: Prisma.harga_sampah_pengepulOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.harga_sampah_pengepulInclude<ExtArgs> | null
+  where?: Prisma.harga_sampah_pengepulWhereInput
+  orderBy?: Prisma.harga_sampah_pengepulOrderByWithRelationInput | Prisma.harga_sampah_pengepulOrderByWithRelationInput[]
+  cursor?: Prisma.harga_sampah_pengepulWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.Harga_sampah_pengepulScalarFieldEnum | Prisma.Harga_sampah_pengepulScalarFieldEnum[]
+}
+
+/**
+ * jenis_sampah.detail_penjualan_induk
+ */
+export type jenis_sampah$detail_penjualan_indukArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the detail_penjualan_induk
+   */
+  select?: Prisma.detail_penjualan_indukSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the detail_penjualan_induk
+   */
+  omit?: Prisma.detail_penjualan_indukOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.detail_penjualan_indukInclude<ExtArgs> | null
+  where?: Prisma.detail_penjualan_indukWhereInput
+  orderBy?: Prisma.detail_penjualan_indukOrderByWithRelationInput | Prisma.detail_penjualan_indukOrderByWithRelationInput[]
+  cursor?: Prisma.detail_penjualan_indukWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.Detail_penjualan_indukScalarFieldEnum | Prisma.Detail_penjualan_indukScalarFieldEnum[]
+}
+
+/**
+ * jenis_sampah.detail_penjualan_pengepul
+ */
+export type jenis_sampah$detail_penjualan_pengepulArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the detail_penjualan_pengepul
+   */
+  select?: Prisma.detail_penjualan_pengepulSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the detail_penjualan_pengepul
+   */
+  omit?: Prisma.detail_penjualan_pengepulOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.detail_penjualan_pengepulInclude<ExtArgs> | null
+  where?: Prisma.detail_penjualan_pengepulWhereInput
+  orderBy?: Prisma.detail_penjualan_pengepulOrderByWithRelationInput | Prisma.detail_penjualan_pengepulOrderByWithRelationInput[]
+  cursor?: Prisma.detail_penjualan_pengepulWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.Detail_penjualan_pengepulScalarFieldEnum | Prisma.Detail_penjualan_pengepulScalarFieldEnum[]
 }
 
 /**

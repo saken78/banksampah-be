@@ -1,13 +1,16 @@
 import z from "zod";
-import { bank_sampah_tipe } from "../../prisma/generated/enums";
+import {
+  bank_sampah_status,
+  bank_sampah_tipe,
+  jenis_sampah_status,
+  warga_status,
+} from "../../prisma/generated/enums";
 
 export const CreateJenisSampahSchema = z.object({
   nama_sampah: z.string().min(2),
   deskripsi: z.string().min(2).optional(),
   satuan: z.string().default("kg"),
-  harga_nasabah: z.coerce.number().positive(),
-  harga_bsu: z.coerce.number().positive(),
-  harga_pengepul: z.coerce.number().positive(),
+  harga_bsi: z.coerce.number().positive(),
 });
 
 export const DeleteJenisSampahSchema = z.object({
@@ -22,9 +25,7 @@ export const UpdateJenisSampahSchema = z.object({
   nama_sampah: z.string().min(2).optional(),
   deskripsi: z.string().min(2).optional().nullish(),
   satuan: z.string().default("kg").optional(),
-  harga_nasabah: z.coerce.number().positive().optional(),
-  harga_bsu: z.coerce.number().positive().optional(),
-  harga_pengepul: z.coerce.number().positive().optional(),
+  harga_bsi: z.coerce.number().positive().optional(),
 });
 
 export const CreateBankSampahSchema = z.object({
@@ -87,3 +88,86 @@ export type UpdateJenisSampahRequest = z.infer<typeof UpdateJenisSampahSchema>;
 export type ParamIdRequest = z.infer<typeof ParamIdSchema>;
 export type CreateJenisSampahRequest = z.infer<typeof CreateJenisSampahSchema>;
 export type DeleteJenisSampahRequest = z.infer<typeof DeleteJenisSampahSchema>;
+
+export type QueryListJenisSampahBSI = {
+  id: string;
+  nama_sampah: string;
+  deskripsi: string | null;
+  satuan: string;
+  harga_bsi: number;
+  created_at: Date;
+};
+
+export type TotalJenisSampah = {
+  total: number;
+};
+
+export type QueryListJenisSampahBSU = {
+  nama_sampah: string;
+  satuan: string;
+  deskripsi: string | null;
+  status: jenis_sampah_status;
+  harga_nasabah: number;
+  bank_sampah_id: string;
+  bank_sampah_nama: string;
+};
+
+export type QueryListJenisSampahPengepul = {
+  nama_sampah: string;
+  satuan: string;
+  deskripsi: string | null;
+  status: jenis_sampah_status;
+  harga_pengepul: number;
+  pengepul_id: string;
+  pengepul_nama: string;
+};
+
+export type QueryListBankSampah = {
+  id: string;
+  nama: string;
+  tipe: bank_sampah_tipe;
+  alamat: string | null;
+  kontak: string | null;
+  status: bank_sampah_status;
+  saldo_kas: number;
+  created_at: Date;
+};
+
+export type TotalBankSampah = {
+  total: number;
+};
+
+export type QueryListPengepul = {
+  id: string;
+  nama: string;
+  alamat: string | null;
+  kontak: string | null;
+  status: bank_sampah_status;
+  created_at: Date;
+};
+
+export type TotalPengepul = {
+  total: number;
+};
+
+export type QueryListWarga = {
+  id: string;
+  nama: string;
+  alamat: string | null;
+  kontak: string | null;
+  status: warga_status;
+  saldo: number;
+  created_at: Date;
+  id_bank_sampah: string;
+  nama_bank_sampah: string;
+  tipe_bank_sampah: string;
+  alamat_bank_sampah: string | null;
+  kontak_bank_sampah: string | null;
+  status_bank_sampah: bank_sampah_status;
+  created_at_bank_sampah: Date;
+  saldo_bank_sampah: number;
+};
+
+export type TotalWarga = {
+  total: number;
+};

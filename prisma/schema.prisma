@@ -20,6 +20,7 @@ model bank_sampah {
   penimbangan        penimbangan[]
   penjualan_ke_induk penjualan_ke_induk[]
   transaksi          transaksi[]
+  harga_sampah_bsu   harga_sampah_bsu[]
   created_at         DateTime             @default(now()) @db.DateTime(0)
 }
 
@@ -51,20 +52,51 @@ model pengepul {
   alamat                String?                 @db.Text
   status                pengepul_status         @default(aktif)
   penjualan_ke_pengepul penjualan_ke_pengepul[]
+  harga_sampah_pengepul harga_sampah_pengepul[]
   created_at            DateTime                @default(now()) @db.DateTime(0)
 }
 
 model jenis_sampah {
-  id               String              @id @default(dbgenerated("(uuid())"))
-  nama_sampah      String              @db.VarChar(100)
-  deskripsi        String?             @db.Text
-  satuan           String              @default("kg") @db.VarChar(10)
-  status           jenis_sampah_status @default(aktif)
-  harga_nasabah    Decimal             @default(0) @db.Decimal(12, 2)
-  harga_bsu        Decimal             @default(0) @db.Decimal(12, 2)
-  harga_pengepul   Decimal             @default(0) @db.Decimal(12, 2)
-  detail_timbangan detail_timbangan[]
-  created_at       DateTime            @default(now()) @db.DateTime(0)
+  id                        String                      @id @default(dbgenerated("(uuid())"))
+  nama_sampah               String                      @db.VarChar(100)
+  deskripsi                 String?                     @db.Text
+  satuan                    String                      @default("kg") @db.VarChar(10)
+  status                    jenis_sampah_status         @default(aktif)
+  harga_bsi                 Decimal                     @default(0) @db.Decimal(12, 2) // harga beli BSI dari BSU (karena BSI cuma 1)
+  detail_timbangan          detail_timbangan[]
+  harga_sampah_bsu          harga_sampah_bsu[]
+  harga_sampah_pengepul     harga_sampah_pengepul[]
+  detail_penjualan_induk    detail_penjualan_induk[]
+  detail_penjualan_pengepul detail_penjualan_pengepul[]
+  created_at                DateTime                    @default(now()) @db.DateTime(0)
+}
+
+// Harga sampah milik masing-masing BSU (harga beli dari warga)
+model harga_sampah_bsu {
+  id              String       @id @default(dbgenerated("(uuid())"))
+  id_bank_sampah  String
+  id_jenis_sampah String
+  harga_nasabah   Decimal      @default(0) @db.Decimal(12, 2)
+  bank_sampah     bank_sampah  @relation(fields: [id_bank_sampah], references: [id], onDelete: Cascade)
+  jenis_sampah    jenis_sampah @relation(fields: [id_jenis_sampah], references: [id], onDelete: Restrict)
+  updated_at      DateTime     @updatedAt
+
+  @@unique([id_bank_sampah, id_jenis_sampah])
+  @@index([id_jenis_sampah])
+}
+
+// Harga sampah milik masing-masing Pengepul (harga beli dari BSI)
+model harga_sampah_pengepul {
+  id              String       @id @default(dbgenerated("(uuid())"))
+  id_pengepul     String
+  id_jenis_sampah String
+  harga_pengepul  Decimal      @default(0) @db.Decimal(12, 2)
+  pengepul        pengepul     @relation(fields: [id_pengepul], references: [id], onDelete: Cascade)
+  jenis_sampah    jenis_sampah @relation(fields: [id_jenis_sampah], references: [id], onDelete: Restrict)
+  updated_at      DateTime     @updatedAt
+
+  @@unique([id_pengepul, id_jenis_sampah])
+  @@index([id_jenis_sampah])
 }
 
 model warga {
@@ -143,18 +175,19 @@ model detail_timbangan {
 
 // BSU -> BSI
 model penjualan_ke_induk {
-  id             String       @id @default(dbgenerated("(uuid())"))
+  id             String                   @id @default(dbgenerated("(uuid())"))
   id_bank_sampah String
   id_petugas     String
-  tanggal_serah  DateTime     @default(now()) @db.DateTime(0)
-  total_berat    Decimal      @default(0) @db.Decimal(14, 2)
-  total_uang     Decimal      @default(0) @db.Decimal(14, 2)
-  status_bayar   status_bayar @default(belum)
-  tanggal_bayar  DateTime?    @db.DateTime(0)
-  bank_sampah    bank_sampah  @relation(fields: [id_bank_sampah], references: [id], onDelete: Restrict)
-  petugas        petugas      @relation("penjualan_induk_petugas", fields: [id_petugas], references: [id], onDelete: Restrict)
-  transaksi      transaksi?   @relation(fields: [transaksiId], references: [id])
-  created_at     DateTime     @default(now()) @db.DateTime(0)
+  tanggal_serah  DateTime                 @default(now()) @db.DateTime(0)
+  total_berat    Decimal                  @default(0) @db.Decimal(14, 2)
+  total_uang     Decimal                  @default(0) @db.Decimal(14, 2)
+  status_bayar   status_bayar             @default(belum)
+  tanggal_bayar  DateTime?                @db.DateTime(0)
+  bank_sampah    bank_sampah              @relation(fields: [id_bank_sampah], references: [id], onDelete: Restrict)
+  petugas        petugas                  @relation("penjualan_induk_petugas", fields: [id_petugas], references: [id], onDelete: Restrict)
+  transaksi      transaksi?               @relation(fields: [transaksiId], references: [id])
+  details        detail_penjualan_induk[]
+  created_at     DateTime                 @default(now()) @db.DateTime(0)
   transaksiId    String?
 
   @@index([id_bank_sampah])
@@ -162,23 +195,52 @@ model penjualan_ke_induk {
   @@index([tanggal_serah])
 }
 
+model detail_penjualan_induk {
+  id                    String             @id @default(dbgenerated("(uuid())"))
+  id_penjualan_ke_induk String
+  id_jenis_sampah       String
+  berat_kg              Decimal            @default(0) @db.Decimal(10, 2)
+  harga_satuan          Decimal            @default(0) @db.Decimal(12, 2) // snapshot harga_bsi saat transaksi
+  subtotal              Decimal            @default(0) @db.Decimal(14, 2)
+  penjualan_ke_induk    penjualan_ke_induk @relation(fields: [id_penjualan_ke_induk], references: [id], onDelete: Cascade)
+  jenis_sampah          jenis_sampah       @relation(fields: [id_jenis_sampah], references: [id], onDelete: Restrict)
+
+  @@index([id_penjualan_ke_induk])
+  @@index([id_jenis_sampah])
+}
+
 // BSI -> PENGEPUL
 model penjualan_ke_pengepul {
-  id               String     @id @default(dbgenerated("(uuid())"))
+  id               String                      @id @default(dbgenerated("(uuid())"))
   id_pengepul      String
   id_petugas       String
-  tanggal_jual     DateTime   @default(now()) @db.DateTime(0)
-  total_berat      Decimal    @default(0) @db.Decimal(14, 2)
-  total_pendapatan Decimal    @default(0) @db.Decimal(14, 2)
-  pengepul         pengepul   @relation(fields: [id_pengepul], references: [id], onDelete: Restrict)
-  petugas          petugas    @relation("penjualan_pengepul_petugas", fields: [id_petugas], references: [id], onDelete: Restrict)
-  transaksi        transaksi? @relation(fields: [transaksiId], references: [id])
-  created_at       DateTime   @default(now()) @db.DateTime(0)
+  tanggal_jual     DateTime                    @default(now()) @db.DateTime(0)
+  total_berat      Decimal                     @default(0) @db.Decimal(14, 2)
+  total_pendapatan Decimal                     @default(0) @db.Decimal(14, 2)
+  pengepul         pengepul                    @relation(fields: [id_pengepul], references: [id], onDelete: Restrict)
+  petugas          petugas                     @relation("penjualan_pengepul_petugas", fields: [id_petugas], references: [id], onDelete: Restrict)
+  transaksi        transaksi?                  @relation(fields: [transaksiId], references: [id])
+  details          detail_penjualan_pengepul[]
+  created_at       DateTime                    @default(now()) @db.DateTime(0)
   transaksiId      String?
 
   @@index([id_pengepul])
   @@index([id_petugas])
   @@index([tanggal_jual])
+}
+
+model detail_penjualan_pengepul {
+  id                       String                @id @default(dbgenerated("(uuid())"))
+  id_penjualan_ke_pengepul String
+  id_jenis_sampah          String
+  berat_kg                 Decimal               @default(0) @db.Decimal(10, 2)
+  harga_satuan             Decimal               @default(0) @db.Decimal(12, 2) // snapshot harga_pengepul saat transaksi
+  subtotal                 Decimal               @default(0) @db.Decimal(14, 2)
+  penjualan_ke_pengepul    penjualan_ke_pengepul @relation(fields: [id_penjualan_ke_pengepul], references: [id], onDelete: Cascade)
+  jenis_sampah             jenis_sampah          @relation(fields: [id_jenis_sampah], references: [id], onDelete: Restrict)
+
+  @@index([id_penjualan_ke_pengepul])
+  @@index([id_jenis_sampah])
 }
 
 enum bank_sampah_tipe {

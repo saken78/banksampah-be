@@ -55,12 +55,16 @@ export const ModelName = {
   petugas: 'petugas',
   pengepul: 'pengepul',
   jenis_sampah: 'jenis_sampah',
+  harga_sampah_bsu: 'harga_sampah_bsu',
+  harga_sampah_pengepul: 'harga_sampah_pengepul',
   warga: 'warga',
   transaksi: 'transaksi',
   penimbangan: 'penimbangan',
   detail_timbangan: 'detail_timbangan',
   penjualan_ke_induk: 'penjualan_ke_induk',
-  penjualan_ke_pengepul: 'penjualan_ke_pengepul'
+  detail_penjualan_induk: 'detail_penjualan_induk',
+  penjualan_ke_pengepul: 'penjualan_ke_pengepul',
+  detail_penjualan_pengepul: 'detail_penjualan_pengepul'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -128,13 +132,33 @@ export const Jenis_sampahScalarFieldEnum = {
   deskripsi: 'deskripsi',
   satuan: 'satuan',
   status: 'status',
-  harga_nasabah: 'harga_nasabah',
-  harga_bsu: 'harga_bsu',
-  harga_pengepul: 'harga_pengepul',
+  harga_bsi: 'harga_bsi',
   created_at: 'created_at'
 } as const
 
 export type Jenis_sampahScalarFieldEnum = (typeof Jenis_sampahScalarFieldEnum)[keyof typeof Jenis_sampahScalarFieldEnum]
+
+
+export const Harga_sampah_bsuScalarFieldEnum = {
+  id: 'id',
+  id_bank_sampah: 'id_bank_sampah',
+  id_jenis_sampah: 'id_jenis_sampah',
+  harga_nasabah: 'harga_nasabah',
+  updated_at: 'updated_at'
+} as const
+
+export type Harga_sampah_bsuScalarFieldEnum = (typeof Harga_sampah_bsuScalarFieldEnum)[keyof typeof Harga_sampah_bsuScalarFieldEnum]
+
+
+export const Harga_sampah_pengepulScalarFieldEnum = {
+  id: 'id',
+  id_pengepul: 'id_pengepul',
+  id_jenis_sampah: 'id_jenis_sampah',
+  harga_pengepul: 'harga_pengepul',
+  updated_at: 'updated_at'
+} as const
+
+export type Harga_sampah_pengepulScalarFieldEnum = (typeof Harga_sampah_pengepulScalarFieldEnum)[keyof typeof Harga_sampah_pengepulScalarFieldEnum]
 
 
 export const WargaScalarFieldEnum = {
@@ -209,6 +233,18 @@ export const Penjualan_ke_indukScalarFieldEnum = {
 export type Penjualan_ke_indukScalarFieldEnum = (typeof Penjualan_ke_indukScalarFieldEnum)[keyof typeof Penjualan_ke_indukScalarFieldEnum]
 
 
+export const Detail_penjualan_indukScalarFieldEnum = {
+  id: 'id',
+  id_penjualan_ke_induk: 'id_penjualan_ke_induk',
+  id_jenis_sampah: 'id_jenis_sampah',
+  berat_kg: 'berat_kg',
+  harga_satuan: 'harga_satuan',
+  subtotal: 'subtotal'
+} as const
+
+export type Detail_penjualan_indukScalarFieldEnum = (typeof Detail_penjualan_indukScalarFieldEnum)[keyof typeof Detail_penjualan_indukScalarFieldEnum]
+
+
 export const Penjualan_ke_pengepulScalarFieldEnum = {
   id: 'id',
   id_pengepul: 'id_pengepul',
@@ -221,6 +257,18 @@ export const Penjualan_ke_pengepulScalarFieldEnum = {
 } as const
 
 export type Penjualan_ke_pengepulScalarFieldEnum = (typeof Penjualan_ke_pengepulScalarFieldEnum)[keyof typeof Penjualan_ke_pengepulScalarFieldEnum]
+
+
+export const Detail_penjualan_pengepulScalarFieldEnum = {
+  id: 'id',
+  id_penjualan_ke_pengepul: 'id_penjualan_ke_pengepul',
+  id_jenis_sampah: 'id_jenis_sampah',
+  berat_kg: 'berat_kg',
+  harga_satuan: 'harga_satuan',
+  subtotal: 'subtotal'
+} as const
+
+export type Detail_penjualan_pengepulScalarFieldEnum = (typeof Detail_penjualan_pengepulScalarFieldEnum)[keyof typeof Detail_penjualan_pengepulScalarFieldEnum]
 
 
 export const SortOrder = {
@@ -281,6 +329,24 @@ export const jenis_sampahOrderByRelevanceFieldEnum = {
 export type jenis_sampahOrderByRelevanceFieldEnum = (typeof jenis_sampahOrderByRelevanceFieldEnum)[keyof typeof jenis_sampahOrderByRelevanceFieldEnum]
 
 
+export const harga_sampah_bsuOrderByRelevanceFieldEnum = {
+  id: 'id',
+  id_bank_sampah: 'id_bank_sampah',
+  id_jenis_sampah: 'id_jenis_sampah'
+} as const
+
+export type harga_sampah_bsuOrderByRelevanceFieldEnum = (typeof harga_sampah_bsuOrderByRelevanceFieldEnum)[keyof typeof harga_sampah_bsuOrderByRelevanceFieldEnum]
+
+
+export const harga_sampah_pengepulOrderByRelevanceFieldEnum = {
+  id: 'id',
+  id_pengepul: 'id_pengepul',
+  id_jenis_sampah: 'id_jenis_sampah'
+} as const
+
+export type harga_sampah_pengepulOrderByRelevanceFieldEnum = (typeof harga_sampah_pengepulOrderByRelevanceFieldEnum)[keyof typeof harga_sampah_pengepulOrderByRelevanceFieldEnum]
+
+
 export const wargaOrderByRelevanceFieldEnum = {
   id: 'id',
   nama_lengkap: 'nama_lengkap',
@@ -333,6 +399,15 @@ export const penjualan_ke_indukOrderByRelevanceFieldEnum = {
 export type penjualan_ke_indukOrderByRelevanceFieldEnum = (typeof penjualan_ke_indukOrderByRelevanceFieldEnum)[keyof typeof penjualan_ke_indukOrderByRelevanceFieldEnum]
 
 
+export const detail_penjualan_indukOrderByRelevanceFieldEnum = {
+  id: 'id',
+  id_penjualan_ke_induk: 'id_penjualan_ke_induk',
+  id_jenis_sampah: 'id_jenis_sampah'
+} as const
+
+export type detail_penjualan_indukOrderByRelevanceFieldEnum = (typeof detail_penjualan_indukOrderByRelevanceFieldEnum)[keyof typeof detail_penjualan_indukOrderByRelevanceFieldEnum]
+
+
 export const penjualan_ke_pengepulOrderByRelevanceFieldEnum = {
   id: 'id',
   id_pengepul: 'id_pengepul',
@@ -341,4 +416,13 @@ export const penjualan_ke_pengepulOrderByRelevanceFieldEnum = {
 } as const
 
 export type penjualan_ke_pengepulOrderByRelevanceFieldEnum = (typeof penjualan_ke_pengepulOrderByRelevanceFieldEnum)[keyof typeof penjualan_ke_pengepulOrderByRelevanceFieldEnum]
+
+
+export const detail_penjualan_pengepulOrderByRelevanceFieldEnum = {
+  id: 'id',
+  id_penjualan_ke_pengepul: 'id_penjualan_ke_pengepul',
+  id_jenis_sampah: 'id_jenis_sampah'
+} as const
+
+export type detail_penjualan_pengepulOrderByRelevanceFieldEnum = (typeof detail_penjualan_pengepulOrderByRelevanceFieldEnum)[keyof typeof detail_penjualan_pengepulOrderByRelevanceFieldEnum]
 

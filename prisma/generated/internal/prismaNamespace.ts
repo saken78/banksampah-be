@@ -401,12 +401,16 @@ export const ModelName = {
   petugas: 'petugas',
   pengepul: 'pengepul',
   jenis_sampah: 'jenis_sampah',
+  harga_sampah_bsu: 'harga_sampah_bsu',
+  harga_sampah_pengepul: 'harga_sampah_pengepul',
   warga: 'warga',
   transaksi: 'transaksi',
   penimbangan: 'penimbangan',
   detail_timbangan: 'detail_timbangan',
   penjualan_ke_induk: 'penjualan_ke_induk',
-  penjualan_ke_pengepul: 'penjualan_ke_pengepul'
+  detail_penjualan_induk: 'detail_penjualan_induk',
+  penjualan_ke_pengepul: 'penjualan_ke_pengepul',
+  detail_penjualan_pengepul: 'detail_penjualan_pengepul'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -422,7 +426,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "bank_sampah" | "petugas" | "pengepul" | "jenis_sampah" | "warga" | "transaksi" | "penimbangan" | "detail_timbangan" | "penjualan_ke_induk" | "penjualan_ke_pengepul"
+    modelProps: "bank_sampah" | "petugas" | "pengepul" | "jenis_sampah" | "harga_sampah_bsu" | "harga_sampah_pengepul" | "warga" | "transaksi" | "penimbangan" | "detail_timbangan" | "penjualan_ke_induk" | "detail_penjualan_induk" | "penjualan_ke_pengepul" | "detail_penjualan_pengepul"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -687,6 +691,138 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         count: {
           args: Prisma.jenis_sampahCountArgs<ExtArgs>
           result: runtime.Types.Utils.Optional<Prisma.Jenis_sampahCountAggregateOutputType> | number
+        }
+      }
+    }
+    harga_sampah_bsu: {
+      payload: Prisma.$harga_sampah_bsuPayload<ExtArgs>
+      fields: Prisma.harga_sampah_bsuFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.harga_sampah_bsuFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$harga_sampah_bsuPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.harga_sampah_bsuFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$harga_sampah_bsuPayload>
+        }
+        findFirst: {
+          args: Prisma.harga_sampah_bsuFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$harga_sampah_bsuPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.harga_sampah_bsuFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$harga_sampah_bsuPayload>
+        }
+        findMany: {
+          args: Prisma.harga_sampah_bsuFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$harga_sampah_bsuPayload>[]
+        }
+        create: {
+          args: Prisma.harga_sampah_bsuCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$harga_sampah_bsuPayload>
+        }
+        createMany: {
+          args: Prisma.harga_sampah_bsuCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        delete: {
+          args: Prisma.harga_sampah_bsuDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$harga_sampah_bsuPayload>
+        }
+        update: {
+          args: Prisma.harga_sampah_bsuUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$harga_sampah_bsuPayload>
+        }
+        deleteMany: {
+          args: Prisma.harga_sampah_bsuDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.harga_sampah_bsuUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        upsert: {
+          args: Prisma.harga_sampah_bsuUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$harga_sampah_bsuPayload>
+        }
+        aggregate: {
+          args: Prisma.Harga_sampah_bsuAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateHarga_sampah_bsu>
+        }
+        groupBy: {
+          args: Prisma.harga_sampah_bsuGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.Harga_sampah_bsuGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.harga_sampah_bsuCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.Harga_sampah_bsuCountAggregateOutputType> | number
+        }
+      }
+    }
+    harga_sampah_pengepul: {
+      payload: Prisma.$harga_sampah_pengepulPayload<ExtArgs>
+      fields: Prisma.harga_sampah_pengepulFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.harga_sampah_pengepulFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$harga_sampah_pengepulPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.harga_sampah_pengepulFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$harga_sampah_pengepulPayload>
+        }
+        findFirst: {
+          args: Prisma.harga_sampah_pengepulFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$harga_sampah_pengepulPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.harga_sampah_pengepulFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$harga_sampah_pengepulPayload>
+        }
+        findMany: {
+          args: Prisma.harga_sampah_pengepulFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$harga_sampah_pengepulPayload>[]
+        }
+        create: {
+          args: Prisma.harga_sampah_pengepulCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$harga_sampah_pengepulPayload>
+        }
+        createMany: {
+          args: Prisma.harga_sampah_pengepulCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        delete: {
+          args: Prisma.harga_sampah_pengepulDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$harga_sampah_pengepulPayload>
+        }
+        update: {
+          args: Prisma.harga_sampah_pengepulUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$harga_sampah_pengepulPayload>
+        }
+        deleteMany: {
+          args: Prisma.harga_sampah_pengepulDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.harga_sampah_pengepulUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        upsert: {
+          args: Prisma.harga_sampah_pengepulUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$harga_sampah_pengepulPayload>
+        }
+        aggregate: {
+          args: Prisma.Harga_sampah_pengepulAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateHarga_sampah_pengepul>
+        }
+        groupBy: {
+          args: Prisma.harga_sampah_pengepulGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.Harga_sampah_pengepulGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.harga_sampah_pengepulCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.Harga_sampah_pengepulCountAggregateOutputType> | number
         }
       }
     }
@@ -1020,6 +1156,72 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         }
       }
     }
+    detail_penjualan_induk: {
+      payload: Prisma.$detail_penjualan_indukPayload<ExtArgs>
+      fields: Prisma.detail_penjualan_indukFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.detail_penjualan_indukFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$detail_penjualan_indukPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.detail_penjualan_indukFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$detail_penjualan_indukPayload>
+        }
+        findFirst: {
+          args: Prisma.detail_penjualan_indukFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$detail_penjualan_indukPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.detail_penjualan_indukFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$detail_penjualan_indukPayload>
+        }
+        findMany: {
+          args: Prisma.detail_penjualan_indukFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$detail_penjualan_indukPayload>[]
+        }
+        create: {
+          args: Prisma.detail_penjualan_indukCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$detail_penjualan_indukPayload>
+        }
+        createMany: {
+          args: Prisma.detail_penjualan_indukCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        delete: {
+          args: Prisma.detail_penjualan_indukDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$detail_penjualan_indukPayload>
+        }
+        update: {
+          args: Prisma.detail_penjualan_indukUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$detail_penjualan_indukPayload>
+        }
+        deleteMany: {
+          args: Prisma.detail_penjualan_indukDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.detail_penjualan_indukUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        upsert: {
+          args: Prisma.detail_penjualan_indukUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$detail_penjualan_indukPayload>
+        }
+        aggregate: {
+          args: Prisma.Detail_penjualan_indukAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateDetail_penjualan_induk>
+        }
+        groupBy: {
+          args: Prisma.detail_penjualan_indukGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.Detail_penjualan_indukGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.detail_penjualan_indukCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.Detail_penjualan_indukCountAggregateOutputType> | number
+        }
+      }
+    }
     penjualan_ke_pengepul: {
       payload: Prisma.$penjualan_ke_pengepulPayload<ExtArgs>
       fields: Prisma.penjualan_ke_pengepulFieldRefs
@@ -1083,6 +1285,72 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         count: {
           args: Prisma.penjualan_ke_pengepulCountArgs<ExtArgs>
           result: runtime.Types.Utils.Optional<Prisma.Penjualan_ke_pengepulCountAggregateOutputType> | number
+        }
+      }
+    }
+    detail_penjualan_pengepul: {
+      payload: Prisma.$detail_penjualan_pengepulPayload<ExtArgs>
+      fields: Prisma.detail_penjualan_pengepulFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.detail_penjualan_pengepulFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$detail_penjualan_pengepulPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.detail_penjualan_pengepulFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$detail_penjualan_pengepulPayload>
+        }
+        findFirst: {
+          args: Prisma.detail_penjualan_pengepulFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$detail_penjualan_pengepulPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.detail_penjualan_pengepulFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$detail_penjualan_pengepulPayload>
+        }
+        findMany: {
+          args: Prisma.detail_penjualan_pengepulFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$detail_penjualan_pengepulPayload>[]
+        }
+        create: {
+          args: Prisma.detail_penjualan_pengepulCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$detail_penjualan_pengepulPayload>
+        }
+        createMany: {
+          args: Prisma.detail_penjualan_pengepulCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        delete: {
+          args: Prisma.detail_penjualan_pengepulDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$detail_penjualan_pengepulPayload>
+        }
+        update: {
+          args: Prisma.detail_penjualan_pengepulUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$detail_penjualan_pengepulPayload>
+        }
+        deleteMany: {
+          args: Prisma.detail_penjualan_pengepulDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.detail_penjualan_pengepulUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        upsert: {
+          args: Prisma.detail_penjualan_pengepulUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$detail_penjualan_pengepulPayload>
+        }
+        aggregate: {
+          args: Prisma.Detail_penjualan_pengepulAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateDetail_penjualan_pengepul>
+        }
+        groupBy: {
+          args: Prisma.detail_penjualan_pengepulGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.Detail_penjualan_pengepulGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.detail_penjualan_pengepulCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.Detail_penjualan_pengepulCountAggregateOutputType> | number
         }
       }
     }
@@ -1174,13 +1442,33 @@ export const Jenis_sampahScalarFieldEnum = {
   deskripsi: 'deskripsi',
   satuan: 'satuan',
   status: 'status',
-  harga_nasabah: 'harga_nasabah',
-  harga_bsu: 'harga_bsu',
-  harga_pengepul: 'harga_pengepul',
+  harga_bsi: 'harga_bsi',
   created_at: 'created_at'
 } as const
 
 export type Jenis_sampahScalarFieldEnum = (typeof Jenis_sampahScalarFieldEnum)[keyof typeof Jenis_sampahScalarFieldEnum]
+
+
+export const Harga_sampah_bsuScalarFieldEnum = {
+  id: 'id',
+  id_bank_sampah: 'id_bank_sampah',
+  id_jenis_sampah: 'id_jenis_sampah',
+  harga_nasabah: 'harga_nasabah',
+  updated_at: 'updated_at'
+} as const
+
+export type Harga_sampah_bsuScalarFieldEnum = (typeof Harga_sampah_bsuScalarFieldEnum)[keyof typeof Harga_sampah_bsuScalarFieldEnum]
+
+
+export const Harga_sampah_pengepulScalarFieldEnum = {
+  id: 'id',
+  id_pengepul: 'id_pengepul',
+  id_jenis_sampah: 'id_jenis_sampah',
+  harga_pengepul: 'harga_pengepul',
+  updated_at: 'updated_at'
+} as const
+
+export type Harga_sampah_pengepulScalarFieldEnum = (typeof Harga_sampah_pengepulScalarFieldEnum)[keyof typeof Harga_sampah_pengepulScalarFieldEnum]
 
 
 export const WargaScalarFieldEnum = {
@@ -1255,6 +1543,18 @@ export const Penjualan_ke_indukScalarFieldEnum = {
 export type Penjualan_ke_indukScalarFieldEnum = (typeof Penjualan_ke_indukScalarFieldEnum)[keyof typeof Penjualan_ke_indukScalarFieldEnum]
 
 
+export const Detail_penjualan_indukScalarFieldEnum = {
+  id: 'id',
+  id_penjualan_ke_induk: 'id_penjualan_ke_induk',
+  id_jenis_sampah: 'id_jenis_sampah',
+  berat_kg: 'berat_kg',
+  harga_satuan: 'harga_satuan',
+  subtotal: 'subtotal'
+} as const
+
+export type Detail_penjualan_indukScalarFieldEnum = (typeof Detail_penjualan_indukScalarFieldEnum)[keyof typeof Detail_penjualan_indukScalarFieldEnum]
+
+
 export const Penjualan_ke_pengepulScalarFieldEnum = {
   id: 'id',
   id_pengepul: 'id_pengepul',
@@ -1267,6 +1567,18 @@ export const Penjualan_ke_pengepulScalarFieldEnum = {
 } as const
 
 export type Penjualan_ke_pengepulScalarFieldEnum = (typeof Penjualan_ke_pengepulScalarFieldEnum)[keyof typeof Penjualan_ke_pengepulScalarFieldEnum]
+
+
+export const Detail_penjualan_pengepulScalarFieldEnum = {
+  id: 'id',
+  id_penjualan_ke_pengepul: 'id_penjualan_ke_pengepul',
+  id_jenis_sampah: 'id_jenis_sampah',
+  berat_kg: 'berat_kg',
+  harga_satuan: 'harga_satuan',
+  subtotal: 'subtotal'
+} as const
+
+export type Detail_penjualan_pengepulScalarFieldEnum = (typeof Detail_penjualan_pengepulScalarFieldEnum)[keyof typeof Detail_penjualan_pengepulScalarFieldEnum]
 
 
 export const SortOrder = {
@@ -1327,6 +1639,24 @@ export const jenis_sampahOrderByRelevanceFieldEnum = {
 export type jenis_sampahOrderByRelevanceFieldEnum = (typeof jenis_sampahOrderByRelevanceFieldEnum)[keyof typeof jenis_sampahOrderByRelevanceFieldEnum]
 
 
+export const harga_sampah_bsuOrderByRelevanceFieldEnum = {
+  id: 'id',
+  id_bank_sampah: 'id_bank_sampah',
+  id_jenis_sampah: 'id_jenis_sampah'
+} as const
+
+export type harga_sampah_bsuOrderByRelevanceFieldEnum = (typeof harga_sampah_bsuOrderByRelevanceFieldEnum)[keyof typeof harga_sampah_bsuOrderByRelevanceFieldEnum]
+
+
+export const harga_sampah_pengepulOrderByRelevanceFieldEnum = {
+  id: 'id',
+  id_pengepul: 'id_pengepul',
+  id_jenis_sampah: 'id_jenis_sampah'
+} as const
+
+export type harga_sampah_pengepulOrderByRelevanceFieldEnum = (typeof harga_sampah_pengepulOrderByRelevanceFieldEnum)[keyof typeof harga_sampah_pengepulOrderByRelevanceFieldEnum]
+
+
 export const wargaOrderByRelevanceFieldEnum = {
   id: 'id',
   nama_lengkap: 'nama_lengkap',
@@ -1379,6 +1709,15 @@ export const penjualan_ke_indukOrderByRelevanceFieldEnum = {
 export type penjualan_ke_indukOrderByRelevanceFieldEnum = (typeof penjualan_ke_indukOrderByRelevanceFieldEnum)[keyof typeof penjualan_ke_indukOrderByRelevanceFieldEnum]
 
 
+export const detail_penjualan_indukOrderByRelevanceFieldEnum = {
+  id: 'id',
+  id_penjualan_ke_induk: 'id_penjualan_ke_induk',
+  id_jenis_sampah: 'id_jenis_sampah'
+} as const
+
+export type detail_penjualan_indukOrderByRelevanceFieldEnum = (typeof detail_penjualan_indukOrderByRelevanceFieldEnum)[keyof typeof detail_penjualan_indukOrderByRelevanceFieldEnum]
+
+
 export const penjualan_ke_pengepulOrderByRelevanceFieldEnum = {
   id: 'id',
   id_pengepul: 'id_pengepul',
@@ -1387,6 +1726,15 @@ export const penjualan_ke_pengepulOrderByRelevanceFieldEnum = {
 } as const
 
 export type penjualan_ke_pengepulOrderByRelevanceFieldEnum = (typeof penjualan_ke_pengepulOrderByRelevanceFieldEnum)[keyof typeof penjualan_ke_pengepulOrderByRelevanceFieldEnum]
+
+
+export const detail_penjualan_pengepulOrderByRelevanceFieldEnum = {
+  id: 'id',
+  id_penjualan_ke_pengepul: 'id_penjualan_ke_pengepul',
+  id_jenis_sampah: 'id_jenis_sampah'
+} as const
+
+export type detail_penjualan_pengepulOrderByRelevanceFieldEnum = (typeof detail_penjualan_pengepulOrderByRelevanceFieldEnum)[keyof typeof detail_penjualan_pengepulOrderByRelevanceFieldEnum]
 
 
 
@@ -1647,12 +1995,16 @@ export type GlobalOmitConfig = {
   petugas?: Prisma.petugasOmit
   pengepul?: Prisma.pengepulOmit
   jenis_sampah?: Prisma.jenis_sampahOmit
+  harga_sampah_bsu?: Prisma.harga_sampah_bsuOmit
+  harga_sampah_pengepul?: Prisma.harga_sampah_pengepulOmit
   warga?: Prisma.wargaOmit
   transaksi?: Prisma.transaksiOmit
   penimbangan?: Prisma.penimbanganOmit
   detail_timbangan?: Prisma.detail_timbanganOmit
   penjualan_ke_induk?: Prisma.penjualan_ke_indukOmit
+  detail_penjualan_induk?: Prisma.detail_penjualan_indukOmit
   penjualan_ke_pengepul?: Prisma.penjualan_ke_pengepulOmit
+  detail_penjualan_pengepul?: Prisma.detail_penjualan_pengepulOmit
 }
 
 /* Types for Logging */

@@ -8,7 +8,7 @@ const PenimbanganController = new Hono();
 PenimbanganController.use(AuthGuard);
 PenimbanganController.post("/", async (c: Context) => {
   const request: CatatPenimbanganRequest = await c.req.json();
-  const result = await PenimbanganService.catat(request);
+  const result = await PenimbanganService.catat(request, c);
   return c.json(
     {
       result,

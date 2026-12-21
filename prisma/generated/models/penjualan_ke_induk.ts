@@ -263,6 +263,7 @@ export type penjualan_ke_indukWhereInput = {
   bank_sampah?: Prisma.XOR<Prisma.Bank_sampahScalarRelationFilter, Prisma.bank_sampahWhereInput>
   petugas?: Prisma.XOR<Prisma.PetugasScalarRelationFilter, Prisma.petugasWhereInput>
   transaksi?: Prisma.XOR<Prisma.TransaksiNullableScalarRelationFilter, Prisma.transaksiWhereInput> | null
+  details?: Prisma.Detail_penjualan_indukListRelationFilter
 }
 
 export type penjualan_ke_indukOrderByWithRelationInput = {
@@ -279,6 +280,7 @@ export type penjualan_ke_indukOrderByWithRelationInput = {
   bank_sampah?: Prisma.bank_sampahOrderByWithRelationInput
   petugas?: Prisma.petugasOrderByWithRelationInput
   transaksi?: Prisma.transaksiOrderByWithRelationInput
+  details?: Prisma.detail_penjualan_indukOrderByRelationAggregateInput
   _relevance?: Prisma.penjualan_ke_indukOrderByRelevanceInput
 }
 
@@ -299,6 +301,7 @@ export type penjualan_ke_indukWhereUniqueInput = Prisma.AtLeast<{
   bank_sampah?: Prisma.XOR<Prisma.Bank_sampahScalarRelationFilter, Prisma.bank_sampahWhereInput>
   petugas?: Prisma.XOR<Prisma.PetugasScalarRelationFilter, Prisma.petugasWhereInput>
   transaksi?: Prisma.XOR<Prisma.TransaksiNullableScalarRelationFilter, Prisma.transaksiWhereInput> | null
+  details?: Prisma.Detail_penjualan_indukListRelationFilter
 }, "id">
 
 export type penjualan_ke_indukOrderByWithAggregationInput = {
@@ -346,6 +349,7 @@ export type penjualan_ke_indukCreateInput = {
   bank_sampah: Prisma.bank_sampahCreateNestedOneWithoutPenjualan_ke_indukInput
   petugas: Prisma.petugasCreateNestedOneWithoutPenjualan_ke_indukInput
   transaksi?: Prisma.transaksiCreateNestedOneWithoutPenjualanKeInduksInput
+  details?: Prisma.detail_penjualan_indukCreateNestedManyWithoutPenjualan_ke_indukInput
 }
 
 export type penjualan_ke_indukUncheckedCreateInput = {
@@ -359,6 +363,7 @@ export type penjualan_ke_indukUncheckedCreateInput = {
   tanggal_bayar?: Date | string | null
   created_at?: Date | string
   transaksiId?: string | null
+  details?: Prisma.detail_penjualan_indukUncheckedCreateNestedManyWithoutPenjualan_ke_indukInput
 }
 
 export type penjualan_ke_indukUpdateInput = {
@@ -372,6 +377,7 @@ export type penjualan_ke_indukUpdateInput = {
   bank_sampah?: Prisma.bank_sampahUpdateOneRequiredWithoutPenjualan_ke_indukNestedInput
   petugas?: Prisma.petugasUpdateOneRequiredWithoutPenjualan_ke_indukNestedInput
   transaksi?: Prisma.transaksiUpdateOneWithoutPenjualanKeInduksNestedInput
+  details?: Prisma.detail_penjualan_indukUpdateManyWithoutPenjualan_ke_indukNestedInput
 }
 
 export type penjualan_ke_indukUncheckedUpdateInput = {
@@ -385,6 +391,7 @@ export type penjualan_ke_indukUncheckedUpdateInput = {
   tanggal_bayar?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   transaksiId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  details?: Prisma.detail_penjualan_indukUncheckedUpdateManyWithoutPenjualan_ke_indukNestedInput
 }
 
 export type penjualan_ke_indukCreateManyInput = {
@@ -486,6 +493,11 @@ export type penjualan_ke_indukMinOrderByAggregateInput = {
 export type penjualan_ke_indukSumOrderByAggregateInput = {
   total_berat?: Prisma.SortOrder
   total_uang?: Prisma.SortOrder
+}
+
+export type Penjualan_ke_indukScalarRelationFilter = {
+  is?: Prisma.penjualan_ke_indukWhereInput
+  isNot?: Prisma.penjualan_ke_indukWhereInput
 }
 
 export type penjualan_ke_indukCreateNestedManyWithoutBank_sampahInput = {
@@ -618,6 +630,20 @@ export type Enumstatus_bayarFieldUpdateOperationsInput = {
   set?: $Enums.status_bayar
 }
 
+export type penjualan_ke_indukCreateNestedOneWithoutDetailsInput = {
+  create?: Prisma.XOR<Prisma.penjualan_ke_indukCreateWithoutDetailsInput, Prisma.penjualan_ke_indukUncheckedCreateWithoutDetailsInput>
+  connectOrCreate?: Prisma.penjualan_ke_indukCreateOrConnectWithoutDetailsInput
+  connect?: Prisma.penjualan_ke_indukWhereUniqueInput
+}
+
+export type penjualan_ke_indukUpdateOneRequiredWithoutDetailsNestedInput = {
+  create?: Prisma.XOR<Prisma.penjualan_ke_indukCreateWithoutDetailsInput, Prisma.penjualan_ke_indukUncheckedCreateWithoutDetailsInput>
+  connectOrCreate?: Prisma.penjualan_ke_indukCreateOrConnectWithoutDetailsInput
+  upsert?: Prisma.penjualan_ke_indukUpsertWithoutDetailsInput
+  connect?: Prisma.penjualan_ke_indukWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.penjualan_ke_indukUpdateToOneWithWhereWithoutDetailsInput, Prisma.penjualan_ke_indukUpdateWithoutDetailsInput>, Prisma.penjualan_ke_indukUncheckedUpdateWithoutDetailsInput>
+}
+
 export type penjualan_ke_indukCreateWithoutBank_sampahInput = {
   id?: string
   tanggal_serah?: Date | string
@@ -628,6 +654,7 @@ export type penjualan_ke_indukCreateWithoutBank_sampahInput = {
   created_at?: Date | string
   petugas: Prisma.petugasCreateNestedOneWithoutPenjualan_ke_indukInput
   transaksi?: Prisma.transaksiCreateNestedOneWithoutPenjualanKeInduksInput
+  details?: Prisma.detail_penjualan_indukCreateNestedManyWithoutPenjualan_ke_indukInput
 }
 
 export type penjualan_ke_indukUncheckedCreateWithoutBank_sampahInput = {
@@ -640,6 +667,7 @@ export type penjualan_ke_indukUncheckedCreateWithoutBank_sampahInput = {
   tanggal_bayar?: Date | string | null
   created_at?: Date | string
   transaksiId?: string | null
+  details?: Prisma.detail_penjualan_indukUncheckedCreateNestedManyWithoutPenjualan_ke_indukInput
 }
 
 export type penjualan_ke_indukCreateOrConnectWithoutBank_sampahInput = {
@@ -694,6 +722,7 @@ export type penjualan_ke_indukCreateWithoutPetugasInput = {
   created_at?: Date | string
   bank_sampah: Prisma.bank_sampahCreateNestedOneWithoutPenjualan_ke_indukInput
   transaksi?: Prisma.transaksiCreateNestedOneWithoutPenjualanKeInduksInput
+  details?: Prisma.detail_penjualan_indukCreateNestedManyWithoutPenjualan_ke_indukInput
 }
 
 export type penjualan_ke_indukUncheckedCreateWithoutPetugasInput = {
@@ -706,6 +735,7 @@ export type penjualan_ke_indukUncheckedCreateWithoutPetugasInput = {
   tanggal_bayar?: Date | string | null
   created_at?: Date | string
   transaksiId?: string | null
+  details?: Prisma.detail_penjualan_indukUncheckedCreateNestedManyWithoutPenjualan_ke_indukInput
 }
 
 export type penjualan_ke_indukCreateOrConnectWithoutPetugasInput = {
@@ -744,6 +774,7 @@ export type penjualan_ke_indukCreateWithoutTransaksiInput = {
   created_at?: Date | string
   bank_sampah: Prisma.bank_sampahCreateNestedOneWithoutPenjualan_ke_indukInput
   petugas: Prisma.petugasCreateNestedOneWithoutPenjualan_ke_indukInput
+  details?: Prisma.detail_penjualan_indukCreateNestedManyWithoutPenjualan_ke_indukInput
 }
 
 export type penjualan_ke_indukUncheckedCreateWithoutTransaksiInput = {
@@ -756,6 +787,7 @@ export type penjualan_ke_indukUncheckedCreateWithoutTransaksiInput = {
   status_bayar?: $Enums.status_bayar
   tanggal_bayar?: Date | string | null
   created_at?: Date | string
+  details?: Prisma.detail_penjualan_indukUncheckedCreateNestedManyWithoutPenjualan_ke_indukInput
 }
 
 export type penjualan_ke_indukCreateOrConnectWithoutTransaksiInput = {
@@ -784,6 +816,74 @@ export type penjualan_ke_indukUpdateManyWithWhereWithoutTransaksiInput = {
   data: Prisma.XOR<Prisma.penjualan_ke_indukUpdateManyMutationInput, Prisma.penjualan_ke_indukUncheckedUpdateManyWithoutTransaksiInput>
 }
 
+export type penjualan_ke_indukCreateWithoutDetailsInput = {
+  id?: string
+  tanggal_serah?: Date | string
+  total_berat?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  total_uang?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  status_bayar?: $Enums.status_bayar
+  tanggal_bayar?: Date | string | null
+  created_at?: Date | string
+  bank_sampah: Prisma.bank_sampahCreateNestedOneWithoutPenjualan_ke_indukInput
+  petugas: Prisma.petugasCreateNestedOneWithoutPenjualan_ke_indukInput
+  transaksi?: Prisma.transaksiCreateNestedOneWithoutPenjualanKeInduksInput
+}
+
+export type penjualan_ke_indukUncheckedCreateWithoutDetailsInput = {
+  id?: string
+  id_bank_sampah: string
+  id_petugas: string
+  tanggal_serah?: Date | string
+  total_berat?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  total_uang?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  status_bayar?: $Enums.status_bayar
+  tanggal_bayar?: Date | string | null
+  created_at?: Date | string
+  transaksiId?: string | null
+}
+
+export type penjualan_ke_indukCreateOrConnectWithoutDetailsInput = {
+  where: Prisma.penjualan_ke_indukWhereUniqueInput
+  create: Prisma.XOR<Prisma.penjualan_ke_indukCreateWithoutDetailsInput, Prisma.penjualan_ke_indukUncheckedCreateWithoutDetailsInput>
+}
+
+export type penjualan_ke_indukUpsertWithoutDetailsInput = {
+  update: Prisma.XOR<Prisma.penjualan_ke_indukUpdateWithoutDetailsInput, Prisma.penjualan_ke_indukUncheckedUpdateWithoutDetailsInput>
+  create: Prisma.XOR<Prisma.penjualan_ke_indukCreateWithoutDetailsInput, Prisma.penjualan_ke_indukUncheckedCreateWithoutDetailsInput>
+  where?: Prisma.penjualan_ke_indukWhereInput
+}
+
+export type penjualan_ke_indukUpdateToOneWithWhereWithoutDetailsInput = {
+  where?: Prisma.penjualan_ke_indukWhereInput
+  data: Prisma.XOR<Prisma.penjualan_ke_indukUpdateWithoutDetailsInput, Prisma.penjualan_ke_indukUncheckedUpdateWithoutDetailsInput>
+}
+
+export type penjualan_ke_indukUpdateWithoutDetailsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  tanggal_serah?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  total_berat?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  total_uang?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  status_bayar?: Prisma.Enumstatus_bayarFieldUpdateOperationsInput | $Enums.status_bayar
+  tanggal_bayar?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  bank_sampah?: Prisma.bank_sampahUpdateOneRequiredWithoutPenjualan_ke_indukNestedInput
+  petugas?: Prisma.petugasUpdateOneRequiredWithoutPenjualan_ke_indukNestedInput
+  transaksi?: Prisma.transaksiUpdateOneWithoutPenjualanKeInduksNestedInput
+}
+
+export type penjualan_ke_indukUncheckedUpdateWithoutDetailsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  id_bank_sampah?: Prisma.StringFieldUpdateOperationsInput | string
+  id_petugas?: Prisma.StringFieldUpdateOperationsInput | string
+  tanggal_serah?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  total_berat?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  total_uang?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  status_bayar?: Prisma.Enumstatus_bayarFieldUpdateOperationsInput | $Enums.status_bayar
+  tanggal_bayar?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  transaksiId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+}
+
 export type penjualan_ke_indukCreateManyBank_sampahInput = {
   id?: string
   id_petugas: string
@@ -806,6 +906,7 @@ export type penjualan_ke_indukUpdateWithoutBank_sampahInput = {
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   petugas?: Prisma.petugasUpdateOneRequiredWithoutPenjualan_ke_indukNestedInput
   transaksi?: Prisma.transaksiUpdateOneWithoutPenjualanKeInduksNestedInput
+  details?: Prisma.detail_penjualan_indukUpdateManyWithoutPenjualan_ke_indukNestedInput
 }
 
 export type penjualan_ke_indukUncheckedUpdateWithoutBank_sampahInput = {
@@ -818,6 +919,7 @@ export type penjualan_ke_indukUncheckedUpdateWithoutBank_sampahInput = {
   tanggal_bayar?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   transaksiId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  details?: Prisma.detail_penjualan_indukUncheckedUpdateManyWithoutPenjualan_ke_indukNestedInput
 }
 
 export type penjualan_ke_indukUncheckedUpdateManyWithoutBank_sampahInput = {
@@ -854,6 +956,7 @@ export type penjualan_ke_indukUpdateWithoutPetugasInput = {
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   bank_sampah?: Prisma.bank_sampahUpdateOneRequiredWithoutPenjualan_ke_indukNestedInput
   transaksi?: Prisma.transaksiUpdateOneWithoutPenjualanKeInduksNestedInput
+  details?: Prisma.detail_penjualan_indukUpdateManyWithoutPenjualan_ke_indukNestedInput
 }
 
 export type penjualan_ke_indukUncheckedUpdateWithoutPetugasInput = {
@@ -866,6 +969,7 @@ export type penjualan_ke_indukUncheckedUpdateWithoutPetugasInput = {
   tanggal_bayar?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   transaksiId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  details?: Prisma.detail_penjualan_indukUncheckedUpdateManyWithoutPenjualan_ke_indukNestedInput
 }
 
 export type penjualan_ke_indukUncheckedUpdateManyWithoutPetugasInput = {
@@ -902,6 +1006,7 @@ export type penjualan_ke_indukUpdateWithoutTransaksiInput = {
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   bank_sampah?: Prisma.bank_sampahUpdateOneRequiredWithoutPenjualan_ke_indukNestedInput
   petugas?: Prisma.petugasUpdateOneRequiredWithoutPenjualan_ke_indukNestedInput
+  details?: Prisma.detail_penjualan_indukUpdateManyWithoutPenjualan_ke_indukNestedInput
 }
 
 export type penjualan_ke_indukUncheckedUpdateWithoutTransaksiInput = {
@@ -914,6 +1019,7 @@ export type penjualan_ke_indukUncheckedUpdateWithoutTransaksiInput = {
   status_bayar?: Prisma.Enumstatus_bayarFieldUpdateOperationsInput | $Enums.status_bayar
   tanggal_bayar?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  details?: Prisma.detail_penjualan_indukUncheckedUpdateManyWithoutPenjualan_ke_indukNestedInput
 }
 
 export type penjualan_ke_indukUncheckedUpdateManyWithoutTransaksiInput = {
@@ -928,6 +1034,35 @@ export type penjualan_ke_indukUncheckedUpdateManyWithoutTransaksiInput = {
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
+
+/**
+ * Count Type Penjualan_ke_indukCountOutputType
+ */
+
+export type Penjualan_ke_indukCountOutputType = {
+  details: number
+}
+
+export type Penjualan_ke_indukCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  details?: boolean | Penjualan_ke_indukCountOutputTypeCountDetailsArgs
+}
+
+/**
+ * Penjualan_ke_indukCountOutputType without action
+ */
+export type Penjualan_ke_indukCountOutputTypeDefaultArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the Penjualan_ke_indukCountOutputType
+   */
+  select?: Prisma.Penjualan_ke_indukCountOutputTypeSelect<ExtArgs> | null
+}
+
+/**
+ * Penjualan_ke_indukCountOutputType without action
+ */
+export type Penjualan_ke_indukCountOutputTypeCountDetailsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.detail_penjualan_indukWhereInput
+}
 
 
 export type penjualan_ke_indukSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
@@ -944,6 +1079,8 @@ export type penjualan_ke_indukSelect<ExtArgs extends runtime.Types.Extensions.In
   bank_sampah?: boolean | Prisma.bank_sampahDefaultArgs<ExtArgs>
   petugas?: boolean | Prisma.petugasDefaultArgs<ExtArgs>
   transaksi?: boolean | Prisma.penjualan_ke_induk$transaksiArgs<ExtArgs>
+  details?: boolean | Prisma.penjualan_ke_induk$detailsArgs<ExtArgs>
+  _count?: boolean | Prisma.Penjualan_ke_indukCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["penjualan_ke_induk"]>
 
 
@@ -966,6 +1103,8 @@ export type penjualan_ke_indukInclude<ExtArgs extends runtime.Types.Extensions.I
   bank_sampah?: boolean | Prisma.bank_sampahDefaultArgs<ExtArgs>
   petugas?: boolean | Prisma.petugasDefaultArgs<ExtArgs>
   transaksi?: boolean | Prisma.penjualan_ke_induk$transaksiArgs<ExtArgs>
+  details?: boolean | Prisma.penjualan_ke_induk$detailsArgs<ExtArgs>
+  _count?: boolean | Prisma.Penjualan_ke_indukCountOutputTypeDefaultArgs<ExtArgs>
 }
 
 export type $penjualan_ke_indukPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -974,6 +1113,7 @@ export type $penjualan_ke_indukPayload<ExtArgs extends runtime.Types.Extensions.
     bank_sampah: Prisma.$bank_sampahPayload<ExtArgs>
     petugas: Prisma.$petugasPayload<ExtArgs>
     transaksi: Prisma.$transaksiPayload<ExtArgs> | null
+    details: Prisma.$detail_penjualan_indukPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -1329,6 +1469,7 @@ export interface Prisma__penjualan_ke_indukClient<T, Null = never, ExtArgs exten
   bank_sampah<T extends Prisma.bank_sampahDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.bank_sampahDefaultArgs<ExtArgs>>): Prisma.Prisma__bank_sampahClient<runtime.Types.Result.GetResult<Prisma.$bank_sampahPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   petugas<T extends Prisma.petugasDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.petugasDefaultArgs<ExtArgs>>): Prisma.Prisma__petugasClient<runtime.Types.Result.GetResult<Prisma.$petugasPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   transaksi<T extends Prisma.penjualan_ke_induk$transaksiArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.penjualan_ke_induk$transaksiArgs<ExtArgs>>): Prisma.Prisma__transaksiClient<runtime.Types.Result.GetResult<Prisma.$transaksiPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+  details<T extends Prisma.penjualan_ke_induk$detailsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.penjualan_ke_induk$detailsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$detail_penjualan_indukPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -1732,6 +1873,30 @@ export type penjualan_ke_induk$transaksiArgs<ExtArgs extends runtime.Types.Exten
    */
   include?: Prisma.transaksiInclude<ExtArgs> | null
   where?: Prisma.transaksiWhereInput
+}
+
+/**
+ * penjualan_ke_induk.details
+ */
+export type penjualan_ke_induk$detailsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the detail_penjualan_induk
+   */
+  select?: Prisma.detail_penjualan_indukSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the detail_penjualan_induk
+   */
+  omit?: Prisma.detail_penjualan_indukOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.detail_penjualan_indukInclude<ExtArgs> | null
+  where?: Prisma.detail_penjualan_indukWhereInput
+  orderBy?: Prisma.detail_penjualan_indukOrderByWithRelationInput | Prisma.detail_penjualan_indukOrderByWithRelationInput[]
+  cursor?: Prisma.detail_penjualan_indukWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.Detail_penjualan_indukScalarFieldEnum | Prisma.Detail_penjualan_indukScalarFieldEnum[]
 }
 
 /**

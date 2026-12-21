@@ -1,7 +1,12 @@
 import { Context, Hono } from "hono";
 import { AuthGuard } from "../auth/auth.middleware";
 import { HttpStatus } from "../lib/http-status";
-import { PaginationSchema } from "../lib/pagination";
+import {
+  BankSampahPaginationSchema,
+  JenisSampahPaginationSchema,
+  PengepulPaginationSchema,
+  WargaPaginationSchema,
+} from "../lib/pagination";
 import {
   ParamIdSchema,
   type CreateBankSampahRequest,
@@ -27,9 +32,21 @@ MasterController.post("/jenis-sampah", async (c: Context) => {
   return c.json({ data }, HttpStatus.CREATED);
 });
 
-MasterController.get("/jenis-sampah", async (c: Context) => {
-  const query = PaginationSchema.parse(c.req.query());
-  const data = await MasterService.listJenisSampah(query);
+MasterController.get("/jenis-sampah/bsi", async (c: Context) => {
+  const query = JenisSampahPaginationSchema.parse(c.req.query());
+  const data = await MasterService.listJenisSampahBSI(query);
+  return c.json({ ...data }, HttpStatus.OK);
+});
+
+MasterController.get("/jenis-sampah/bsu", async (c: Context) => {
+  const query = JenisSampahPaginationSchema.parse(c.req.query());
+  const data = await MasterService.listJenisSampahBSU(query);
+  return c.json({ ...data }, HttpStatus.OK);
+});
+
+MasterController.get("/jenis-sampah/pengepul", async (c: Context) => {
+  const query = JenisSampahPaginationSchema.parse(c.req.query());
+  const data = await MasterService.listJenisSampahPengepul(query);
   return c.json({ ...data }, HttpStatus.OK);
 });
 
@@ -59,7 +76,7 @@ MasterController.post("/bank-sampah", async (c: Context) => {
 });
 
 MasterController.get("/bank-sampah", async (c: Context) => {
-  const query = PaginationSchema.parse(c.req.query());
+  const query = BankSampahPaginationSchema.parse(c.req.query());
   const data = await MasterService.listBankSampah(query);
   return c.json({ ...data }, HttpStatus.OK);
 });
@@ -90,7 +107,7 @@ MasterController.post("/pengepul", async (c: Context) => {
 });
 
 MasterController.get("/pengepul", async (c: Context) => {
-  const query = PaginationSchema.parse(c.req.query());
+  const query = PengepulPaginationSchema.parse(c.req.query());
   const data = await MasterService.listPengepul(query);
   return c.json({ ...data }, HttpStatus.OK);
 });
@@ -115,7 +132,7 @@ MasterController.post("/warga", async (c: Context) => {
 });
 
 MasterController.get("/warga", async (c: Context) => {
-  const query = PaginationSchema.parse(c.req.query());
+  const query = WargaPaginationSchema.parse(c.req.query());
   const data = await MasterService.listWarga(query);
   return c.json({ ...data }, HttpStatus.OK);
 });

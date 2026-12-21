@@ -247,6 +247,7 @@ export type penjualan_ke_pengepulWhereInput = {
   pengepul?: Prisma.XOR<Prisma.PengepulScalarRelationFilter, Prisma.pengepulWhereInput>
   petugas?: Prisma.XOR<Prisma.PetugasScalarRelationFilter, Prisma.petugasWhereInput>
   transaksi?: Prisma.XOR<Prisma.TransaksiNullableScalarRelationFilter, Prisma.transaksiWhereInput> | null
+  details?: Prisma.Detail_penjualan_pengepulListRelationFilter
 }
 
 export type penjualan_ke_pengepulOrderByWithRelationInput = {
@@ -261,6 +262,7 @@ export type penjualan_ke_pengepulOrderByWithRelationInput = {
   pengepul?: Prisma.pengepulOrderByWithRelationInput
   petugas?: Prisma.petugasOrderByWithRelationInput
   transaksi?: Prisma.transaksiOrderByWithRelationInput
+  details?: Prisma.detail_penjualan_pengepulOrderByRelationAggregateInput
   _relevance?: Prisma.penjualan_ke_pengepulOrderByRelevanceInput
 }
 
@@ -279,6 +281,7 @@ export type penjualan_ke_pengepulWhereUniqueInput = Prisma.AtLeast<{
   pengepul?: Prisma.XOR<Prisma.PengepulScalarRelationFilter, Prisma.pengepulWhereInput>
   petugas?: Prisma.XOR<Prisma.PetugasScalarRelationFilter, Prisma.petugasWhereInput>
   transaksi?: Prisma.XOR<Prisma.TransaksiNullableScalarRelationFilter, Prisma.transaksiWhereInput> | null
+  details?: Prisma.Detail_penjualan_pengepulListRelationFilter
 }, "id">
 
 export type penjualan_ke_pengepulOrderByWithAggregationInput = {
@@ -320,6 +323,7 @@ export type penjualan_ke_pengepulCreateInput = {
   pengepul: Prisma.pengepulCreateNestedOneWithoutPenjualan_ke_pengepulInput
   petugas: Prisma.petugasCreateNestedOneWithoutPenjualan_ke_pengepulInput
   transaksi?: Prisma.transaksiCreateNestedOneWithoutPenjualanKePengepulsInput
+  details?: Prisma.detail_penjualan_pengepulCreateNestedManyWithoutPenjualan_ke_pengepulInput
 }
 
 export type penjualan_ke_pengepulUncheckedCreateInput = {
@@ -331,6 +335,7 @@ export type penjualan_ke_pengepulUncheckedCreateInput = {
   total_pendapatan?: runtime.Decimal | runtime.DecimalJsLike | number | string
   created_at?: Date | string
   transaksiId?: string | null
+  details?: Prisma.detail_penjualan_pengepulUncheckedCreateNestedManyWithoutPenjualan_ke_pengepulInput
 }
 
 export type penjualan_ke_pengepulUpdateInput = {
@@ -342,6 +347,7 @@ export type penjualan_ke_pengepulUpdateInput = {
   pengepul?: Prisma.pengepulUpdateOneRequiredWithoutPenjualan_ke_pengepulNestedInput
   petugas?: Prisma.petugasUpdateOneRequiredWithoutPenjualan_ke_pengepulNestedInput
   transaksi?: Prisma.transaksiUpdateOneWithoutPenjualanKePengepulsNestedInput
+  details?: Prisma.detail_penjualan_pengepulUpdateManyWithoutPenjualan_ke_pengepulNestedInput
 }
 
 export type penjualan_ke_pengepulUncheckedUpdateInput = {
@@ -353,6 +359,7 @@ export type penjualan_ke_pengepulUncheckedUpdateInput = {
   total_pendapatan?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   transaksiId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  details?: Prisma.detail_penjualan_pengepulUncheckedUpdateManyWithoutPenjualan_ke_pengepulNestedInput
 }
 
 export type penjualan_ke_pengepulCreateManyInput = {
@@ -442,6 +449,11 @@ export type penjualan_ke_pengepulMinOrderByAggregateInput = {
 export type penjualan_ke_pengepulSumOrderByAggregateInput = {
   total_berat?: Prisma.SortOrder
   total_pendapatan?: Prisma.SortOrder
+}
+
+export type Penjualan_ke_pengepulScalarRelationFilter = {
+  is?: Prisma.penjualan_ke_pengepulWhereInput
+  isNot?: Prisma.penjualan_ke_pengepulWhereInput
 }
 
 export type penjualan_ke_pengepulCreateNestedManyWithoutPetugasInput = {
@@ -570,6 +582,20 @@ export type penjualan_ke_pengepulUncheckedUpdateManyWithoutTransaksiNestedInput 
   deleteMany?: Prisma.penjualan_ke_pengepulScalarWhereInput | Prisma.penjualan_ke_pengepulScalarWhereInput[]
 }
 
+export type penjualan_ke_pengepulCreateNestedOneWithoutDetailsInput = {
+  create?: Prisma.XOR<Prisma.penjualan_ke_pengepulCreateWithoutDetailsInput, Prisma.penjualan_ke_pengepulUncheckedCreateWithoutDetailsInput>
+  connectOrCreate?: Prisma.penjualan_ke_pengepulCreateOrConnectWithoutDetailsInput
+  connect?: Prisma.penjualan_ke_pengepulWhereUniqueInput
+}
+
+export type penjualan_ke_pengepulUpdateOneRequiredWithoutDetailsNestedInput = {
+  create?: Prisma.XOR<Prisma.penjualan_ke_pengepulCreateWithoutDetailsInput, Prisma.penjualan_ke_pengepulUncheckedCreateWithoutDetailsInput>
+  connectOrCreate?: Prisma.penjualan_ke_pengepulCreateOrConnectWithoutDetailsInput
+  upsert?: Prisma.penjualan_ke_pengepulUpsertWithoutDetailsInput
+  connect?: Prisma.penjualan_ke_pengepulWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.penjualan_ke_pengepulUpdateToOneWithWhereWithoutDetailsInput, Prisma.penjualan_ke_pengepulUpdateWithoutDetailsInput>, Prisma.penjualan_ke_pengepulUncheckedUpdateWithoutDetailsInput>
+}
+
 export type penjualan_ke_pengepulCreateWithoutPetugasInput = {
   id?: string
   tanggal_jual?: Date | string
@@ -578,6 +604,7 @@ export type penjualan_ke_pengepulCreateWithoutPetugasInput = {
   created_at?: Date | string
   pengepul: Prisma.pengepulCreateNestedOneWithoutPenjualan_ke_pengepulInput
   transaksi?: Prisma.transaksiCreateNestedOneWithoutPenjualanKePengepulsInput
+  details?: Prisma.detail_penjualan_pengepulCreateNestedManyWithoutPenjualan_ke_pengepulInput
 }
 
 export type penjualan_ke_pengepulUncheckedCreateWithoutPetugasInput = {
@@ -588,6 +615,7 @@ export type penjualan_ke_pengepulUncheckedCreateWithoutPetugasInput = {
   total_pendapatan?: runtime.Decimal | runtime.DecimalJsLike | number | string
   created_at?: Date | string
   transaksiId?: string | null
+  details?: Prisma.detail_penjualan_pengepulUncheckedCreateNestedManyWithoutPenjualan_ke_pengepulInput
 }
 
 export type penjualan_ke_pengepulCreateOrConnectWithoutPetugasInput = {
@@ -638,6 +666,7 @@ export type penjualan_ke_pengepulCreateWithoutPengepulInput = {
   created_at?: Date | string
   petugas: Prisma.petugasCreateNestedOneWithoutPenjualan_ke_pengepulInput
   transaksi?: Prisma.transaksiCreateNestedOneWithoutPenjualanKePengepulsInput
+  details?: Prisma.detail_penjualan_pengepulCreateNestedManyWithoutPenjualan_ke_pengepulInput
 }
 
 export type penjualan_ke_pengepulUncheckedCreateWithoutPengepulInput = {
@@ -648,6 +677,7 @@ export type penjualan_ke_pengepulUncheckedCreateWithoutPengepulInput = {
   total_pendapatan?: runtime.Decimal | runtime.DecimalJsLike | number | string
   created_at?: Date | string
   transaksiId?: string | null
+  details?: Prisma.detail_penjualan_pengepulUncheckedCreateNestedManyWithoutPenjualan_ke_pengepulInput
 }
 
 export type penjualan_ke_pengepulCreateOrConnectWithoutPengepulInput = {
@@ -684,6 +714,7 @@ export type penjualan_ke_pengepulCreateWithoutTransaksiInput = {
   created_at?: Date | string
   pengepul: Prisma.pengepulCreateNestedOneWithoutPenjualan_ke_pengepulInput
   petugas: Prisma.petugasCreateNestedOneWithoutPenjualan_ke_pengepulInput
+  details?: Prisma.detail_penjualan_pengepulCreateNestedManyWithoutPenjualan_ke_pengepulInput
 }
 
 export type penjualan_ke_pengepulUncheckedCreateWithoutTransaksiInput = {
@@ -694,6 +725,7 @@ export type penjualan_ke_pengepulUncheckedCreateWithoutTransaksiInput = {
   total_berat?: runtime.Decimal | runtime.DecimalJsLike | number | string
   total_pendapatan?: runtime.Decimal | runtime.DecimalJsLike | number | string
   created_at?: Date | string
+  details?: Prisma.detail_penjualan_pengepulUncheckedCreateNestedManyWithoutPenjualan_ke_pengepulInput
 }
 
 export type penjualan_ke_pengepulCreateOrConnectWithoutTransaksiInput = {
@@ -722,6 +754,66 @@ export type penjualan_ke_pengepulUpdateManyWithWhereWithoutTransaksiInput = {
   data: Prisma.XOR<Prisma.penjualan_ke_pengepulUpdateManyMutationInput, Prisma.penjualan_ke_pengepulUncheckedUpdateManyWithoutTransaksiInput>
 }
 
+export type penjualan_ke_pengepulCreateWithoutDetailsInput = {
+  id?: string
+  tanggal_jual?: Date | string
+  total_berat?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  total_pendapatan?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  created_at?: Date | string
+  pengepul: Prisma.pengepulCreateNestedOneWithoutPenjualan_ke_pengepulInput
+  petugas: Prisma.petugasCreateNestedOneWithoutPenjualan_ke_pengepulInput
+  transaksi?: Prisma.transaksiCreateNestedOneWithoutPenjualanKePengepulsInput
+}
+
+export type penjualan_ke_pengepulUncheckedCreateWithoutDetailsInput = {
+  id?: string
+  id_pengepul: string
+  id_petugas: string
+  tanggal_jual?: Date | string
+  total_berat?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  total_pendapatan?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  created_at?: Date | string
+  transaksiId?: string | null
+}
+
+export type penjualan_ke_pengepulCreateOrConnectWithoutDetailsInput = {
+  where: Prisma.penjualan_ke_pengepulWhereUniqueInput
+  create: Prisma.XOR<Prisma.penjualan_ke_pengepulCreateWithoutDetailsInput, Prisma.penjualan_ke_pengepulUncheckedCreateWithoutDetailsInput>
+}
+
+export type penjualan_ke_pengepulUpsertWithoutDetailsInput = {
+  update: Prisma.XOR<Prisma.penjualan_ke_pengepulUpdateWithoutDetailsInput, Prisma.penjualan_ke_pengepulUncheckedUpdateWithoutDetailsInput>
+  create: Prisma.XOR<Prisma.penjualan_ke_pengepulCreateWithoutDetailsInput, Prisma.penjualan_ke_pengepulUncheckedCreateWithoutDetailsInput>
+  where?: Prisma.penjualan_ke_pengepulWhereInput
+}
+
+export type penjualan_ke_pengepulUpdateToOneWithWhereWithoutDetailsInput = {
+  where?: Prisma.penjualan_ke_pengepulWhereInput
+  data: Prisma.XOR<Prisma.penjualan_ke_pengepulUpdateWithoutDetailsInput, Prisma.penjualan_ke_pengepulUncheckedUpdateWithoutDetailsInput>
+}
+
+export type penjualan_ke_pengepulUpdateWithoutDetailsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  tanggal_jual?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  total_berat?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  total_pendapatan?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  pengepul?: Prisma.pengepulUpdateOneRequiredWithoutPenjualan_ke_pengepulNestedInput
+  petugas?: Prisma.petugasUpdateOneRequiredWithoutPenjualan_ke_pengepulNestedInput
+  transaksi?: Prisma.transaksiUpdateOneWithoutPenjualanKePengepulsNestedInput
+}
+
+export type penjualan_ke_pengepulUncheckedUpdateWithoutDetailsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  id_pengepul?: Prisma.StringFieldUpdateOperationsInput | string
+  id_petugas?: Prisma.StringFieldUpdateOperationsInput | string
+  tanggal_jual?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  total_berat?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  total_pendapatan?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  transaksiId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+}
+
 export type penjualan_ke_pengepulCreateManyPetugasInput = {
   id?: string
   id_pengepul: string
@@ -740,6 +832,7 @@ export type penjualan_ke_pengepulUpdateWithoutPetugasInput = {
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   pengepul?: Prisma.pengepulUpdateOneRequiredWithoutPenjualan_ke_pengepulNestedInput
   transaksi?: Prisma.transaksiUpdateOneWithoutPenjualanKePengepulsNestedInput
+  details?: Prisma.detail_penjualan_pengepulUpdateManyWithoutPenjualan_ke_pengepulNestedInput
 }
 
 export type penjualan_ke_pengepulUncheckedUpdateWithoutPetugasInput = {
@@ -750,6 +843,7 @@ export type penjualan_ke_pengepulUncheckedUpdateWithoutPetugasInput = {
   total_pendapatan?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   transaksiId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  details?: Prisma.detail_penjualan_pengepulUncheckedUpdateManyWithoutPenjualan_ke_pengepulNestedInput
 }
 
 export type penjualan_ke_pengepulUncheckedUpdateManyWithoutPetugasInput = {
@@ -780,6 +874,7 @@ export type penjualan_ke_pengepulUpdateWithoutPengepulInput = {
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   petugas?: Prisma.petugasUpdateOneRequiredWithoutPenjualan_ke_pengepulNestedInput
   transaksi?: Prisma.transaksiUpdateOneWithoutPenjualanKePengepulsNestedInput
+  details?: Prisma.detail_penjualan_pengepulUpdateManyWithoutPenjualan_ke_pengepulNestedInput
 }
 
 export type penjualan_ke_pengepulUncheckedUpdateWithoutPengepulInput = {
@@ -790,6 +885,7 @@ export type penjualan_ke_pengepulUncheckedUpdateWithoutPengepulInput = {
   total_pendapatan?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   transaksiId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  details?: Prisma.detail_penjualan_pengepulUncheckedUpdateManyWithoutPenjualan_ke_pengepulNestedInput
 }
 
 export type penjualan_ke_pengepulUncheckedUpdateManyWithoutPengepulInput = {
@@ -820,6 +916,7 @@ export type penjualan_ke_pengepulUpdateWithoutTransaksiInput = {
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   pengepul?: Prisma.pengepulUpdateOneRequiredWithoutPenjualan_ke_pengepulNestedInput
   petugas?: Prisma.petugasUpdateOneRequiredWithoutPenjualan_ke_pengepulNestedInput
+  details?: Prisma.detail_penjualan_pengepulUpdateManyWithoutPenjualan_ke_pengepulNestedInput
 }
 
 export type penjualan_ke_pengepulUncheckedUpdateWithoutTransaksiInput = {
@@ -830,6 +927,7 @@ export type penjualan_ke_pengepulUncheckedUpdateWithoutTransaksiInput = {
   total_berat?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   total_pendapatan?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  details?: Prisma.detail_penjualan_pengepulUncheckedUpdateManyWithoutPenjualan_ke_pengepulNestedInput
 }
 
 export type penjualan_ke_pengepulUncheckedUpdateManyWithoutTransaksiInput = {
@@ -842,6 +940,35 @@ export type penjualan_ke_pengepulUncheckedUpdateManyWithoutTransaksiInput = {
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
+
+/**
+ * Count Type Penjualan_ke_pengepulCountOutputType
+ */
+
+export type Penjualan_ke_pengepulCountOutputType = {
+  details: number
+}
+
+export type Penjualan_ke_pengepulCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  details?: boolean | Penjualan_ke_pengepulCountOutputTypeCountDetailsArgs
+}
+
+/**
+ * Penjualan_ke_pengepulCountOutputType without action
+ */
+export type Penjualan_ke_pengepulCountOutputTypeDefaultArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the Penjualan_ke_pengepulCountOutputType
+   */
+  select?: Prisma.Penjualan_ke_pengepulCountOutputTypeSelect<ExtArgs> | null
+}
+
+/**
+ * Penjualan_ke_pengepulCountOutputType without action
+ */
+export type Penjualan_ke_pengepulCountOutputTypeCountDetailsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.detail_penjualan_pengepulWhereInput
+}
 
 
 export type penjualan_ke_pengepulSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
@@ -856,6 +983,8 @@ export type penjualan_ke_pengepulSelect<ExtArgs extends runtime.Types.Extensions
   pengepul?: boolean | Prisma.pengepulDefaultArgs<ExtArgs>
   petugas?: boolean | Prisma.petugasDefaultArgs<ExtArgs>
   transaksi?: boolean | Prisma.penjualan_ke_pengepul$transaksiArgs<ExtArgs>
+  details?: boolean | Prisma.penjualan_ke_pengepul$detailsArgs<ExtArgs>
+  _count?: boolean | Prisma.Penjualan_ke_pengepulCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["penjualan_ke_pengepul"]>
 
 
@@ -876,6 +1005,8 @@ export type penjualan_ke_pengepulInclude<ExtArgs extends runtime.Types.Extension
   pengepul?: boolean | Prisma.pengepulDefaultArgs<ExtArgs>
   petugas?: boolean | Prisma.petugasDefaultArgs<ExtArgs>
   transaksi?: boolean | Prisma.penjualan_ke_pengepul$transaksiArgs<ExtArgs>
+  details?: boolean | Prisma.penjualan_ke_pengepul$detailsArgs<ExtArgs>
+  _count?: boolean | Prisma.Penjualan_ke_pengepulCountOutputTypeDefaultArgs<ExtArgs>
 }
 
 export type $penjualan_ke_pengepulPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -884,6 +1015,7 @@ export type $penjualan_ke_pengepulPayload<ExtArgs extends runtime.Types.Extensio
     pengepul: Prisma.$pengepulPayload<ExtArgs>
     petugas: Prisma.$petugasPayload<ExtArgs>
     transaksi: Prisma.$transaksiPayload<ExtArgs> | null
+    details: Prisma.$detail_penjualan_pengepulPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -1237,6 +1369,7 @@ export interface Prisma__penjualan_ke_pengepulClient<T, Null = never, ExtArgs ex
   pengepul<T extends Prisma.pengepulDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.pengepulDefaultArgs<ExtArgs>>): Prisma.Prisma__pengepulClient<runtime.Types.Result.GetResult<Prisma.$pengepulPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   petugas<T extends Prisma.petugasDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.petugasDefaultArgs<ExtArgs>>): Prisma.Prisma__petugasClient<runtime.Types.Result.GetResult<Prisma.$petugasPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   transaksi<T extends Prisma.penjualan_ke_pengepul$transaksiArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.penjualan_ke_pengepul$transaksiArgs<ExtArgs>>): Prisma.Prisma__transaksiClient<runtime.Types.Result.GetResult<Prisma.$transaksiPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+  details<T extends Prisma.penjualan_ke_pengepul$detailsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.penjualan_ke_pengepul$detailsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$detail_penjualan_pengepulPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -1638,6 +1771,30 @@ export type penjualan_ke_pengepul$transaksiArgs<ExtArgs extends runtime.Types.Ex
    */
   include?: Prisma.transaksiInclude<ExtArgs> | null
   where?: Prisma.transaksiWhereInput
+}
+
+/**
+ * penjualan_ke_pengepul.details
+ */
+export type penjualan_ke_pengepul$detailsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the detail_penjualan_pengepul
+   */
+  select?: Prisma.detail_penjualan_pengepulSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the detail_penjualan_pengepul
+   */
+  omit?: Prisma.detail_penjualan_pengepulOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.detail_penjualan_pengepulInclude<ExtArgs> | null
+  where?: Prisma.detail_penjualan_pengepulWhereInput
+  orderBy?: Prisma.detail_penjualan_pengepulOrderByWithRelationInput | Prisma.detail_penjualan_pengepulOrderByWithRelationInput[]
+  cursor?: Prisma.detail_penjualan_pengepulWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.Detail_penjualan_pengepulScalarFieldEnum | Prisma.Detail_penjualan_pengepulScalarFieldEnum[]
 }
 
 /**

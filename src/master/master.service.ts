@@ -7,7 +7,13 @@ import type {
 } from "../../prisma/generated/models";
 import { prisma } from "../db";
 import { HttpStatus } from "../lib/http-status";
-import { pageMeta, type PaginationQuery } from "../lib/pagination";
+import {
+  pageMeta,
+  type BankSampahPaginationQuery,
+  type JenisSampahPaginationQuery,
+  type PengepulPaginationQuery,
+  type WargaPaginationQuery,
+} from "../lib/pagination";
 import {
   CreateBankSampahSchema,
   CreateJenisSampahSchema,
@@ -31,6 +37,14 @@ import {
   type UpdatePengepulRequest,
   type UpdateWargaRequest,
 } from "./master.model";
+import {
+  QueryListBankSampah,
+  QuerylistJenisSampahBSI,
+  QueryListJenisSampahBSU,
+  QueryListJenisSampahPengepul,
+  QueryListPengepul,
+  QueryListWarga,
+} from "./master.query";
 
 export const MasterService = {
   async createSampah(request: CreateJenisSampahRequest) {
@@ -40,25 +54,63 @@ export const MasterService = {
         nama_sampah: parsed.nama_sampah,
         deskripsi: parsed.deskripsi ?? null,
         satuan: parsed.satuan,
-        harga_nasabah: parsed.harga_nasabah,
-        harga_bsu: parsed.harga_bsu,
-        harga_pengepul: parsed.harga_pengepul,
+        harga_bsi: parsed.harga_bsi,
       },
     });
     return jenis_sampah;
   },
-  async listJenisSampah(query: PaginationQuery) {
+  async listJenisSampahBSI(query: JenisSampahPaginationQuery) {
     const offset = (query.page - 1) * query.limit;
-    const data = await prisma.jenis_sampah.findMany({
-      take: query.limit,
-      skip: offset,
-    });
-    const total = await prisma.jenis_sampah.count();
+    const list = await QuerylistJenisSampahBSI(
+      query.limit,
+      offset,
+      query.search,
+    );
+
     return {
-      data: data,
-      meta: pageMeta(total, query),
+      data: list.data,
+      meta: pageMeta(list.total, query),
     };
   },
+  async listJenisSampahBSU(query: JenisSampahPaginationQuery) {
+    const offset = (query.page - 1) * query.limit;
+    if (!query.id_bank_sampah) {
+      throw new HTTPException(HttpStatus.BAD_REQUEST, {
+        message: "query id_bank_sampah wajib diisi",
+      });
+    }
+    const list = await QueryListJenisSampahBSU(
+      query.limit,
+      offset,
+      query.id_bank_sampah,
+      query.search,
+    );
+
+    return {
+      data: list.data,
+      meta: pageMeta(list.total, query),
+    };
+  },
+  async listJenisSampahPengepul(query: JenisSampahPaginationQuery) {
+    const offset = (query.page - 1) * query.limit;
+    if (!query.id_pengepul) {
+      throw new HTTPException(HttpStatus.BAD_REQUEST, {
+        message: "query id_bank_sampah wajib diisi",
+      });
+    }
+    const list = await QueryListJenisSampahPengepul(
+      query.limit,
+      offset,
+      query.id_pengepul,
+      query.search,
+    );
+
+    return {
+      data: list.data,
+      meta: pageMeta(list.total, query),
+    };
+  },
+
   async getJenisSampah(param: ParamIdRequest) {
     const data = await prisma.jenis_sampah.findUnique({
       where: {
@@ -84,12 +136,7 @@ export const MasterService = {
 
     if (parsed.satuan !== undefined) payload.satuan = parsed.satuan;
 
-    if (parsed.harga_nasabah !== undefined)
-      payload.harga_nasabah = parsed.harga_nasabah;
-    if (parsed.harga_bsu !== undefined) payload.harga_bsu = parsed.harga_bsu;
-
-    if (parsed.harga_pengepul !== undefined)
-      payload.harga_pengepul = parsed.harga_pengepul;
+    if (parsed.harga_bsi !== undefined) payload.harga_bsi = parsed.harga_bsi;
 
     const data = await prisma.jenis_sampah.update({
       where: {
@@ -135,16 +182,17 @@ export const MasterService = {
     });
     return data;
   },
-  async listBankSampah(query: PaginationQuery) {
+  async listBankSampah(query: BankSampahPaginationQuery) {
     const offset = (query.page - 1) * query.limit;
-    const data = await prisma.bank_sampah.findMany({
-      skip: offset,
-      take: query.limit,
-    });
-    const total = await prisma.bank_sampah.count();
+    const list = await QueryListBankSampah(
+      query.limit,
+      offset,
+      query.search,
+      query.tipe,
+    );
     return {
-      data: data,
-      meta: pageMeta(total, query),
+      data: list.data,
+      meta: pageMeta(list.total, query),
     };
   },
   async getBankSampah(id: string) {
@@ -208,16 +256,12 @@ export const MasterService = {
     });
     return data;
   },
-  async listPengepul(query: PaginationQuery) {
+  async listPengepul(query: PengepulPaginationQuery) {
     const offset = (query.page - 1) * query.limit;
-    const data = await prisma.pengepul.findMany({
-      skip: offset,
-      take: query.limit,
-    });
-    const total = await prisma.pengepul.count();
+    const list = await QueryListPengepul(query.limit, offset, query.search);
     return {
-      data: data,
-      meta: pageMeta(total, query),
+      data: list.data,
+      meta: pageMeta(list.total, query),
     };
   },
   async updatePengepul(id: string, request: UpdatePengepulRequest) {
@@ -280,26 +324,17 @@ export const MasterService = {
     });
     return data;
   },
-  async listWarga(query: PaginationQuery) {
+  async listWarga(query: WargaPaginationQuery) {
     const offset = (query.page - 1) * query.limit;
-    const data = await prisma.warga.findMany({
-      skip: offset,
-      take: query.limit,
-      include: {
-        bank_sampah: {
-          select: {
-            nama: true,
-            alamat: true,
-            kontak: true,
-            tipe: true,
-          },
-        },
-      },
-    });
-    const total = await prisma.warga.count();
+    const list = await QueryListWarga(
+      query.limit,
+      offset,
+      query.search,
+      query.id_bank_sampah,
+    );
     return {
-      data: data,
-      meta: pageMeta(total, query),
+      data: list.data,
+      meta: pageMeta(list.total, query),
     };
   },
   async updateWarga(id: string, request: UpdateWargaRequest) {

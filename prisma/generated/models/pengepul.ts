@@ -191,6 +191,7 @@ export type pengepulWhereInput = {
   status?: Prisma.Enumpengepul_statusFilter<"pengepul"> | $Enums.pengepul_status
   created_at?: Prisma.DateTimeFilter<"pengepul"> | Date | string
   penjualan_ke_pengepul?: Prisma.Penjualan_ke_pengepulListRelationFilter
+  harga_sampah_pengepul?: Prisma.Harga_sampah_pengepulListRelationFilter
 }
 
 export type pengepulOrderByWithRelationInput = {
@@ -201,6 +202,7 @@ export type pengepulOrderByWithRelationInput = {
   status?: Prisma.SortOrder
   created_at?: Prisma.SortOrder
   penjualan_ke_pengepul?: Prisma.penjualan_ke_pengepulOrderByRelationAggregateInput
+  harga_sampah_pengepul?: Prisma.harga_sampah_pengepulOrderByRelationAggregateInput
   _relevance?: Prisma.pengepulOrderByRelevanceInput
 }
 
@@ -215,6 +217,7 @@ export type pengepulWhereUniqueInput = Prisma.AtLeast<{
   status?: Prisma.Enumpengepul_statusFilter<"pengepul"> | $Enums.pengepul_status
   created_at?: Prisma.DateTimeFilter<"pengepul"> | Date | string
   penjualan_ke_pengepul?: Prisma.Penjualan_ke_pengepulListRelationFilter
+  harga_sampah_pengepul?: Prisma.Harga_sampah_pengepulListRelationFilter
 }, "id">
 
 export type pengepulOrderByWithAggregationInput = {
@@ -249,6 +252,7 @@ export type pengepulCreateInput = {
   status?: $Enums.pengepul_status
   created_at?: Date | string
   penjualan_ke_pengepul?: Prisma.penjualan_ke_pengepulCreateNestedManyWithoutPengepulInput
+  harga_sampah_pengepul?: Prisma.harga_sampah_pengepulCreateNestedManyWithoutPengepulInput
 }
 
 export type pengepulUncheckedCreateInput = {
@@ -259,6 +263,7 @@ export type pengepulUncheckedCreateInput = {
   status?: $Enums.pengepul_status
   created_at?: Date | string
   penjualan_ke_pengepul?: Prisma.penjualan_ke_pengepulUncheckedCreateNestedManyWithoutPengepulInput
+  harga_sampah_pengepul?: Prisma.harga_sampah_pengepulUncheckedCreateNestedManyWithoutPengepulInput
 }
 
 export type pengepulUpdateInput = {
@@ -269,6 +274,7 @@ export type pengepulUpdateInput = {
   status?: Prisma.Enumpengepul_statusFieldUpdateOperationsInput | $Enums.pengepul_status
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   penjualan_ke_pengepul?: Prisma.penjualan_ke_pengepulUpdateManyWithoutPengepulNestedInput
+  harga_sampah_pengepul?: Prisma.harga_sampah_pengepulUpdateManyWithoutPengepulNestedInput
 }
 
 export type pengepulUncheckedUpdateInput = {
@@ -279,6 +285,7 @@ export type pengepulUncheckedUpdateInput = {
   status?: Prisma.Enumpengepul_statusFieldUpdateOperationsInput | $Enums.pengepul_status
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   penjualan_ke_pengepul?: Prisma.penjualan_ke_pengepulUncheckedUpdateManyWithoutPengepulNestedInput
+  harga_sampah_pengepul?: Prisma.harga_sampah_pengepulUncheckedUpdateManyWithoutPengepulNestedInput
 }
 
 export type pengepulCreateManyInput = {
@@ -350,6 +357,20 @@ export type Enumpengepul_statusFieldUpdateOperationsInput = {
   set?: $Enums.pengepul_status
 }
 
+export type pengepulCreateNestedOneWithoutHarga_sampah_pengepulInput = {
+  create?: Prisma.XOR<Prisma.pengepulCreateWithoutHarga_sampah_pengepulInput, Prisma.pengepulUncheckedCreateWithoutHarga_sampah_pengepulInput>
+  connectOrCreate?: Prisma.pengepulCreateOrConnectWithoutHarga_sampah_pengepulInput
+  connect?: Prisma.pengepulWhereUniqueInput
+}
+
+export type pengepulUpdateOneRequiredWithoutHarga_sampah_pengepulNestedInput = {
+  create?: Prisma.XOR<Prisma.pengepulCreateWithoutHarga_sampah_pengepulInput, Prisma.pengepulUncheckedCreateWithoutHarga_sampah_pengepulInput>
+  connectOrCreate?: Prisma.pengepulCreateOrConnectWithoutHarga_sampah_pengepulInput
+  upsert?: Prisma.pengepulUpsertWithoutHarga_sampah_pengepulInput
+  connect?: Prisma.pengepulWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.pengepulUpdateToOneWithWhereWithoutHarga_sampah_pengepulInput, Prisma.pengepulUpdateWithoutHarga_sampah_pengepulInput>, Prisma.pengepulUncheckedUpdateWithoutHarga_sampah_pengepulInput>
+}
+
 export type pengepulCreateNestedOneWithoutPenjualan_ke_pengepulInput = {
   create?: Prisma.XOR<Prisma.pengepulCreateWithoutPenjualan_ke_pengepulInput, Prisma.pengepulUncheckedCreateWithoutPenjualan_ke_pengepulInput>
   connectOrCreate?: Prisma.pengepulCreateOrConnectWithoutPenjualan_ke_pengepulInput
@@ -364,6 +385,62 @@ export type pengepulUpdateOneRequiredWithoutPenjualan_ke_pengepulNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.pengepulUpdateToOneWithWhereWithoutPenjualan_ke_pengepulInput, Prisma.pengepulUpdateWithoutPenjualan_ke_pengepulInput>, Prisma.pengepulUncheckedUpdateWithoutPenjualan_ke_pengepulInput>
 }
 
+export type pengepulCreateWithoutHarga_sampah_pengepulInput = {
+  id?: string
+  nama: string
+  kontak?: string | null
+  alamat?: string | null
+  status?: $Enums.pengepul_status
+  created_at?: Date | string
+  penjualan_ke_pengepul?: Prisma.penjualan_ke_pengepulCreateNestedManyWithoutPengepulInput
+}
+
+export type pengepulUncheckedCreateWithoutHarga_sampah_pengepulInput = {
+  id?: string
+  nama: string
+  kontak?: string | null
+  alamat?: string | null
+  status?: $Enums.pengepul_status
+  created_at?: Date | string
+  penjualan_ke_pengepul?: Prisma.penjualan_ke_pengepulUncheckedCreateNestedManyWithoutPengepulInput
+}
+
+export type pengepulCreateOrConnectWithoutHarga_sampah_pengepulInput = {
+  where: Prisma.pengepulWhereUniqueInput
+  create: Prisma.XOR<Prisma.pengepulCreateWithoutHarga_sampah_pengepulInput, Prisma.pengepulUncheckedCreateWithoutHarga_sampah_pengepulInput>
+}
+
+export type pengepulUpsertWithoutHarga_sampah_pengepulInput = {
+  update: Prisma.XOR<Prisma.pengepulUpdateWithoutHarga_sampah_pengepulInput, Prisma.pengepulUncheckedUpdateWithoutHarga_sampah_pengepulInput>
+  create: Prisma.XOR<Prisma.pengepulCreateWithoutHarga_sampah_pengepulInput, Prisma.pengepulUncheckedCreateWithoutHarga_sampah_pengepulInput>
+  where?: Prisma.pengepulWhereInput
+}
+
+export type pengepulUpdateToOneWithWhereWithoutHarga_sampah_pengepulInput = {
+  where?: Prisma.pengepulWhereInput
+  data: Prisma.XOR<Prisma.pengepulUpdateWithoutHarga_sampah_pengepulInput, Prisma.pengepulUncheckedUpdateWithoutHarga_sampah_pengepulInput>
+}
+
+export type pengepulUpdateWithoutHarga_sampah_pengepulInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  nama?: Prisma.StringFieldUpdateOperationsInput | string
+  kontak?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  alamat?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.Enumpengepul_statusFieldUpdateOperationsInput | $Enums.pengepul_status
+  created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  penjualan_ke_pengepul?: Prisma.penjualan_ke_pengepulUpdateManyWithoutPengepulNestedInput
+}
+
+export type pengepulUncheckedUpdateWithoutHarga_sampah_pengepulInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  nama?: Prisma.StringFieldUpdateOperationsInput | string
+  kontak?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  alamat?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.Enumpengepul_statusFieldUpdateOperationsInput | $Enums.pengepul_status
+  created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  penjualan_ke_pengepul?: Prisma.penjualan_ke_pengepulUncheckedUpdateManyWithoutPengepulNestedInput
+}
+
 export type pengepulCreateWithoutPenjualan_ke_pengepulInput = {
   id?: string
   nama: string
@@ -371,6 +448,7 @@ export type pengepulCreateWithoutPenjualan_ke_pengepulInput = {
   alamat?: string | null
   status?: $Enums.pengepul_status
   created_at?: Date | string
+  harga_sampah_pengepul?: Prisma.harga_sampah_pengepulCreateNestedManyWithoutPengepulInput
 }
 
 export type pengepulUncheckedCreateWithoutPenjualan_ke_pengepulInput = {
@@ -380,6 +458,7 @@ export type pengepulUncheckedCreateWithoutPenjualan_ke_pengepulInput = {
   alamat?: string | null
   status?: $Enums.pengepul_status
   created_at?: Date | string
+  harga_sampah_pengepul?: Prisma.harga_sampah_pengepulUncheckedCreateNestedManyWithoutPengepulInput
 }
 
 export type pengepulCreateOrConnectWithoutPenjualan_ke_pengepulInput = {
@@ -405,6 +484,7 @@ export type pengepulUpdateWithoutPenjualan_ke_pengepulInput = {
   alamat?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.Enumpengepul_statusFieldUpdateOperationsInput | $Enums.pengepul_status
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  harga_sampah_pengepul?: Prisma.harga_sampah_pengepulUpdateManyWithoutPengepulNestedInput
 }
 
 export type pengepulUncheckedUpdateWithoutPenjualan_ke_pengepulInput = {
@@ -414,6 +494,7 @@ export type pengepulUncheckedUpdateWithoutPenjualan_ke_pengepulInput = {
   alamat?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.Enumpengepul_statusFieldUpdateOperationsInput | $Enums.pengepul_status
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  harga_sampah_pengepul?: Prisma.harga_sampah_pengepulUncheckedUpdateManyWithoutPengepulNestedInput
 }
 
 
@@ -423,10 +504,12 @@ export type pengepulUncheckedUpdateWithoutPenjualan_ke_pengepulInput = {
 
 export type PengepulCountOutputType = {
   penjualan_ke_pengepul: number
+  harga_sampah_pengepul: number
 }
 
 export type PengepulCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   penjualan_ke_pengepul?: boolean | PengepulCountOutputTypeCountPenjualan_ke_pengepulArgs
+  harga_sampah_pengepul?: boolean | PengepulCountOutputTypeCountHarga_sampah_pengepulArgs
 }
 
 /**
@@ -446,6 +529,13 @@ export type PengepulCountOutputTypeCountPenjualan_ke_pengepulArgs<ExtArgs extend
   where?: Prisma.penjualan_ke_pengepulWhereInput
 }
 
+/**
+ * PengepulCountOutputType without action
+ */
+export type PengepulCountOutputTypeCountHarga_sampah_pengepulArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.harga_sampah_pengepulWhereInput
+}
+
 
 export type pengepulSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
@@ -455,6 +545,7 @@ export type pengepulSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs
   status?: boolean
   created_at?: boolean
   penjualan_ke_pengepul?: boolean | Prisma.pengepul$penjualan_ke_pengepulArgs<ExtArgs>
+  harga_sampah_pengepul?: boolean | Prisma.pengepul$harga_sampah_pengepulArgs<ExtArgs>
   _count?: boolean | Prisma.PengepulCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["pengepul"]>
 
@@ -472,6 +563,7 @@ export type pengepulSelectScalar = {
 export type pengepulOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "nama" | "kontak" | "alamat" | "status" | "created_at", ExtArgs["result"]["pengepul"]>
 export type pengepulInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   penjualan_ke_pengepul?: boolean | Prisma.pengepul$penjualan_ke_pengepulArgs<ExtArgs>
+  harga_sampah_pengepul?: boolean | Prisma.pengepul$harga_sampah_pengepulArgs<ExtArgs>
   _count?: boolean | Prisma.PengepulCountOutputTypeDefaultArgs<ExtArgs>
 }
 
@@ -479,6 +571,7 @@ export type $pengepulPayload<ExtArgs extends runtime.Types.Extensions.InternalAr
   name: "pengepul"
   objects: {
     penjualan_ke_pengepul: Prisma.$penjualan_ke_pengepulPayload<ExtArgs>[]
+    harga_sampah_pengepul: Prisma.$harga_sampah_pengepulPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -828,6 +921,7 @@ readonly fields: pengepulFieldRefs;
 export interface Prisma__pengepulClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
   penjualan_ke_pengepul<T extends Prisma.pengepul$penjualan_ke_pengepulArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.pengepul$penjualan_ke_pengepulArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$penjualan_ke_pengepulPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  harga_sampah_pengepul<T extends Prisma.pengepul$harga_sampah_pengepulArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.pengepul$harga_sampah_pengepulArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$harga_sampah_pengepulPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -1232,6 +1326,30 @@ export type pengepul$penjualan_ke_pengepulArgs<ExtArgs extends runtime.Types.Ext
   take?: number
   skip?: number
   distinct?: Prisma.Penjualan_ke_pengepulScalarFieldEnum | Prisma.Penjualan_ke_pengepulScalarFieldEnum[]
+}
+
+/**
+ * pengepul.harga_sampah_pengepul
+ */
+export type pengepul$harga_sampah_pengepulArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the harga_sampah_pengepul
+   */
+  select?: Prisma.harga_sampah_pengepulSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the harga_sampah_pengepul
+   */
+  omit?: Prisma.harga_sampah_pengepulOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.harga_sampah_pengepulInclude<ExtArgs> | null
+  where?: Prisma.harga_sampah_pengepulWhereInput
+  orderBy?: Prisma.harga_sampah_pengepulOrderByWithRelationInput | Prisma.harga_sampah_pengepulOrderByWithRelationInput[]
+  cursor?: Prisma.harga_sampah_pengepulWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.Harga_sampah_pengepulScalarFieldEnum | Prisma.Harga_sampah_pengepulScalarFieldEnum[]
 }
 
 /**

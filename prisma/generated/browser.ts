@@ -38,6 +38,16 @@ export type pengepul = Prisma.pengepulModel
  */
 export type jenis_sampah = Prisma.jenis_sampahModel
 /**
+ * Model harga_sampah_bsu
+ * 
+ */
+export type harga_sampah_bsu = Prisma.harga_sampah_bsuModel
+/**
+ * Model harga_sampah_pengepul
+ * 
+ */
+export type harga_sampah_pengepul = Prisma.harga_sampah_pengepulModel
+/**
  * Model warga
  * 
  */
@@ -63,7 +73,17 @@ export type detail_timbangan = Prisma.detail_timbanganModel
  */
 export type penjualan_ke_induk = Prisma.penjualan_ke_indukModel
 /**
+ * Model detail_penjualan_induk
+ * 
+ */
+export type detail_penjualan_induk = Prisma.detail_penjualan_indukModel
+/**
  * Model penjualan_ke_pengepul
  * 
  */
 export type penjualan_ke_pengepul = Prisma.penjualan_ke_pengepulModel
+/**
+ * Model detail_penjualan_pengepul
+ * 
+ */
+export type detail_penjualan_pengepul = Prisma.detail_penjualan_pengepulModel
