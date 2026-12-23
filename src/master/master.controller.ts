@@ -10,6 +10,8 @@ import {
 import {
   ParamIdSchema,
   type CreateBankSampahRequest,
+  type CreateJenisSampahBSURequest,
+  type CreateJenisSampahPengepulRequest,
   type CreateJenisSampahRequest,
   type CreatePengepulRequest,
   type CreateWargaRequest,
@@ -29,6 +31,18 @@ MasterController.use(AuthGuard);
 MasterController.post("/jenis-sampah", async (c: Context) => {
   const body: CreateJenisSampahRequest = await c.req.json();
   const data = await MasterService.createSampah(body);
+  return c.json({ data }, HttpStatus.CREATED);
+});
+
+MasterController.post("/jenis-sampah/bsu", async (c: Context) => {
+  const body: CreateJenisSampahBSURequest = await c.req.json();
+  const data = await MasterService.createSampahBSU(body);
+  return c.json({ data }, HttpStatus.CREATED);
+});
+
+MasterController.post("/jenis-sampah/pengepul", async (c: Context) => {
+  const body: CreateJenisSampahPengepulRequest = await c.req.json();
+  const data = await MasterService.createSampahPengepul(body);
   return c.json({ data }, HttpStatus.CREATED);
 });
 

@@ -13,6 +13,18 @@ export const CreateJenisSampahSchema = z.object({
   harga_bsi: z.coerce.number().positive(),
 });
 
+export const CreateJenisSampahBSUSchema = z.object({
+  id_bank_sampah: z.string(),
+  id_jenis_sampah: z.string(),
+  harga_nasabah: z.coerce.number().positive(),
+});
+
+export const CreateJenisSampahPengepulSchema = z.object({
+  id_pengepul: z.string(),
+  id_jenis_sampah: z.string(),
+  harga_pengepul: z.coerce.number().positive(),
+});
+
 export const DeleteJenisSampahSchema = z.object({
   id: z.string(),
 });
@@ -87,6 +99,12 @@ export type CreateBankSampahRequest = z.infer<typeof CreateBankSampahSchema>;
 export type UpdateJenisSampahRequest = z.infer<typeof UpdateJenisSampahSchema>;
 export type ParamIdRequest = z.infer<typeof ParamIdSchema>;
 export type CreateJenisSampahRequest = z.infer<typeof CreateJenisSampahSchema>;
+export type CreateJenisSampahBSURequest = z.infer<
+  typeof CreateJenisSampahBSUSchema
+>;
+export type CreateJenisSampahPengepulRequest = z.infer<
+  typeof CreateJenisSampahPengepulSchema
+>;
 export type DeleteJenisSampahRequest = z.infer<typeof DeleteJenisSampahSchema>;
 
 export type QueryListJenisSampahBSI = {
