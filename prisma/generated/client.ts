@@ -62,6 +62,11 @@ export type pengepul = Prisma.pengepulModel
  */
 export type jenis_sampah = Prisma.jenis_sampahModel
 /**
+ * Model harga_sampah_bsi
+ * 
+ */
+export type harga_sampah_bsi = Prisma.harga_sampah_bsiModel
+/**
  * Model harga_sampah_bsu
  * 
  */

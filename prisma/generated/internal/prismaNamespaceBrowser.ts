@@ -55,6 +55,7 @@ export const ModelName = {
   petugas: 'petugas',
   pengepul: 'pengepul',
   jenis_sampah: 'jenis_sampah',
+  harga_sampah_bsi: 'harga_sampah_bsi',
   harga_sampah_bsu: 'harga_sampah_bsu',
   harga_sampah_pengepul: 'harga_sampah_pengepul',
   warga: 'warga',
@@ -132,11 +133,21 @@ export const Jenis_sampahScalarFieldEnum = {
   deskripsi: 'deskripsi',
   satuan: 'satuan',
   status: 'status',
-  harga_bsi: 'harga_bsi',
   created_at: 'created_at'
 } as const
 
 export type Jenis_sampahScalarFieldEnum = (typeof Jenis_sampahScalarFieldEnum)[keyof typeof Jenis_sampahScalarFieldEnum]
+
+
+export const Harga_sampah_bsiScalarFieldEnum = {
+  id: 'id',
+  id_bank_sampah: 'id_bank_sampah',
+  id_jenis_sampah: 'id_jenis_sampah',
+  harga_bsi: 'harga_bsi',
+  updated_at: 'updated_at'
+} as const
+
+export type Harga_sampah_bsiScalarFieldEnum = (typeof Harga_sampah_bsiScalarFieldEnum)[keyof typeof Harga_sampah_bsiScalarFieldEnum]
 
 
 export const Harga_sampah_bsuScalarFieldEnum = {
@@ -327,6 +338,15 @@ export const jenis_sampahOrderByRelevanceFieldEnum = {
 } as const
 
 export type jenis_sampahOrderByRelevanceFieldEnum = (typeof jenis_sampahOrderByRelevanceFieldEnum)[keyof typeof jenis_sampahOrderByRelevanceFieldEnum]
+
+
+export const harga_sampah_bsiOrderByRelevanceFieldEnum = {
+  id: 'id',
+  id_bank_sampah: 'id_bank_sampah',
+  id_jenis_sampah: 'id_jenis_sampah'
+} as const
+
+export type harga_sampah_bsiOrderByRelevanceFieldEnum = (typeof harga_sampah_bsiOrderByRelevanceFieldEnum)[keyof typeof harga_sampah_bsiOrderByRelevanceFieldEnum]
 
 
 export const harga_sampah_bsuOrderByRelevanceFieldEnum = {

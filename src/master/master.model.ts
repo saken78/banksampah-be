@@ -10,6 +10,11 @@ export const CreateJenisSampahSchema = z.object({
   nama_sampah: z.string().min(2),
   deskripsi: z.string().min(2).optional(),
   satuan: z.string().default("kg"),
+});
+
+export const CreateHargaBSISchema = z.object({
+  id_bank_sampah: z.string(),
+  id_jenis_sampah: z.string(),
   harga_bsi: z.coerce.number().positive(),
 });
 
@@ -29,15 +34,30 @@ export const DeleteJenisSampahSchema = z.object({
   id: z.string(),
 });
 
+export const DeleteHargaBSISchema = z.object({
+  id: z.string(),
+});
+
+export const DeleteHargaBSUSchema = z.object({
+  id: z.string(),
+});
+
+export const DeleteHargaPengepulSchema = z.object({
+  id: z.string(),
+});
+
 export const ParamIdSchema = z.object({
   id: z.string(),
 });
 
-export const UpdateJenisSampahBSISchema = z.object({
+export const UpdateJenisSampahSchema = z.object({
   nama_sampah: z.string().min(2).optional(),
   deskripsi: z.string().min(2).optional().nullish(),
   satuan: z.string().default("kg").optional(),
-  harga_bsi: z.coerce.number().positive().optional(),
+});
+
+export const UpdateHargaBSISchema = z.object({
+  harga_bsi: z.coerce.number().positive(),
 });
 
 export const UpdateJenisSampahBSUSchema = z.object({
@@ -104,9 +124,8 @@ export type CreatePengepulRequest = z.infer<typeof CreatePengepulSchema>;
 export type DeleteBankSampahRequest = z.infer<typeof DeleteBankSampahSchema>;
 export type UpdateBankSampahRequest = z.infer<typeof UpdateBankSampahSchema>;
 export type CreateBankSampahRequest = z.infer<typeof CreateBankSampahSchema>;
-export type UpdateJenisSampahBSIRequest = z.infer<
-  typeof UpdateJenisSampahBSISchema
->;
+export type UpdateJenisSampahRequest = z.infer<typeof UpdateJenisSampahSchema>;
+export type UpdateHargaBSIRequest = z.infer<typeof UpdateHargaBSISchema>;
 export type UpdateJenisSampahBSURequest = z.infer<
   typeof UpdateJenisSampahBSUSchema
 >;
@@ -115,6 +134,7 @@ export type UpdateJenisSampahPengepulRequest = z.infer<
 >;
 export type ParamIdRequest = z.infer<typeof ParamIdSchema>;
 export type CreateJenisSampahRequest = z.infer<typeof CreateJenisSampahSchema>;
+export type CreateHargaBSIRequest = z.infer<typeof CreateHargaBSISchema>;
 export type CreateJenisSampahBSURequest = z.infer<
   typeof CreateJenisSampahBSUSchema
 >;
@@ -122,13 +142,30 @@ export type CreateJenisSampahPengepulRequest = z.infer<
   typeof CreateJenisSampahPengepulSchema
 >;
 export type DeleteJenisSampahRequest = z.infer<typeof DeleteJenisSampahSchema>;
+export type DeleteHargaBSIRequest = z.infer<typeof DeleteHargaBSISchema>;
+export type DeleteHargaBSURequest = z.infer<typeof DeleteHargaBSUSchema>;
+export type DeleteHargaPengepulRequest = z.infer<
+  typeof DeleteHargaPengepulSchema
+>;
+
+export type QueryListJenisSampah = {
+  id: string;
+  nama_sampah: string;
+  deskripsi: string | null;
+  satuan: string;
+  status: jenis_sampah_status;
+  created_at: Date;
+};
 
 export type QueryListJenisSampahBSI = {
   id: string;
   nama_sampah: string;
   deskripsi: string | null;
   satuan: string;
-  harga_bsi: number;
+  harga_bsi_id: string | null;
+  bank_sampah_id: string | null;
+  bank_sampah_nama: string | null;
+  harga_bsi: number | null;
   created_at: Date;
 };
 

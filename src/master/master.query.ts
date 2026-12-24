@@ -2,6 +2,7 @@ import { Prisma } from "../../prisma/generated/client";
 import { prisma } from "../db";
 import type {
   QueryListBankSampah,
+  QueryListJenisSampah,
   QueryListJenisSampahBSI,
   QueryListJenisSampahBSU,
   QueryListJenisSampahPengepul,
@@ -13,7 +14,7 @@ import type {
   TotalWarga,
 } from "./master.model";
 
-export async function QuerylistJenisSampahBSI(
+export async function QueryListJenisSampah(
   take: number,
   offset: number,
   search?: string,
@@ -31,22 +32,81 @@ export async function QuerylistJenisSampahBSI(
       ? Prisma.sql`where ${Prisma.join(condition, " OR ")}`
       : Prisma.empty;
 
+  const data = await prisma.$queryRaw<QueryListJenisSampah[]>`
+      select 
+          js.id,
+          js.nama_sampah,
+          js.deskripsi,
+          js.satuan,
+          js.status,
+          js.created_at
+      from 
+          jenis_sampah as js
+      ${whereClause}
+      LIMIT ${take}
+      OFFSET ${offset}`;
+
+  const total = await prisma.$queryRaw<TotalJenisSampah[]>`
+      select COUNT(*) as total 
+      from jenis_sampah
+      ${whereClause}`;
+
+  const total_num = Number(total[0]?.total ?? 0);
+
+  return {
+    data: data,
+    total: total_num,
+  };
+}
+
+export async function QuerylistJenisSampahBSI(
+  take: number,
+  offset: number,
+  search?: string,
+  id_bank_sampah?: string,
+) {
+  const condition: Prisma.Sql[] = [];
+
+  if (id_bank_sampah) {
+    condition.push(Prisma.sql`bs.id = ${id_bank_sampah}`);
+  }
+
+  if (search) {
+    condition.push(Prisma.sql`
+      js.nama_sampah like concat("%", ${search}, "%")
+      or js.deskripsi like concat("%", ${search}, "%")`);
+  }
+
+  const whereClause =
+    condition.length > 0
+      ? Prisma.sql`where ${Prisma.join(condition, " AND ")}`
+      : Prisma.empty;
+
   const data = await prisma.$queryRaw<QueryListJenisSampahBSI[]>`
       select
-            js.id,
-            js.nama_sampah,
-            js.deskripsi,
-            js.satuan,
-            js.harga_bsi,
-            js.created_at
-      from jenis_sampah as js
+        js.id,
+        js.nama_sampah,
+        js.deskripsi,
+        js.satuan,
+        hb.id as harga_bsi_id,
+        hb.id_bank_sampah as bank_sampah_id,
+        bs.nama as bank_sampah_nama,
+        hb.harga_bsi,
+        js.created_at
+      from
+        jenis_sampah as js
+        left join harga_sampah_bsi as hb on hb.id_jenis_sampah = js.id
+        left join bank_sampah as bs on bs.id = hb.id_bank_sampah
       ${whereClause}
       limit ${take}
       OFFSET ${offset}`;
 
   const total = await prisma.$queryRaw<TotalJenisSampah[]>`
       select COUNT(*) as total
-      from jenis_sampah as js
+      from
+        jenis_sampah as js
+        left join harga_sampah_bsi as hb on hb.id_jenis_sampah = js.id
+        left join bank_sampah as bs on bs.id = hb.id_bank_sampah
       ${whereClause}`;
 
   const total_num = Number(total[0]?.total ?? 0);

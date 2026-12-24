@@ -246,6 +246,7 @@ export type bank_sampahWhereInput = {
   penjualan_ke_induk?: Prisma.Penjualan_ke_indukListRelationFilter
   transaksi?: Prisma.TransaksiListRelationFilter
   harga_sampah_bsu?: Prisma.Harga_sampah_bsuListRelationFilter
+  hargaSampahBsis?: Prisma.Harga_sampah_bsiListRelationFilter
 }
 
 export type bank_sampahOrderByWithRelationInput = {
@@ -263,6 +264,7 @@ export type bank_sampahOrderByWithRelationInput = {
   penjualan_ke_induk?: Prisma.penjualan_ke_indukOrderByRelationAggregateInput
   transaksi?: Prisma.transaksiOrderByRelationAggregateInput
   harga_sampah_bsu?: Prisma.harga_sampah_bsuOrderByRelationAggregateInput
+  hargaSampahBsis?: Prisma.harga_sampah_bsiOrderByRelationAggregateInput
   _relevance?: Prisma.bank_sampahOrderByRelevanceInput
 }
 
@@ -284,6 +286,7 @@ export type bank_sampahWhereUniqueInput = Prisma.AtLeast<{
   penjualan_ke_induk?: Prisma.Penjualan_ke_indukListRelationFilter
   transaksi?: Prisma.TransaksiListRelationFilter
   harga_sampah_bsu?: Prisma.Harga_sampah_bsuListRelationFilter
+  hargaSampahBsis?: Prisma.Harga_sampah_bsiListRelationFilter
 }, "id">
 
 export type bank_sampahOrderByWithAggregationInput = {
@@ -331,6 +334,7 @@ export type bank_sampahCreateInput = {
   penjualan_ke_induk?: Prisma.penjualan_ke_indukCreateNestedManyWithoutBank_sampahInput
   transaksi?: Prisma.transaksiCreateNestedManyWithoutBank_sampahInput
   harga_sampah_bsu?: Prisma.harga_sampah_bsuCreateNestedManyWithoutBank_sampahInput
+  hargaSampahBsis?: Prisma.harga_sampah_bsiCreateNestedManyWithoutBank_sampahInput
 }
 
 export type bank_sampahUncheckedCreateInput = {
@@ -348,6 +352,7 @@ export type bank_sampahUncheckedCreateInput = {
   penjualan_ke_induk?: Prisma.penjualan_ke_indukUncheckedCreateNestedManyWithoutBank_sampahInput
   transaksi?: Prisma.transaksiUncheckedCreateNestedManyWithoutBank_sampahInput
   harga_sampah_bsu?: Prisma.harga_sampah_bsuUncheckedCreateNestedManyWithoutBank_sampahInput
+  hargaSampahBsis?: Prisma.harga_sampah_bsiUncheckedCreateNestedManyWithoutBank_sampahInput
 }
 
 export type bank_sampahUpdateInput = {
@@ -365,6 +370,7 @@ export type bank_sampahUpdateInput = {
   penjualan_ke_induk?: Prisma.penjualan_ke_indukUpdateManyWithoutBank_sampahNestedInput
   transaksi?: Prisma.transaksiUpdateManyWithoutBank_sampahNestedInput
   harga_sampah_bsu?: Prisma.harga_sampah_bsuUpdateManyWithoutBank_sampahNestedInput
+  hargaSampahBsis?: Prisma.harga_sampah_bsiUpdateManyWithoutBank_sampahNestedInput
 }
 
 export type bank_sampahUncheckedUpdateInput = {
@@ -382,6 +388,7 @@ export type bank_sampahUncheckedUpdateInput = {
   penjualan_ke_induk?: Prisma.penjualan_ke_indukUncheckedUpdateManyWithoutBank_sampahNestedInput
   transaksi?: Prisma.transaksiUncheckedUpdateManyWithoutBank_sampahNestedInput
   harga_sampah_bsu?: Prisma.harga_sampah_bsuUncheckedUpdateManyWithoutBank_sampahNestedInput
+  hargaSampahBsis?: Prisma.harga_sampah_bsiUncheckedUpdateManyWithoutBank_sampahNestedInput
 }
 
 export type bank_sampahCreateManyInput = {
@@ -518,6 +525,20 @@ export type bank_sampahUpdateOneWithoutPetugasNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.bank_sampahUpdateToOneWithWhereWithoutPetugasInput, Prisma.bank_sampahUpdateWithoutPetugasInput>, Prisma.bank_sampahUncheckedUpdateWithoutPetugasInput>
 }
 
+export type bank_sampahCreateNestedOneWithoutHargaSampahBsisInput = {
+  create?: Prisma.XOR<Prisma.bank_sampahCreateWithoutHargaSampahBsisInput, Prisma.bank_sampahUncheckedCreateWithoutHargaSampahBsisInput>
+  connectOrCreate?: Prisma.bank_sampahCreateOrConnectWithoutHargaSampahBsisInput
+  connect?: Prisma.bank_sampahWhereUniqueInput
+}
+
+export type bank_sampahUpdateOneRequiredWithoutHargaSampahBsisNestedInput = {
+  create?: Prisma.XOR<Prisma.bank_sampahCreateWithoutHargaSampahBsisInput, Prisma.bank_sampahUncheckedCreateWithoutHargaSampahBsisInput>
+  connectOrCreate?: Prisma.bank_sampahCreateOrConnectWithoutHargaSampahBsisInput
+  upsert?: Prisma.bank_sampahUpsertWithoutHargaSampahBsisInput
+  connect?: Prisma.bank_sampahWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.bank_sampahUpdateToOneWithWhereWithoutHargaSampahBsisInput, Prisma.bank_sampahUpdateWithoutHargaSampahBsisInput>, Prisma.bank_sampahUncheckedUpdateWithoutHargaSampahBsisInput>
+}
+
 export type bank_sampahCreateNestedOneWithoutHarga_sampah_bsuInput = {
   create?: Prisma.XOR<Prisma.bank_sampahCreateWithoutHarga_sampah_bsuInput, Prisma.bank_sampahUncheckedCreateWithoutHarga_sampah_bsuInput>
   connectOrCreate?: Prisma.bank_sampahCreateOrConnectWithoutHarga_sampah_bsuInput
@@ -604,6 +625,7 @@ export type bank_sampahCreateWithoutPetugasInput = {
   penjualan_ke_induk?: Prisma.penjualan_ke_indukCreateNestedManyWithoutBank_sampahInput
   transaksi?: Prisma.transaksiCreateNestedManyWithoutBank_sampahInput
   harga_sampah_bsu?: Prisma.harga_sampah_bsuCreateNestedManyWithoutBank_sampahInput
+  hargaSampahBsis?: Prisma.harga_sampah_bsiCreateNestedManyWithoutBank_sampahInput
 }
 
 export type bank_sampahUncheckedCreateWithoutPetugasInput = {
@@ -620,6 +642,7 @@ export type bank_sampahUncheckedCreateWithoutPetugasInput = {
   penjualan_ke_induk?: Prisma.penjualan_ke_indukUncheckedCreateNestedManyWithoutBank_sampahInput
   transaksi?: Prisma.transaksiUncheckedCreateNestedManyWithoutBank_sampahInput
   harga_sampah_bsu?: Prisma.harga_sampah_bsuUncheckedCreateNestedManyWithoutBank_sampahInput
+  hargaSampahBsis?: Prisma.harga_sampah_bsiUncheckedCreateNestedManyWithoutBank_sampahInput
 }
 
 export type bank_sampahCreateOrConnectWithoutPetugasInput = {
@@ -652,6 +675,7 @@ export type bank_sampahUpdateWithoutPetugasInput = {
   penjualan_ke_induk?: Prisma.penjualan_ke_indukUpdateManyWithoutBank_sampahNestedInput
   transaksi?: Prisma.transaksiUpdateManyWithoutBank_sampahNestedInput
   harga_sampah_bsu?: Prisma.harga_sampah_bsuUpdateManyWithoutBank_sampahNestedInput
+  hargaSampahBsis?: Prisma.harga_sampah_bsiUpdateManyWithoutBank_sampahNestedInput
 }
 
 export type bank_sampahUncheckedUpdateWithoutPetugasInput = {
@@ -663,6 +687,91 @@ export type bank_sampahUncheckedUpdateWithoutPetugasInput = {
   status?: Prisma.Enumbank_sampah_statusFieldUpdateOperationsInput | $Enums.bank_sampah_status
   saldo_kas?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  warga?: Prisma.wargaUncheckedUpdateManyWithoutBank_sampahNestedInput
+  penimbangan?: Prisma.penimbanganUncheckedUpdateManyWithoutBank_sampahNestedInput
+  penjualan_ke_induk?: Prisma.penjualan_ke_indukUncheckedUpdateManyWithoutBank_sampahNestedInput
+  transaksi?: Prisma.transaksiUncheckedUpdateManyWithoutBank_sampahNestedInput
+  harga_sampah_bsu?: Prisma.harga_sampah_bsuUncheckedUpdateManyWithoutBank_sampahNestedInput
+  hargaSampahBsis?: Prisma.harga_sampah_bsiUncheckedUpdateManyWithoutBank_sampahNestedInput
+}
+
+export type bank_sampahCreateWithoutHargaSampahBsisInput = {
+  id?: string
+  nama: string
+  tipe?: $Enums.bank_sampah_tipe
+  alamat?: string | null
+  kontak?: string | null
+  status?: $Enums.bank_sampah_status
+  saldo_kas?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  created_at?: Date | string
+  petugas?: Prisma.petugasCreateNestedManyWithoutBank_sampahInput
+  warga?: Prisma.wargaCreateNestedManyWithoutBank_sampahInput
+  penimbangan?: Prisma.penimbanganCreateNestedManyWithoutBank_sampahInput
+  penjualan_ke_induk?: Prisma.penjualan_ke_indukCreateNestedManyWithoutBank_sampahInput
+  transaksi?: Prisma.transaksiCreateNestedManyWithoutBank_sampahInput
+  harga_sampah_bsu?: Prisma.harga_sampah_bsuCreateNestedManyWithoutBank_sampahInput
+}
+
+export type bank_sampahUncheckedCreateWithoutHargaSampahBsisInput = {
+  id?: string
+  nama: string
+  tipe?: $Enums.bank_sampah_tipe
+  alamat?: string | null
+  kontak?: string | null
+  status?: $Enums.bank_sampah_status
+  saldo_kas?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  created_at?: Date | string
+  petugas?: Prisma.petugasUncheckedCreateNestedManyWithoutBank_sampahInput
+  warga?: Prisma.wargaUncheckedCreateNestedManyWithoutBank_sampahInput
+  penimbangan?: Prisma.penimbanganUncheckedCreateNestedManyWithoutBank_sampahInput
+  penjualan_ke_induk?: Prisma.penjualan_ke_indukUncheckedCreateNestedManyWithoutBank_sampahInput
+  transaksi?: Prisma.transaksiUncheckedCreateNestedManyWithoutBank_sampahInput
+  harga_sampah_bsu?: Prisma.harga_sampah_bsuUncheckedCreateNestedManyWithoutBank_sampahInput
+}
+
+export type bank_sampahCreateOrConnectWithoutHargaSampahBsisInput = {
+  where: Prisma.bank_sampahWhereUniqueInput
+  create: Prisma.XOR<Prisma.bank_sampahCreateWithoutHargaSampahBsisInput, Prisma.bank_sampahUncheckedCreateWithoutHargaSampahBsisInput>
+}
+
+export type bank_sampahUpsertWithoutHargaSampahBsisInput = {
+  update: Prisma.XOR<Prisma.bank_sampahUpdateWithoutHargaSampahBsisInput, Prisma.bank_sampahUncheckedUpdateWithoutHargaSampahBsisInput>
+  create: Prisma.XOR<Prisma.bank_sampahCreateWithoutHargaSampahBsisInput, Prisma.bank_sampahUncheckedCreateWithoutHargaSampahBsisInput>
+  where?: Prisma.bank_sampahWhereInput
+}
+
+export type bank_sampahUpdateToOneWithWhereWithoutHargaSampahBsisInput = {
+  where?: Prisma.bank_sampahWhereInput
+  data: Prisma.XOR<Prisma.bank_sampahUpdateWithoutHargaSampahBsisInput, Prisma.bank_sampahUncheckedUpdateWithoutHargaSampahBsisInput>
+}
+
+export type bank_sampahUpdateWithoutHargaSampahBsisInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  nama?: Prisma.StringFieldUpdateOperationsInput | string
+  tipe?: Prisma.Enumbank_sampah_tipeFieldUpdateOperationsInput | $Enums.bank_sampah_tipe
+  alamat?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  kontak?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.Enumbank_sampah_statusFieldUpdateOperationsInput | $Enums.bank_sampah_status
+  saldo_kas?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  petugas?: Prisma.petugasUpdateManyWithoutBank_sampahNestedInput
+  warga?: Prisma.wargaUpdateManyWithoutBank_sampahNestedInput
+  penimbangan?: Prisma.penimbanganUpdateManyWithoutBank_sampahNestedInput
+  penjualan_ke_induk?: Prisma.penjualan_ke_indukUpdateManyWithoutBank_sampahNestedInput
+  transaksi?: Prisma.transaksiUpdateManyWithoutBank_sampahNestedInput
+  harga_sampah_bsu?: Prisma.harga_sampah_bsuUpdateManyWithoutBank_sampahNestedInput
+}
+
+export type bank_sampahUncheckedUpdateWithoutHargaSampahBsisInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  nama?: Prisma.StringFieldUpdateOperationsInput | string
+  tipe?: Prisma.Enumbank_sampah_tipeFieldUpdateOperationsInput | $Enums.bank_sampah_tipe
+  alamat?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  kontak?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.Enumbank_sampah_statusFieldUpdateOperationsInput | $Enums.bank_sampah_status
+  saldo_kas?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  petugas?: Prisma.petugasUncheckedUpdateManyWithoutBank_sampahNestedInput
   warga?: Prisma.wargaUncheckedUpdateManyWithoutBank_sampahNestedInput
   penimbangan?: Prisma.penimbanganUncheckedUpdateManyWithoutBank_sampahNestedInput
   penjualan_ke_induk?: Prisma.penjualan_ke_indukUncheckedUpdateManyWithoutBank_sampahNestedInput
@@ -684,6 +793,7 @@ export type bank_sampahCreateWithoutHarga_sampah_bsuInput = {
   penimbangan?: Prisma.penimbanganCreateNestedManyWithoutBank_sampahInput
   penjualan_ke_induk?: Prisma.penjualan_ke_indukCreateNestedManyWithoutBank_sampahInput
   transaksi?: Prisma.transaksiCreateNestedManyWithoutBank_sampahInput
+  hargaSampahBsis?: Prisma.harga_sampah_bsiCreateNestedManyWithoutBank_sampahInput
 }
 
 export type bank_sampahUncheckedCreateWithoutHarga_sampah_bsuInput = {
@@ -700,6 +810,7 @@ export type bank_sampahUncheckedCreateWithoutHarga_sampah_bsuInput = {
   penimbangan?: Prisma.penimbanganUncheckedCreateNestedManyWithoutBank_sampahInput
   penjualan_ke_induk?: Prisma.penjualan_ke_indukUncheckedCreateNestedManyWithoutBank_sampahInput
   transaksi?: Prisma.transaksiUncheckedCreateNestedManyWithoutBank_sampahInput
+  hargaSampahBsis?: Prisma.harga_sampah_bsiUncheckedCreateNestedManyWithoutBank_sampahInput
 }
 
 export type bank_sampahCreateOrConnectWithoutHarga_sampah_bsuInput = {
@@ -732,6 +843,7 @@ export type bank_sampahUpdateWithoutHarga_sampah_bsuInput = {
   penimbangan?: Prisma.penimbanganUpdateManyWithoutBank_sampahNestedInput
   penjualan_ke_induk?: Prisma.penjualan_ke_indukUpdateManyWithoutBank_sampahNestedInput
   transaksi?: Prisma.transaksiUpdateManyWithoutBank_sampahNestedInput
+  hargaSampahBsis?: Prisma.harga_sampah_bsiUpdateManyWithoutBank_sampahNestedInput
 }
 
 export type bank_sampahUncheckedUpdateWithoutHarga_sampah_bsuInput = {
@@ -748,6 +860,7 @@ export type bank_sampahUncheckedUpdateWithoutHarga_sampah_bsuInput = {
   penimbangan?: Prisma.penimbanganUncheckedUpdateManyWithoutBank_sampahNestedInput
   penjualan_ke_induk?: Prisma.penjualan_ke_indukUncheckedUpdateManyWithoutBank_sampahNestedInput
   transaksi?: Prisma.transaksiUncheckedUpdateManyWithoutBank_sampahNestedInput
+  hargaSampahBsis?: Prisma.harga_sampah_bsiUncheckedUpdateManyWithoutBank_sampahNestedInput
 }
 
 export type bank_sampahCreateWithoutWargaInput = {
@@ -764,6 +877,7 @@ export type bank_sampahCreateWithoutWargaInput = {
   penjualan_ke_induk?: Prisma.penjualan_ke_indukCreateNestedManyWithoutBank_sampahInput
   transaksi?: Prisma.transaksiCreateNestedManyWithoutBank_sampahInput
   harga_sampah_bsu?: Prisma.harga_sampah_bsuCreateNestedManyWithoutBank_sampahInput
+  hargaSampahBsis?: Prisma.harga_sampah_bsiCreateNestedManyWithoutBank_sampahInput
 }
 
 export type bank_sampahUncheckedCreateWithoutWargaInput = {
@@ -780,6 +894,7 @@ export type bank_sampahUncheckedCreateWithoutWargaInput = {
   penjualan_ke_induk?: Prisma.penjualan_ke_indukUncheckedCreateNestedManyWithoutBank_sampahInput
   transaksi?: Prisma.transaksiUncheckedCreateNestedManyWithoutBank_sampahInput
   harga_sampah_bsu?: Prisma.harga_sampah_bsuUncheckedCreateNestedManyWithoutBank_sampahInput
+  hargaSampahBsis?: Prisma.harga_sampah_bsiUncheckedCreateNestedManyWithoutBank_sampahInput
 }
 
 export type bank_sampahCreateOrConnectWithoutWargaInput = {
@@ -812,6 +927,7 @@ export type bank_sampahUpdateWithoutWargaInput = {
   penjualan_ke_induk?: Prisma.penjualan_ke_indukUpdateManyWithoutBank_sampahNestedInput
   transaksi?: Prisma.transaksiUpdateManyWithoutBank_sampahNestedInput
   harga_sampah_bsu?: Prisma.harga_sampah_bsuUpdateManyWithoutBank_sampahNestedInput
+  hargaSampahBsis?: Prisma.harga_sampah_bsiUpdateManyWithoutBank_sampahNestedInput
 }
 
 export type bank_sampahUncheckedUpdateWithoutWargaInput = {
@@ -828,6 +944,7 @@ export type bank_sampahUncheckedUpdateWithoutWargaInput = {
   penjualan_ke_induk?: Prisma.penjualan_ke_indukUncheckedUpdateManyWithoutBank_sampahNestedInput
   transaksi?: Prisma.transaksiUncheckedUpdateManyWithoutBank_sampahNestedInput
   harga_sampah_bsu?: Prisma.harga_sampah_bsuUncheckedUpdateManyWithoutBank_sampahNestedInput
+  hargaSampahBsis?: Prisma.harga_sampah_bsiUncheckedUpdateManyWithoutBank_sampahNestedInput
 }
 
 export type bank_sampahCreateWithoutTransaksiInput = {
@@ -844,6 +961,7 @@ export type bank_sampahCreateWithoutTransaksiInput = {
   penimbangan?: Prisma.penimbanganCreateNestedManyWithoutBank_sampahInput
   penjualan_ke_induk?: Prisma.penjualan_ke_indukCreateNestedManyWithoutBank_sampahInput
   harga_sampah_bsu?: Prisma.harga_sampah_bsuCreateNestedManyWithoutBank_sampahInput
+  hargaSampahBsis?: Prisma.harga_sampah_bsiCreateNestedManyWithoutBank_sampahInput
 }
 
 export type bank_sampahUncheckedCreateWithoutTransaksiInput = {
@@ -860,6 +978,7 @@ export type bank_sampahUncheckedCreateWithoutTransaksiInput = {
   penimbangan?: Prisma.penimbanganUncheckedCreateNestedManyWithoutBank_sampahInput
   penjualan_ke_induk?: Prisma.penjualan_ke_indukUncheckedCreateNestedManyWithoutBank_sampahInput
   harga_sampah_bsu?: Prisma.harga_sampah_bsuUncheckedCreateNestedManyWithoutBank_sampahInput
+  hargaSampahBsis?: Prisma.harga_sampah_bsiUncheckedCreateNestedManyWithoutBank_sampahInput
 }
 
 export type bank_sampahCreateOrConnectWithoutTransaksiInput = {
@@ -892,6 +1011,7 @@ export type bank_sampahUpdateWithoutTransaksiInput = {
   penimbangan?: Prisma.penimbanganUpdateManyWithoutBank_sampahNestedInput
   penjualan_ke_induk?: Prisma.penjualan_ke_indukUpdateManyWithoutBank_sampahNestedInput
   harga_sampah_bsu?: Prisma.harga_sampah_bsuUpdateManyWithoutBank_sampahNestedInput
+  hargaSampahBsis?: Prisma.harga_sampah_bsiUpdateManyWithoutBank_sampahNestedInput
 }
 
 export type bank_sampahUncheckedUpdateWithoutTransaksiInput = {
@@ -908,6 +1028,7 @@ export type bank_sampahUncheckedUpdateWithoutTransaksiInput = {
   penimbangan?: Prisma.penimbanganUncheckedUpdateManyWithoutBank_sampahNestedInput
   penjualan_ke_induk?: Prisma.penjualan_ke_indukUncheckedUpdateManyWithoutBank_sampahNestedInput
   harga_sampah_bsu?: Prisma.harga_sampah_bsuUncheckedUpdateManyWithoutBank_sampahNestedInput
+  hargaSampahBsis?: Prisma.harga_sampah_bsiUncheckedUpdateManyWithoutBank_sampahNestedInput
 }
 
 export type bank_sampahCreateWithoutPenimbanganInput = {
@@ -924,6 +1045,7 @@ export type bank_sampahCreateWithoutPenimbanganInput = {
   penjualan_ke_induk?: Prisma.penjualan_ke_indukCreateNestedManyWithoutBank_sampahInput
   transaksi?: Prisma.transaksiCreateNestedManyWithoutBank_sampahInput
   harga_sampah_bsu?: Prisma.harga_sampah_bsuCreateNestedManyWithoutBank_sampahInput
+  hargaSampahBsis?: Prisma.harga_sampah_bsiCreateNestedManyWithoutBank_sampahInput
 }
 
 export type bank_sampahUncheckedCreateWithoutPenimbanganInput = {
@@ -940,6 +1062,7 @@ export type bank_sampahUncheckedCreateWithoutPenimbanganInput = {
   penjualan_ke_induk?: Prisma.penjualan_ke_indukUncheckedCreateNestedManyWithoutBank_sampahInput
   transaksi?: Prisma.transaksiUncheckedCreateNestedManyWithoutBank_sampahInput
   harga_sampah_bsu?: Prisma.harga_sampah_bsuUncheckedCreateNestedManyWithoutBank_sampahInput
+  hargaSampahBsis?: Prisma.harga_sampah_bsiUncheckedCreateNestedManyWithoutBank_sampahInput
 }
 
 export type bank_sampahCreateOrConnectWithoutPenimbanganInput = {
@@ -972,6 +1095,7 @@ export type bank_sampahUpdateWithoutPenimbanganInput = {
   penjualan_ke_induk?: Prisma.penjualan_ke_indukUpdateManyWithoutBank_sampahNestedInput
   transaksi?: Prisma.transaksiUpdateManyWithoutBank_sampahNestedInput
   harga_sampah_bsu?: Prisma.harga_sampah_bsuUpdateManyWithoutBank_sampahNestedInput
+  hargaSampahBsis?: Prisma.harga_sampah_bsiUpdateManyWithoutBank_sampahNestedInput
 }
 
 export type bank_sampahUncheckedUpdateWithoutPenimbanganInput = {
@@ -988,6 +1112,7 @@ export type bank_sampahUncheckedUpdateWithoutPenimbanganInput = {
   penjualan_ke_induk?: Prisma.penjualan_ke_indukUncheckedUpdateManyWithoutBank_sampahNestedInput
   transaksi?: Prisma.transaksiUncheckedUpdateManyWithoutBank_sampahNestedInput
   harga_sampah_bsu?: Prisma.harga_sampah_bsuUncheckedUpdateManyWithoutBank_sampahNestedInput
+  hargaSampahBsis?: Prisma.harga_sampah_bsiUncheckedUpdateManyWithoutBank_sampahNestedInput
 }
 
 export type bank_sampahCreateWithoutPenjualan_ke_indukInput = {
@@ -1004,6 +1129,7 @@ export type bank_sampahCreateWithoutPenjualan_ke_indukInput = {
   penimbangan?: Prisma.penimbanganCreateNestedManyWithoutBank_sampahInput
   transaksi?: Prisma.transaksiCreateNestedManyWithoutBank_sampahInput
   harga_sampah_bsu?: Prisma.harga_sampah_bsuCreateNestedManyWithoutBank_sampahInput
+  hargaSampahBsis?: Prisma.harga_sampah_bsiCreateNestedManyWithoutBank_sampahInput
 }
 
 export type bank_sampahUncheckedCreateWithoutPenjualan_ke_indukInput = {
@@ -1020,6 +1146,7 @@ export type bank_sampahUncheckedCreateWithoutPenjualan_ke_indukInput = {
   penimbangan?: Prisma.penimbanganUncheckedCreateNestedManyWithoutBank_sampahInput
   transaksi?: Prisma.transaksiUncheckedCreateNestedManyWithoutBank_sampahInput
   harga_sampah_bsu?: Prisma.harga_sampah_bsuUncheckedCreateNestedManyWithoutBank_sampahInput
+  hargaSampahBsis?: Prisma.harga_sampah_bsiUncheckedCreateNestedManyWithoutBank_sampahInput
 }
 
 export type bank_sampahCreateOrConnectWithoutPenjualan_ke_indukInput = {
@@ -1052,6 +1179,7 @@ export type bank_sampahUpdateWithoutPenjualan_ke_indukInput = {
   penimbangan?: Prisma.penimbanganUpdateManyWithoutBank_sampahNestedInput
   transaksi?: Prisma.transaksiUpdateManyWithoutBank_sampahNestedInput
   harga_sampah_bsu?: Prisma.harga_sampah_bsuUpdateManyWithoutBank_sampahNestedInput
+  hargaSampahBsis?: Prisma.harga_sampah_bsiUpdateManyWithoutBank_sampahNestedInput
 }
 
 export type bank_sampahUncheckedUpdateWithoutPenjualan_ke_indukInput = {
@@ -1068,6 +1196,7 @@ export type bank_sampahUncheckedUpdateWithoutPenjualan_ke_indukInput = {
   penimbangan?: Prisma.penimbanganUncheckedUpdateManyWithoutBank_sampahNestedInput
   transaksi?: Prisma.transaksiUncheckedUpdateManyWithoutBank_sampahNestedInput
   harga_sampah_bsu?: Prisma.harga_sampah_bsuUncheckedUpdateManyWithoutBank_sampahNestedInput
+  hargaSampahBsis?: Prisma.harga_sampah_bsiUncheckedUpdateManyWithoutBank_sampahNestedInput
 }
 
 
@@ -1082,6 +1211,7 @@ export type Bank_sampahCountOutputType = {
   penjualan_ke_induk: number
   transaksi: number
   harga_sampah_bsu: number
+  hargaSampahBsis: number
 }
 
 export type Bank_sampahCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -1091,6 +1221,7 @@ export type Bank_sampahCountOutputTypeSelect<ExtArgs extends runtime.Types.Exten
   penjualan_ke_induk?: boolean | Bank_sampahCountOutputTypeCountPenjualan_ke_indukArgs
   transaksi?: boolean | Bank_sampahCountOutputTypeCountTransaksiArgs
   harga_sampah_bsu?: boolean | Bank_sampahCountOutputTypeCountHarga_sampah_bsuArgs
+  hargaSampahBsis?: boolean | Bank_sampahCountOutputTypeCountHargaSampahBsisArgs
 }
 
 /**
@@ -1145,6 +1276,13 @@ export type Bank_sampahCountOutputTypeCountHarga_sampah_bsuArgs<ExtArgs extends 
   where?: Prisma.harga_sampah_bsuWhereInput
 }
 
+/**
+ * Bank_sampahCountOutputType without action
+ */
+export type Bank_sampahCountOutputTypeCountHargaSampahBsisArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.harga_sampah_bsiWhereInput
+}
+
 
 export type bank_sampahSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
@@ -1161,6 +1299,7 @@ export type bank_sampahSelect<ExtArgs extends runtime.Types.Extensions.InternalA
   penjualan_ke_induk?: boolean | Prisma.bank_sampah$penjualan_ke_indukArgs<ExtArgs>
   transaksi?: boolean | Prisma.bank_sampah$transaksiArgs<ExtArgs>
   harga_sampah_bsu?: boolean | Prisma.bank_sampah$harga_sampah_bsuArgs<ExtArgs>
+  hargaSampahBsis?: boolean | Prisma.bank_sampah$hargaSampahBsisArgs<ExtArgs>
   _count?: boolean | Prisma.Bank_sampahCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["bank_sampah"]>
 
@@ -1185,6 +1324,7 @@ export type bank_sampahInclude<ExtArgs extends runtime.Types.Extensions.Internal
   penjualan_ke_induk?: boolean | Prisma.bank_sampah$penjualan_ke_indukArgs<ExtArgs>
   transaksi?: boolean | Prisma.bank_sampah$transaksiArgs<ExtArgs>
   harga_sampah_bsu?: boolean | Prisma.bank_sampah$harga_sampah_bsuArgs<ExtArgs>
+  hargaSampahBsis?: boolean | Prisma.bank_sampah$hargaSampahBsisArgs<ExtArgs>
   _count?: boolean | Prisma.Bank_sampahCountOutputTypeDefaultArgs<ExtArgs>
 }
 
@@ -1197,6 +1337,7 @@ export type $bank_sampahPayload<ExtArgs extends runtime.Types.Extensions.Interna
     penjualan_ke_induk: Prisma.$penjualan_ke_indukPayload<ExtArgs>[]
     transaksi: Prisma.$transaksiPayload<ExtArgs>[]
     harga_sampah_bsu: Prisma.$harga_sampah_bsuPayload<ExtArgs>[]
+    hargaSampahBsis: Prisma.$harga_sampah_bsiPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -1553,6 +1694,7 @@ export interface Prisma__bank_sampahClient<T, Null = never, ExtArgs extends runt
   penjualan_ke_induk<T extends Prisma.bank_sampah$penjualan_ke_indukArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.bank_sampah$penjualan_ke_indukArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$penjualan_ke_indukPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   transaksi<T extends Prisma.bank_sampah$transaksiArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.bank_sampah$transaksiArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$transaksiPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   harga_sampah_bsu<T extends Prisma.bank_sampah$harga_sampah_bsuArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.bank_sampah$harga_sampah_bsuArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$harga_sampah_bsuPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  hargaSampahBsis<T extends Prisma.bank_sampah$hargaSampahBsisArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.bank_sampah$hargaSampahBsisArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$harga_sampah_bsiPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -2079,6 +2221,30 @@ export type bank_sampah$harga_sampah_bsuArgs<ExtArgs extends runtime.Types.Exten
   take?: number
   skip?: number
   distinct?: Prisma.Harga_sampah_bsuScalarFieldEnum | Prisma.Harga_sampah_bsuScalarFieldEnum[]
+}
+
+/**
+ * bank_sampah.hargaSampahBsis
+ */
+export type bank_sampah$hargaSampahBsisArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the harga_sampah_bsi
+   */
+  select?: Prisma.harga_sampah_bsiSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the harga_sampah_bsi
+   */
+  omit?: Prisma.harga_sampah_bsiOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.harga_sampah_bsiInclude<ExtArgs> | null
+  where?: Prisma.harga_sampah_bsiWhereInput
+  orderBy?: Prisma.harga_sampah_bsiOrderByWithRelationInput | Prisma.harga_sampah_bsiOrderByWithRelationInput[]
+  cursor?: Prisma.harga_sampah_bsiWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.Harga_sampah_bsiScalarFieldEnum | Prisma.Harga_sampah_bsiScalarFieldEnum[]
 }
 
 /**

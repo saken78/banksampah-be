@@ -16,37 +16,48 @@ import {
 } from "../lib/pagination";
 import {
   CreateBankSampahSchema,
+  CreateHargaBSISchema,
   CreateJenisSampahBSUSchema,
   CreateJenisSampahPengepulSchema,
   CreateJenisSampahSchema,
   CreatePengepulSchema,
   CreateWargaSchema,
+  DeleteHargaBSISchema,
+  DeleteHargaBSUSchema,
+  DeleteHargaPengepulSchema,
   DeleteJenisSampahSchema,
   UpdateBankSampahSchema,
-  UpdateJenisSampahBSISchema,
+  UpdateHargaBSISchema,
   UpdateJenisSampahBSUSchema,
   UpdateJenisSampahPengepulSchema,
+  UpdateJenisSampahSchema,
   UpdatePengepulSchema,
   UpdateWargaSchema,
   type CreateBankSampahRequest,
+  type CreateHargaBSIRequest,
   type CreateJenisSampahBSURequest,
   type CreateJenisSampahPengepulRequest,
   type CreateJenisSampahRequest,
   type CreatePengepulRequest,
   type CreateWargaRequest,
   type DeleteBankSampahRequest,
+  type DeleteHargaBSIRequest,
+  type DeleteHargaBSURequest,
+  type DeleteHargaPengepulRequest,
   type DeleteJenisSampahRequest,
   type DeletePengepulRequest,
   type ParamIdRequest,
   type UpdateBankSampahRequest,
-  type UpdateJenisSampahBSIRequest,
+  type UpdateHargaBSIRequest,
   type UpdateJenisSampahBSURequest,
   type UpdateJenisSampahPengepulRequest,
+  type UpdateJenisSampahRequest,
   type UpdatePengepulRequest,
   type UpdateWargaRequest,
 } from "./master.model";
 import {
   QueryListBankSampah,
+  QueryListJenisSampah,
   QuerylistJenisSampahBSI,
   QueryListJenisSampahBSU,
   QueryListJenisSampahPengepul,
@@ -55,19 +66,67 @@ import {
 } from "./master.query";
 
 export const MasterService = {
-  async createSampahBSI(request: CreateJenisSampahRequest) {
+  async createJenisSampah(request: CreateJenisSampahRequest) {
     const parsed = CreateJenisSampahSchema.parse(request);
     const jenis_sampah = await prisma.jenis_sampah.create({
       data: {
         nama_sampah: parsed.nama_sampah,
         deskripsi: parsed.deskripsi ?? null,
         satuan: parsed.satuan,
-        harga_bsi: parsed.harga_bsi,
       },
     });
     return jenis_sampah;
   },
-  async createSampahBSU(request: CreateJenisSampahBSURequest) {
+  async createHargaSampahBSI(request: CreateHargaBSIRequest) {
+    const parsed = CreateHargaBSISchema.parse(request);
+    const bank_sampah = await prisma.bank_sampah.findUnique({
+      where: {
+        id: parsed.id_bank_sampah,
+      },
+    });
+    if (!bank_sampah) {
+      throw new HTTPException(HttpStatus.NOT_FOUND, {
+        message: "Bank sampah tidak ditemukan",
+      });
+    }
+    if (bank_sampah.tipe !== "bsi") {
+      throw new HTTPException(HttpStatus.BAD_REQUEST, {
+        message: "Bank sampah bukan BSI",
+      });
+    }
+    const jenis_sampah = await prisma.jenis_sampah.findUnique({
+      where: {
+        id: parsed.id_jenis_sampah,
+      },
+    });
+    if (!jenis_sampah) {
+      throw new HTTPException(HttpStatus.NOT_FOUND, {
+        message: "Jenis sampah tidak ditemukan",
+      });
+    }
+    const exist = await prisma.harga_sampah_bsi.findUnique({
+      where: {
+        id_bank_sampah_id_jenis_sampah: {
+          id_bank_sampah: parsed.id_bank_sampah,
+          id_jenis_sampah: parsed.id_jenis_sampah,
+        },
+      },
+    });
+    if (exist) {
+      throw new HTTPException(HttpStatus.CONFLICT, {
+        message: "Harga untuk jenis sampah ini sudah ada",
+      });
+    }
+    const data = await prisma.harga_sampah_bsi.create({
+      data: {
+        id_bank_sampah: parsed.id_bank_sampah,
+        id_jenis_sampah: parsed.id_jenis_sampah,
+        harga_bsi: parsed.harga_bsi,
+      },
+    });
+    return data;
+  },
+  async createHargaSampahBSU(request: CreateJenisSampahBSURequest) {
     const parsed = CreateJenisSampahBSUSchema.parse(request);
     const bank_sampah = await prisma.bank_sampah.findUnique({
       where: {
@@ -111,7 +170,7 @@ export const MasterService = {
     });
     return data;
   },
-  async createSampahPengepul(request: CreateJenisSampahPengepulRequest) {
+  async createHargaSampahPengepul(request: CreateJenisSampahPengepulRequest) {
     const parsed = CreateJenisSampahPengepulSchema.parse(request);
     const pengepul = await prisma.pengepul.findUnique({
       where: {
@@ -161,6 +220,7 @@ export const MasterService = {
       query.limit,
       offset,
       query.search,
+      query.id_bank_sampah,
     );
 
     return {
@@ -207,7 +267,18 @@ export const MasterService = {
     };
   },
 
-  async getJenisSampah(param: ParamIdRequest) {
+  async getJenisSampah(query: JenisSampahPaginationQuery) {
+    const offset = (query.page - 1) * query.limit;
+
+    const list = await QueryListJenisSampah(query.limit, offset, query.search);
+
+    return {
+      data: list.data,
+      meta: pageMeta(list.total, query),
+    };
+  },
+
+  async getJenisSampahById(param: ParamIdRequest) {
     const data = await prisma.jenis_sampah.findUnique({
       where: {
         id: param.id,
@@ -221,9 +292,13 @@ export const MasterService = {
     }
     return data;
   },
-  async updateJenisSampahBSI(id: string, request: UpdateJenisSampahBSIRequest) {
-    const parsed = UpdateJenisSampahBSISchema.parse(request);
-    const exist = await prisma.jenis_sampah.findUnique({ where: { id: id } });
+  async updateJenisSampah(id: string, request: UpdateJenisSampahRequest) {
+    const parsed = UpdateJenisSampahSchema.parse(request);
+    const exist = await prisma.jenis_sampah.findUnique({
+      where: {
+        id: id,
+      },
+    });
     if (!exist) {
       throw new HTTPException(HttpStatus.NOT_FOUND, {
         message: "Jenis sampah tidak ditemukan",
@@ -238,8 +313,6 @@ export const MasterService = {
 
     if (parsed.satuan !== undefined) payload.satuan = parsed.satuan;
 
-    if (parsed.harga_bsi !== undefined) payload.harga_bsi = parsed.harga_bsi;
-
     const data = await prisma.jenis_sampah.update({
       where: {
         id: id,
@@ -248,7 +321,29 @@ export const MasterService = {
     });
     return data;
   },
-  async updateJenisSampahBSU(id: string, request: UpdateJenisSampahBSURequest) {
+  async updateHargaSampahBSI(id: string, request: UpdateHargaBSIRequest) {
+    const parsed = UpdateHargaBSISchema.parse(request);
+    const exist = await prisma.harga_sampah_bsi.findUnique({
+      where: {
+        id: id,
+      },
+    });
+    if (!exist) {
+      throw new HTTPException(HttpStatus.NOT_FOUND, {
+        message: "Harga tidak ditemukan",
+      });
+    }
+    const data = await prisma.harga_sampah_bsi.update({
+      where: {
+        id: id,
+      },
+      data: {
+        harga_bsi: parsed.harga_bsi,
+      },
+    });
+    return data;
+  },
+  async updateHargaSampahBSU(id: string, request: UpdateJenisSampahBSURequest) {
     const parsed = UpdateJenisSampahBSUSchema.parse(request);
 
     const exist = await prisma.harga_sampah_bsu.findUnique({
@@ -273,7 +368,7 @@ export const MasterService = {
     });
     return data;
   },
-  async updateJenisSampahPengepul(
+  async updateHargaSampahPengepul(
     id: string,
     request: UpdateJenisSampahPengepulRequest,
   ) {
@@ -301,7 +396,7 @@ export const MasterService = {
     });
     return data;
   },
-  async deleteSampah(request: DeleteJenisSampahRequest) {
+  async deleteJenisSampah(request: DeleteJenisSampahRequest) {
     const parsed = DeleteJenisSampahSchema.parse(request);
     const exist = await prisma.jenis_sampah.findUnique({
       where: {
@@ -323,6 +418,69 @@ export const MasterService = {
 
     return {
       message: "Jenis sampah berhasil dihapus",
+    };
+  },
+  async deleteHargaBSI(request: DeleteHargaBSIRequest) {
+    const parsed = DeleteHargaBSISchema.parse(request);
+    const exist = await prisma.harga_sampah_bsi.findUnique({
+      where: {
+        id: parsed.id,
+      },
+    });
+    if (!exist) {
+      throw new HTTPException(HttpStatus.NOT_FOUND, {
+        message: "Harga tidak ditemukan",
+      });
+    }
+    await prisma.harga_sampah_bsi.delete({
+      where: {
+        id: parsed.id,
+      },
+    });
+    return {
+      message: "Harga BSI berhasil dihapus",
+    };
+  },
+  async deleteHargaBSU(request: DeleteHargaBSURequest) {
+    const parsed = DeleteHargaBSUSchema.parse(request);
+    const exist = await prisma.harga_sampah_bsu.findUnique({
+      where: {
+        id: parsed.id,
+      },
+    });
+    if (!exist) {
+      throw new HTTPException(HttpStatus.NOT_FOUND, {
+        message: "Harga tidak ditemukan",
+      });
+    }
+    await prisma.harga_sampah_bsu.delete({
+      where: {
+        id: parsed.id,
+      },
+    });
+    return {
+      message: "Harga BSU berhasil dihapus",
+    };
+  },
+  async deleteHargaPengepul(request: DeleteHargaPengepulRequest) {
+    const parsed = DeleteHargaPengepulSchema.parse(request);
+    const exist = await prisma.harga_sampah_pengepul.findUnique({
+      where: {
+        id: parsed.id,
+      },
+    });
+    if (!exist) {
+      throw new HTTPException(HttpStatus.NOT_FOUND, {
+        message: "Harga tidak ditemukan",
+      });
+    }
+    await prisma.harga_sampah_pengepul.delete({
+      where: {
+        id: parsed.id,
+      },
+    });
+    return {
+      message: "Harga pengepul berhasil dihapus",
     };
   },
   async createBankSampah(request: CreateBankSampahRequest) {

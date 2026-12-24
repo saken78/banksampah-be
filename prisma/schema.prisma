@@ -22,6 +22,7 @@ model bank_sampah {
   transaksi          transaksi[]
   harga_sampah_bsu   harga_sampah_bsu[]
   created_at         DateTime             @default(now()) @db.DateTime(0)
+  hargaSampahBsis    harga_sampah_bsi[]
 }
 
 model petugas {
@@ -62,13 +63,27 @@ model jenis_sampah {
   deskripsi                 String?                     @db.Text
   satuan                    String                      @default("kg") @db.VarChar(10)
   status                    jenis_sampah_status         @default(aktif)
-  harga_bsi                 Decimal                     @default(0) @db.Decimal(12, 2) // harga beli BSI dari BSU (karena BSI cuma 1)
   detail_timbangan          detail_timbangan[]
+  harga_sampah_bsi          harga_sampah_bsi[]
   harga_sampah_bsu          harga_sampah_bsu[]
   harga_sampah_pengepul     harga_sampah_pengepul[]
   detail_penjualan_induk    detail_penjualan_induk[]
   detail_penjualan_pengepul detail_penjualan_pengepul[]
   created_at                DateTime                    @default(now()) @db.DateTime(0)
+}
+
+// Harga beli BSI dari BSU (harga sampah milik masing-masing BSI)
+model harga_sampah_bsi {
+  id              String       @id @default(dbgenerated("(uuid())"))
+  id_bank_sampah  String
+  id_jenis_sampah String
+  harga_bsi       Decimal      @default(0) @db.Decimal(12, 2)
+  bank_sampah     bank_sampah  @relation(fields: [id_bank_sampah], references: [id], onDelete: Cascade)
+  jenis_sampah    jenis_sampah @relation(fields: [id_jenis_sampah], references: [id], onDelete: Cascade)
+  updated_at      DateTime     @updatedAt
+
+  @@unique([id_bank_sampah, id_jenis_sampah])
+  @@index([id_jenis_sampah])
 }
 
 // Harga sampah milik masing-masing BSU (harga beli dari warga)
@@ -78,7 +93,7 @@ model harga_sampah_bsu {
   id_jenis_sampah String
   harga_nasabah   Decimal      @default(0) @db.Decimal(12, 2)
   bank_sampah     bank_sampah  @relation(fields: [id_bank_sampah], references: [id], onDelete: Cascade)
-  jenis_sampah    jenis_sampah @relation(fields: [id_jenis_sampah], references: [id], onDelete: Restrict)
+  jenis_sampah    jenis_sampah @relation(fields: [id_jenis_sampah], references: [id], onDelete: Cascade)
   updated_at      DateTime     @updatedAt
 
   @@unique([id_bank_sampah, id_jenis_sampah])
@@ -92,7 +107,7 @@ model harga_sampah_pengepul {
   id_jenis_sampah String
   harga_pengepul  Decimal      @default(0) @db.Decimal(12, 2)
   pengepul        pengepul     @relation(fields: [id_pengepul], references: [id], onDelete: Cascade)
-  jenis_sampah    jenis_sampah @relation(fields: [id_jenis_sampah], references: [id], onDelete: Restrict)
+  jenis_sampah    jenis_sampah @relation(fields: [id_jenis_sampah], references: [id], onDelete: Cascade)
   updated_at      DateTime     @updatedAt
 
   @@unique([id_pengepul, id_jenis_sampah])
