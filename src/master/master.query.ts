@@ -84,6 +84,8 @@ export async function QueryListJenisSampahBSU(
 
   const data = await prisma.$queryRaw<QueryListJenisSampahBSU[]>`
     select
+        hb.id as harga_bsu_id,
+        js.id as jenis_sampah_id,
         js.nama_sampah,
         js.satuan,
         js.deskripsi,
@@ -107,7 +109,7 @@ export async function QueryListJenisSampahBSU(
           join bank_sampah as bs on bs.id = hb.id_bank_sampah
       ${whereClause}`;
 
-  const total_num = Number(total[0]?.total);
+  const total_num = Number(total[0]?.total ?? 0);
   return {
     data: data,
     total: total_num,
@@ -145,8 +147,8 @@ export async function QueryListJenisSampahPengepul(
       js.satuan,
       js.deskripsi,
       js.status,
+      hp.id as harga_pengepul_id,
       hp.harga_pengepul,
-      p.id as pengepul_id,
       p.nama as pengepul_nama
     from
       jenis_sampah as js
@@ -164,7 +166,7 @@ export async function QueryListJenisSampahPengepul(
         join pengepul as p on p.id = hp.id_pengepul
       ${whereClause}`;
 
-  const total_num = Number(total[0]?.total);
+  const total_num = Number(total[0]?.total ?? 0);
   return {
     data: data,
     total: total_num,

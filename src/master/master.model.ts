@@ -33,11 +33,19 @@ export const ParamIdSchema = z.object({
   id: z.string(),
 });
 
-export const UpdateJenisSampahSchema = z.object({
+export const UpdateJenisSampahBSISchema = z.object({
   nama_sampah: z.string().min(2).optional(),
   deskripsi: z.string().min(2).optional().nullish(),
   satuan: z.string().default("kg").optional(),
   harga_bsi: z.coerce.number().positive().optional(),
+});
+
+export const UpdateJenisSampahBSUSchema = z.object({
+  harga_nasabah: z.coerce.number().positive(),
+});
+
+export const UpdateJenisSampahPengepulSchema = z.object({
+  harga_pengepul: z.coerce.number().positive(),
 });
 
 export const CreateBankSampahSchema = z.object({
@@ -96,7 +104,15 @@ export type CreatePengepulRequest = z.infer<typeof CreatePengepulSchema>;
 export type DeleteBankSampahRequest = z.infer<typeof DeleteBankSampahSchema>;
 export type UpdateBankSampahRequest = z.infer<typeof UpdateBankSampahSchema>;
 export type CreateBankSampahRequest = z.infer<typeof CreateBankSampahSchema>;
-export type UpdateJenisSampahRequest = z.infer<typeof UpdateJenisSampahSchema>;
+export type UpdateJenisSampahBSIRequest = z.infer<
+  typeof UpdateJenisSampahBSISchema
+>;
+export type UpdateJenisSampahBSURequest = z.infer<
+  typeof UpdateJenisSampahBSUSchema
+>;
+export type UpdateJenisSampahPengepulRequest = z.infer<
+  typeof UpdateJenisSampahPengepulSchema
+>;
 export type ParamIdRequest = z.infer<typeof ParamIdSchema>;
 export type CreateJenisSampahRequest = z.infer<typeof CreateJenisSampahSchema>;
 export type CreateJenisSampahBSURequest = z.infer<
@@ -121,6 +137,8 @@ export type TotalJenisSampah = {
 };
 
 export type QueryListJenisSampahBSU = {
+  harga_bsu_id: string;
+  jenis_sampah_id: string;
   nama_sampah: string;
   satuan: string;
   deskripsi: string | null;
@@ -135,8 +153,8 @@ export type QueryListJenisSampahPengepul = {
   satuan: string;
   deskripsi: string | null;
   status: jenis_sampah_status;
+  harga_pengepul_id: string;
   harga_pengepul: number;
-  pengepul_id: string;
   pengepul_nama: string;
 };
 

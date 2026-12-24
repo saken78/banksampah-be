@@ -19,7 +19,9 @@ import {
   type DeleteJenisSampahRequest,
   type DeletePengepulRequest,
   type UpdateBankSampahRequest,
-  type UpdateJenisSampahRequest,
+  type UpdateJenisSampahBSIRequest,
+  type UpdateJenisSampahBSURequest,
+  type UpdateJenisSampahPengepulRequest,
   type UpdatePengepulRequest,
   type UpdateWargaRequest,
 } from "./master.model";
@@ -28,9 +30,9 @@ import { MasterService } from "./master.service";
 export const MasterController = new Hono();
 
 MasterController.use(AuthGuard);
-MasterController.post("/jenis-sampah", async (c: Context) => {
+MasterController.post("/jenis-sampah/bsi", async (c: Context) => {
   const body: CreateJenisSampahRequest = await c.req.json();
-  const data = await MasterService.createSampah(body);
+  const data = await MasterService.createSampahBSI(body);
   return c.json({ data }, HttpStatus.CREATED);
 });
 
@@ -70,10 +72,24 @@ MasterController.get("/jenis-sampah/:id", async (c: Context) => {
   return c.json({ data }, HttpStatus.OK);
 });
 
-MasterController.patch("/jenis-sampah/:id", async (c: Context) => {
+MasterController.patch("/jenis-sampah/bsi/:id", async (c: Context) => {
   const param = ParamIdSchema.parse(c.req.param());
-  const body: UpdateJenisSampahRequest = await c.req.json();
-  const data = await MasterService.updateJenisSampah(param.id, body);
+  const body: UpdateJenisSampahBSIRequest = await c.req.json();
+  const data = await MasterService.updateJenisSampahBSI(param.id, body);
+  return c.json({ data }, HttpStatus.OK);
+});
+
+MasterController.patch("/jenis-sampah/bsu/:id", async (c: Context) => {
+  const param = ParamIdSchema.parse(c.req.param());
+  const body: UpdateJenisSampahBSURequest = await c.req.json();
+  const data = await MasterService.updateJenisSampahBSU(param.id, body);
+  return c.json({ data }, HttpStatus.OK);
+});
+
+MasterController.patch("/jenis-sampah/pengepul/:id", async (c: Context) => {
+  const param = ParamIdSchema.parse(c.req.param());
+  const body: UpdateJenisSampahPengepulRequest = await c.req.json();
+  const data = await MasterService.updateJenisSampahPengepul(param.id, body);
   return c.json({ data }, HttpStatus.OK);
 });
 
