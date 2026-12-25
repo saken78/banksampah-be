@@ -33,22 +33,22 @@ export async function QueryListJenisSampah(
       : Prisma.empty;
 
   const data = await prisma.$queryRaw<QueryListJenisSampah[]>`
-      select 
+      select
           js.id,
           js.nama_sampah,
           js.deskripsi,
           js.satuan,
           js.status,
           js.created_at
-      from 
+      from
           jenis_sampah as js
       ${whereClause}
       LIMIT ${take}
       OFFSET ${offset}`;
 
   const total = await prisma.$queryRaw<TotalJenisSampah[]>`
-      select COUNT(*) as total 
-      from jenis_sampah
+      select COUNT(*) as total
+      from jenis_sampah as js
       ${whereClause}`;
 
   const total_num = Number(total[0]?.total ?? 0);
