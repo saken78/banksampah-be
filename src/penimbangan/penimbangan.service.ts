@@ -3,16 +3,21 @@ import { prisma } from "../db";
 import { HttpStatus } from "../lib/http-status";
 import {
   CatatPenimbanganSchema,
+  groupDetailsByPenimbangan,
   type CatatPenimbanganRequest,
+  type PenimbanganRiwayatQuery,
 } from "./penimbangan.model";
 import type { Context } from "hono";
 import type { JWT_PAYLOAD } from "../auth/auth.model";
+import {
+  QueryDetailTimbangan,
+  QueryListPenimbangan,
+} from "./penimbangan.query";
 
 export const PenimbanganService = {
   async catat(request: CatatPenimbanganRequest, c: Context) {
     const parsed = CatatPenimbanganSchema.parse(request);
 
-    // check warga & bank_sampah
     const [warga, bankSampah] = await Promise.all([
       prisma.warga.findUnique({
         where: {
@@ -52,11 +57,12 @@ export const PenimbanganService = {
       },
       select: {
         id: true,
+        id_jenis_sampah: true,
         harga_nasabah: true,
       },
     });
 
-    if (jenis_sampah.length !== parsed.items.length) {
+    if (jenis_sampah.length !== uniqueJenisId.length) {
       throw new HTTPException(HttpStatus.NOT_FOUND, {
         message: `Beberapa jenis sampah dengan tidak ditemukan`,
       });
@@ -64,14 +70,16 @@ export const PenimbanganService = {
 
     // match jenis_sampah db and parsed
     const details = parsed.items.map((item) => {
-      const jenis = jenis_sampah.find((j) => j.id === item.id_jenis_sampah)!;
+      const jenis = jenis_sampah.find(
+        (j) => j.id_jenis_sampah === item.id_jenis_sampah,
+      )!;
 
       const berat_kg = Number(item.kg);
       const harga_nasabah = Number(jenis?.harga_nasabah);
       const subtotal = berat_kg * harga_nasabah;
 
       return {
-        id_jenis_sampah: jenis?.id,
+        id_jenis_sampah: jenis.id_jenis_sampah,
         berat_kg: berat_kg,
         harga_nasabah: harga_nasabah,
         subtotal: subtotal,
@@ -83,7 +91,7 @@ export const PenimbanganService = {
       0,
     );
 
-    const transaksi = await prisma.$transaction(async (tx) => {
+    const result = await prisma.$transaction(async (tx) => {
       const petugas: JWT_PAYLOAD | undefined = c.get("user");
       if (!petugas?.sub) {
         throw new HTTPException(HttpStatus.UNAUTHORIZED, {
@@ -120,12 +128,12 @@ export const PenimbanganService = {
         })),
       });
 
-      const bank_sampah = await tx.bank_sampah.update({
+      await tx.warga.update({
         where: {
-          id: parsed.id_bank_sampah,
+          id: parsed.id_warga,
         },
         data: {
-          saldo_kas: {
+          saldo: {
             increment: total,
           },
         },
@@ -135,9 +143,81 @@ export const PenimbanganService = {
         penimbangan,
         detail,
         transaksi,
-        bank_sampah,
       };
     });
-    return transaksi;
+    return result;
+  },
+  async riwayat(query: PenimbanganRiwayatQuery, c: Context) {
+    const user: JWT_PAYLOAD | undefined = c.get("user");
+    let idBankSampah = query.id_bank_sampah;
+    if (user?.role === "petugas_bsu") {
+      if (!user.sub) {
+        throw new HTTPException(HttpStatus.UNAUTHORIZED, {
+          message: "Id petugas undefined",
+        });
+      }
+      const petugas = await prisma.petugas.findUnique({
+        where: {
+          id: user.sub,
+        },
+      });
+      if (!petugas?.id_bank_sampah) {
+        throw new HTTPException(HttpStatus.FORBIDDEN, {
+          message: "Akun petugas belum terhubung ke BSU",
+        });
+      }
+      if (idBankSampah !== petugas.id_bank_sampah) {
+        throw new HTTPException(HttpStatus.FORBIDDEN, {
+          message: "Tidak boleh mengakses riwayat BSU lain",
+        });
+      }
+    }
+
+    const offset = (query.page - 1) * query.limit;
+    const list = await QueryListPenimbangan(query.limit, offset, idBankSampah, {
+      search: query.search?.trim(),
+      idWarga: query.id_warga,
+      statusSetor: query.status_setor,
+      dari: query.dari,
+      sampai: query.sampai,
+    });
+    const detailRows = await QueryDetailTimbangan(
+      list.data.map((row) => row.id),
+    );
+    const detailsByPenimbangan = groupDetailsByPenimbangan(detailRows);
+
+    return {
+      data: list.data.map((row) => {
+        const details = detailsByPenimbangan.get(row.id) ?? [];
+        return {
+          id: row.id,
+          tanggal: row.tanggal,
+          total_berat: details.reduce((sum, item) => sum + item.berat_kg, 0),
+          total_harga: Number(row.total_harga),
+          transaksi_id: row.transaksi_id,
+          id_penjualan_ke_induk: row.id_penjualan_ke_induk,
+          warga: {
+            id: row.id_warga,
+            nama_lengkap: row.nama_warga,
+            kontak: row.kontak_warga,
+          },
+          bank_sampah: {
+            id: row.id_bank_sampah,
+            nama: row.nama_bank_sampah,
+          },
+          petugas: {
+            id: row.id_petugas,
+            nama_lengkap: row.nama_petugas,
+          },
+          details,
+        };
+      }),
+      meta: {
+        page: query.page,
+        limit: query.limit,
+        total: list.total,
+        total_page: Math.ceil(list.total / query.limit),
+      },
+    };
   },
 };

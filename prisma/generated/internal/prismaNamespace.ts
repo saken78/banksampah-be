@@ -1585,7 +1585,8 @@ export const PenimbanganScalarFieldEnum = {
   tanggal: 'tanggal',
   total_harga: 'total_harga',
   created_at: 'created_at',
-  transaksiId: 'transaksiId'
+  transaksiId: 'transaksiId',
+  id_penjualan_ke_induk: 'id_penjualan_ke_induk'
 } as const
 
 export type PenimbanganScalarFieldEnum = (typeof PenimbanganScalarFieldEnum)[keyof typeof PenimbanganScalarFieldEnum]
@@ -1770,7 +1771,8 @@ export const penimbanganOrderByRelevanceFieldEnum = {
   id_warga: 'id_warga',
   id_petugas: 'id_petugas',
   id_bank_sampah: 'id_bank_sampah',
-  transaksiId: 'transaksiId'
+  transaksiId: 'transaksiId',
+  id_penjualan_ke_induk: 'id_penjualan_ke_induk'
 } as const
 
 export type penimbanganOrderByRelevanceFieldEnum = (typeof penimbanganOrderByRelevanceFieldEnum)[keyof typeof penimbanganOrderByRelevanceFieldEnum]

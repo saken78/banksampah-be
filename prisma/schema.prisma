@@ -153,20 +153,23 @@ model transaksi {
 
 // TRANSAKSI WARGA (BSU)
 model penimbangan {
-  id               String             @id @default(dbgenerated("(uuid())"))
-  id_warga         String
-  id_petugas       String
-  id_bank_sampah   String
-  tanggal          DateTime           @default(now()) @db.DateTime(0)
-  total_harga      Decimal            @default(0) @db.Decimal(14, 2)
-  warga            warga              @relation(fields: [id_warga], references: [id], onDelete: Restrict)
-  petugas          petugas            @relation(fields: [id_petugas], references: [id], onDelete: Restrict)
-  bank_sampah      bank_sampah        @relation(fields: [id_bank_sampah], references: [id], onDelete: Restrict)
-  detail_timbangan detail_timbangan[]
-  transaksi        transaksi?         @relation(fields: [transaksiId], references: [id])
-  created_at       DateTime           @default(now()) @db.DateTime(0)
-  transaksiId      String?
+  id                    String              @id @default(dbgenerated("(uuid())"))
+  id_warga              String
+  id_petugas            String
+  id_bank_sampah        String
+  tanggal               DateTime            @default(now()) @db.DateTime(0)
+  total_harga           Decimal             @default(0) @db.Decimal(14, 2)
+  warga                 warga               @relation(fields: [id_warga], references: [id], onDelete: Restrict)
+  petugas               petugas             @relation(fields: [id_petugas], references: [id], onDelete: Restrict)
+  bank_sampah           bank_sampah         @relation(fields: [id_bank_sampah], references: [id], onDelete: Restrict)
+  detail_timbangan      detail_timbangan[]
+  transaksi             transaksi?          @relation(fields: [transaksiId], references: [id])
+  created_at            DateTime            @default(now()) @db.DateTime(0)
+  transaksiId           String?
+  id_penjualan_ke_induk String?
+  penjualan_ke_induk    penjualan_ke_induk? @relation(fields: [id_penjualan_ke_induk], references: [id], onDelete: SetNull)
 
+  @@index([id_penjualan_ke_induk])
   @@index([id_warga])
   @@index([id_petugas])
   @@index([id_bank_sampah])
@@ -204,6 +207,7 @@ model penjualan_ke_induk {
   details        detail_penjualan_induk[]
   created_at     DateTime                 @default(now()) @db.DateTime(0)
   transaksiId    String?
+  penimbangans   penimbangan[]
 
   @@index([id_bank_sampah])
   @@index([id_petugas])
